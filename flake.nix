@@ -69,6 +69,50 @@
               PKG_CONFIG = lib.getExe pkgs.buildPackages.pkg-config;
             };
           };
+          # "*" applies to every unit without a more specific entry (cargo-dyndrv
+          # wildcard fix): the common build-script tools and the variables their
+          # crates read (protoc, libclang for bindgen, cmake, pkg-config).
+          star = {
+            path = map (p: "${lib.getBin p}/bin") (
+              with pkgs.buildPackages;
+              [
+                pkg-config
+                cmake
+                protobuf
+                python3
+                gnumake
+                autoconf
+                automake
+                libtool
+                nasm
+                clang
+              ]
+            );
+            env = {
+              PKG_CONFIG_PATH = pcDirs;
+              PKG_CONFIG = "${pkgs.buildPackages.pkg-config}/bin/pkg-config";
+              PROTOC = "${pkgs.buildPackages.protobuf}/bin/protoc";
+              LIBCLANG_PATH = "${pkgs.llvmPackages.libclang.lib}/lib";
+            };
+          };
+          # jemalloc's build.rs drives an autotools configure+make through sh, so
+          # its build script needs a shell and the coreutils the scripts call.
+          jemalloc = {
+            path = star.path ++ map (p: "${lib.getBin p}/bin") (
+              with pkgs.buildPackages;
+              [
+                bash
+                coreutils
+                gawk
+                gnused
+                gnugrep
+                diffutils
+                findutils
+                binutils
+              ]
+            );
+            env = star.env;
+          };
         in
         lib.genAttrs [
           "openssl-sys"
@@ -100,32 +144,9 @@
               OPENSSL_NO_VENDOR = "1";
             };
           };
-          # "*" applies to every unit without a more specific entry (cargo-dyndrv
-          # wildcard fix): the common build-script tools and the variables their
-          # crates read (protoc, libclang for bindgen, cmake, pkg-config).
-          "*" = {
-            path = map (p: "${lib.getBin p}/bin") (
-              with pkgs.buildPackages;
-              [
-                pkg-config
-                cmake
-                protobuf
-                python3
-                gnumake
-                autoconf
-                automake
-                libtool
-                nasm
-                clang
-              ]
-            );
-            env = {
-              PKG_CONFIG_PATH = pcDirs;
-              PKG_CONFIG = "${pkgs.buildPackages.pkg-config}/bin/pkg-config";
-              PROTOC = "${pkgs.buildPackages.protobuf}/bin/protoc";
-              LIBCLANG_PATH = "${pkgs.llvmPackages.libclang.lib}/lib";
-            };
-          };
+          "*" = star;
+          "jemalloc-sys" = jemalloc;
+          "tikv-jemalloc-sys" = jemalloc;
         };
 
       eachDefaultSystem =
