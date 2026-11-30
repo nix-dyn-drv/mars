@@ -59,13 +59,21 @@ Two layers of extern config (`ExternConfig { inputs, env, path }`):
 - `self.overrides."<N>" = pkgs: { extern = { ... }; }`: per-shard, merged on top. Keys may be bare
   crate names or exact package ids (`"registry+https://github.com/rust-lang/crates.io-index#ring@0.17.14"`).
 
-Recipe for a build script that cannot find a library:
+Recipe for a build script that cannot find a library. **Prefer the pkg-config mechanism**: it is what
+the `"*"` entry already gives every build script, and one `externFor` line covers all shards; reserve
+per-shard CFLAGS for when probing is provably impossible:
 
 1. Read its `build.rs` in the store to see how it probes (pkg-config? cc-rs + hardcoded include?
    cmake? plain `Command::new`).
-2. Probe via pkg-config → add the crate name to `externFor`'s list and the package to `pcDirs`.
-3. cc-rs / raw gcc needing headers → `inputs = [ "${pkgs.lib.getDev pkgs.gmp}" ]` plus
-   `env.CFLAGS = "-I${pkgs.lib.getDev pkgs.gmp}/include";` (cc-rs reads `CFLAGS`).
+2. Probes via pkg-config → add the crate name to `externFor`'s list and the package to `pcDirs`.
+   Only when a probing crate actually needs it: `pcDirs` is part of the `"*"` extern env, so adding
+   one package invalidates every build-script derivation in every shard.
+3. Probing impossible (cc-rs has no pkg-config support at all — grep for `pkg.config` finds nothing
+   in its source — and the crate's build.rs doesn't call it) → per-shard entry:
+   `inputs = [ "${pkgs.lib.getDev pkgs.gmp}" ]` plus
+   `env.CFLAGS = "-I${pkgs.lib.getDev pkgs.gmp}/include";` (`CFLAGS` is the only env cc-rs forwards
+   to the compiler). Tested on 308: `inputs` + global `PKG_CONFIG_PATH` alone still fails with
+   `gmp.h: No such file or directory`.
 4. Needs a tool at build time → add it to the `"*"` entry's `path`, or set an env var like `PROTOC`.
 5. Only rlibs are compiled here, so link flags (`rustc-link-lib`) are usually unnecessary — compile-time
    headers and tools are what matter.
@@ -88,7 +96,7 @@ Worked example (shard 308, pbc-ffi needing `<gmp.h>`), added to `flake.nix`:
 | symptom | class | action |
 |---|---|---|
 | `Could not run pkg-config …` / missing `.pc` | system dep not declared | extend `externFor` (`pcDirs` + crate name) |
-| `fatal error: <x>.h: No such file or directory` | cc-rs/raw gcc header gap | per-shard extern with `inputs` + `CFLAGS` (see 308) |
+| `fatal error: <x>.h: No such file or directory` | cc-rs/raw gcc header gap | check whether the build.rs can probe (pkg-config → `pcDirs` entry); if not, per-shard extern with `inputs` + `CFLAGS` (see 308) |
 | build.rs unwraps `PROFILE`, `NUM_JOBS`, `RUSTDOC`, `CARGO_ENCODED_RUSTFLAGS`, `CARGO_MANIFEST_LINKS` | missing cargo env | already fixed by `patches/cargo-dyndrv-mars.patch`; extend the patch if a new var shows up |
 | `has unexpected crate types, ["cdylib","rlib"]` | multi-type unit | already fixed (`pick_crate_type` builds it as `lib`) |
 | `#![deny(warnings)]` trips on newer rustc | lint noise | already fixed (`--cap-lints allow` for registry crates) |
