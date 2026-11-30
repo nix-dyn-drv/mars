@@ -146,6 +146,18 @@
     in
     {
       overrides = {
+        "308" = pkgs: {
+          extern = {
+            # pbc-ffi vendors the pbc headers but its bridge includes <gmp.h>; cc-rs takes the
+            # header path from CFLAGS. Only the rlib is built here, so no link flags are needed.
+            "pbc-ffi" = {
+              inputs = [ "${pkgs.lib.getDev pkgs.gmp}" ];
+              env = {
+                CFLAGS = "-I${pkgs.lib.getDev pkgs.gmp}/include";
+              };
+            };
+          };
+        };
         "700" = pkgs: {
           extern = {
             "registry+https://github.com/rust-lang/crates.io-index#libssh2-sys@0.3.4" = {
