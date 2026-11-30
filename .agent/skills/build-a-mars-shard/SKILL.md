@@ -1,0 +1,119 @@
+---
+name: build-a-mars-shard
+description: Build, debug, and fix a MARS crate shard (nix build .#N) — extern/override fixes for system deps, failure taxonomy, and how to prove a shard works.
+---
+
+# Building a MARS shard
+
+A shard is `shards/<N>/` — one dummy package (`MARS`, bin `dummy`, `path = "/dev/null"`) whose
+`[dependencies]` pin an exact version of every crate assigned to that shard, plus the generated
+`Cargo.lock`. `flake.nix` turns each directory into a package attr named after the number, built with
+`pkgs.buildDynamicCrate`; cargo-dyndrv emits one dynamic derivation per crate unit.
+
+## Prerequisites (check once per machine)
+
+- nix with `nix-command flakes ca-derivations impure-derivations dynamic-derivations` in
+  `experimental-features`. Upstream nix ≥ 2.31 pre builds the DDs here; CI instead remote-builds onto
+  the Slurm cluster through nsh (`--store nsh://`, see `.github/workflows/build.yml`).
+- Network for flake inputs: pinned nixpkgs-unstable, oxalica/rust-overlay, and
+  `github:obsidiansystems/cargo-dyndrv/refs/pull/4/head` plus `patches/cargo-dyndrv-mars.patch`.
+- The `crates.io-index` submodule is only needed to regenerate shards (`gen-crates`), not to build one.
+
+## Build and prove
+
+```bash
+nix eval --raw '.#1599.dummy.outPath'          # fast evaluation check (prints a DD path that does not exist yet)
+nix build --no-link --print-out-paths -L '.#1599'   # real build; prints .../shard-1599-unstable-dummy
+<that-path>/dummy                              # must print "Hello, world!"
+ls /nix/store/*-syn-*                          # per-crate outputs: lib<name>.rlib + .rmeta  ← the cacheable artifacts
+```
+
+Pick a target by size when triaging: `grep -c '^\[\[package\]\]' shards/*/Cargo.lock | sort -t: -k2 -n`.
+
+Sweep many shards cheaply (each failure is isolated, keep-going semantics per invocation):
+
+```bash
+for s in 1006 1599 ...; do nix build --no-link ".#$s" 2>&1 \
+  | grep -E 'error:|panicked|No such file|not found|Could not run' > /tmp/err.$s; done
+```
+
+## Reading a failure
+
+The cascade prints four `Cannot build` lines; only the **lowest** one is real — `<crate>-<ver>.drv`.
+The `-src.drv`, `cargo-dyndrv-build-dummy.drv` and `shard-N-unstable.drv` lines just say
+"1 dependency failed". Full output:
+
+```bash
+nix log /nix/store/<hash>-<crate>-<ver>.drv
+ls -d /nix/store/*-<crate>-<ver>-src   # the crate's build.rs, read it before guessing
+crates.io-index/<shard>/<name>         # index JSON: jq 'select(.vers=="X") | .features,.deps' — who forces a feature
+```
+
+## Fixing a system dependency (the supported mechanism)
+
+Two layers of extern config (`ExternConfig { inputs, env, path }`):
+
+- `externFor pkgs` in `flake.nix`: default map. Bare crate-name keys (`"openssl-sys"`) cover every
+  version in the lock; a `"*"` entry gives every build script pkg-config, cmake, protoc, python3,
+  make, autotools, nasm, clang on `PATH` plus `PKG_CONFIG_PATH`, `PROTOC`, `LIBCLANG_PATH`.
+- `self.overrides."<N>" = pkgs: { extern = { ... }; }`: per-shard, merged on top. Keys may be bare
+  crate names or exact package ids (`"registry+https://github.com/rust-lang/crates.io-index#ring@0.17.14"`).
+
+Recipe for a build script that cannot find a library:
+
+1. Read its `build.rs` in the store to see how it probes (pkg-config? cc-rs + hardcoded include?
+   cmake? plain `Command::new`).
+2. Probe via pkg-config → add the crate name to `externFor`'s list and the package to `pcDirs`.
+3. cc-rs / raw gcc needing headers → `inputs = [ "${pkgs.lib.getDev pkgs.gmp}" ]` plus
+   `env.CFLAGS = "-I${pkgs.lib.getDev pkgs.gmp}/include";` (cc-rs reads `CFLAGS`).
+4. Needs a tool at build time → add it to the `"*"` entry's `path`, or set an env var like `PROTOC`.
+5. Only rlibs are compiled here, so link flags (`rustc-link-lib`) are usually unnecessary — compile-time
+   headers and tools are what matter.
+
+Worked example (shard 308, pbc-ffi needing `<gmp.h>`), added to `flake.nix`:
+
+```nix
+"308" = pkgs: {
+  extern = {
+    "pbc-ffi" = {
+      inputs = [ "${pkgs.lib.getDev pkgs.gmp}" ];
+      env = { CFLAGS = "-I${pkgs.lib.getDev pkgs.gmp}/include"; };
+    };
+  };
+};
+```
+
+## Failure taxonomy (what not to waste time on)
+
+| symptom | class | action |
+|---|---|---|
+| `Could not run pkg-config …` / missing `.pc` | system dep not declared | extend `externFor` (`pcDirs` + crate name) |
+| `fatal error: <x>.h: No such file or directory` | cc-rs/raw gcc header gap | per-shard extern with `inputs` + `CFLAGS` (see 308) |
+| build.rs unwraps `PROFILE`, `NUM_JOBS`, `RUSTDOC`, `CARGO_ENCODED_RUSTFLAGS`, `CARGO_MANIFEST_LINKS` | missing cargo env | already fixed by `patches/cargo-dyndrv-mars.patch`; extend the patch if a new var shows up |
+| `has unexpected crate types, ["cdylib","rlib"]` | multi-type unit | already fixed (`pick_crate_type` builds it as `lib`) |
+| `#![deny(warnings)]` trips on newer rustc | lint noise | already fixed (`--cap-lints allow` for registry crates) |
+| `VcpkgNotFound`, or build.rs demands a vcpkg tree (shard 1216 / sdl2-sys via red-sdl's `use-vcpkg`) | features force vcpkg discovery; extern cannot redirect it, no build-script skip exists | exclude the crate from shards, or provide real vcpkg provisioning — new machinery, not an override |
+| "requires a nightly or dev version of Rust" (pyo3 0.8.5), "older versions of wasm-bindgen are incompatible" (shard 1370) | crate too old for the pinned stable rustc | needs per-shard toolchain pinning or exclusion |
+| build.rs downloads vendor binaries (mosek, shard 1122/835) | network in sandbox | pre-fetch as a fixed-output derivation and pass via `inputs` |
+| crate's own C/C++ fails to compile (jsi-sys, shard 822) | upstream breakage | patch the crate or exclude it |
+
+## Regenerating shards after an index update
+
+```bash
+nix develop          # dev shell: index-select + gen-crates
+gen-crates           # = index-select crates.io-index shards
+rm shards/resolved.tsv   # only after updating the crates.io-index submodule
+```
+
+`index-select` skips yanked and unparseable index entries, buckets ≤ 50k crates per shard under one
+consistent resolution, and appends each resolution to `shards/resolved.tsv` (gitignored) for reuse.
+
+## Gotchas
+
+- `nix eval .#N.<out>.outPath` on a DD prints an unprefixed path (`/0an2…`) that does not exist yet;
+  use `nix build --print-out-paths`.
+- `warning: Ignoring dynamic derivation … while querying missing paths; not yet implemented` is harmless.
+- Re-running a shard build re-submits the top-level DD even when every crate is cached.
+- `nix path-info --recursive .#N.dummy` under-reports (DD traversal unimplemented); count artifacts by
+  listing store paths instead.
+- CI splits the shard list into chunks over WireGuard peers; a rerun only submits what the cache lacks.
