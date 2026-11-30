@@ -13,7 +13,8 @@
 #   MARS_NSH_SSH_KEY  the private key nsh uses to reach the workers' sshd (port 2222)
 # Repository variables:
 #   MARS_SLURM_API_HOST  the restapi load balancer's DNS name (internal, inside the tunnel)
-#   MARS_NSH_FLAKE       nsh flake ref, default git+https://codeberg.org/lisanna/nix-scheduler-hook?ref=dev-saronic
+#   MARS_NSH_FLAKE       nsh flake ref, default git+https://codeberg.org/lisanna/nix-scheduler-hook?ref=mars-cancel-on-failure
+#                        (dev-saronic plus the release of a reservation whose build did not finish)
 #
 # `shards`: "changed" (shards whose Cargo.lock changed in the pushed range, the default), "all",
 # or an explicit space-separated list. The list is split into `chunks` parallel jobs; each job has
@@ -103,7 +104,7 @@ jobs:
         include: ${{ fromJson(needs.plan.outputs.matrix) }}
     name: build (chunk ${{ matrix.id }})
     env:
-      NSH_FLAKE: ${{ vars.MARS_NSH_FLAKE || 'git+https://codeberg.org/lisanna/nix-scheduler-hook?ref=dev-saronic' }}
+      NSH_FLAKE: ${{ vars.MARS_NSH_FLAKE || 'git+https://codeberg.org/lisanna/nix-scheduler-hook?ref=mars-cancel-on-failure' }}
       SLURM_API_HOST: ${{ vars.MARS_SLURM_API_HOST }}
     steps:
       - uses: actions/checkout@v5
