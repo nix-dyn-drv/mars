@@ -188,7 +188,11 @@ jobs:
           system-features = builder-rpc-v0 big-parallel benchmark
           remote-building = true
           node-max-jobs = 4
-          slurm-system-params = {"x86_64-linux": {"partition": "x86"}, "aarch64-linux": {"partition": "arm"}}
+          # A reservation asks for 4 cores and 15 GB, so four of them share a 16-core worker
+          # (without a memory request Slurm hands a job the whole node's memory and nothing else
+          # fits). The builds themselves run in the pod's nix daemon, not inside the job, so these
+          # numbers only set how many chunks a worker serves at once, not what a build may use.
+          slurm-system-params = {"x86_64-linux": {"partition": "x86", "cpus_per_task": 4, "memory_per_node": {"set": true, "number": 15000}}, "aarch64-linux": {"partition": "arm", "cpus_per_task": 4, "memory_per_node": {"set": true, "number": 15000}}}
           EOF
           sudo chmod 600 /etc/nix/nsh.conf
           # `plugin-files` is not an extra-able list (nix warns "unknown setting 'extra-plugin-files'"
@@ -226,6 +230,26 @@ jobs:
             grep -E "^error: (builder for|Cannot build)" build.log | sed 's/^/- /' | head -50 || true
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$rc"
+
+      - name: Release leftover cluster jobs
+        if: always()
+        env:
+          NSH_JWT: ${{ secrets.MARS_NSH_JWT }}
+        run: |
+          # nsh cancels a reservation whose build fails and its teardown cancels the rest, but a
+          # runner that is killed (a cancelled run, the 6 h ceiling) takes the client with it and
+          # the reservations it leaves hold the workers until their time limit. Cancel every job
+          # this chunk started that is still queued or running.
+          [ -f build.log ] || exit 0
+          api="http://$SLURM_API_HOST:6820/slurm/v0.0.43/job"
+          for id in $(grep -o '(job [0-9]*)' build.log | grep -o '[0-9]*' | sort -u); do
+            state=$(curl -fsS --max-time 20 -H "X-SLURM-USER-TOKEN: $NSH_JWT" "$api/$id"               | jq -r '.jobs[0].job_state[0] // empty') || continue
+            case "$state" in
+              PENDING|RUNNING|SUSPENDED|CONFIGURING)
+                curl -fsS --max-time 20 -X DELETE -H "X-SLURM-USER-TOKEN: $NSH_JWT" "$api/$id" >/dev/null \
+                  && echo "cancelled job $id ($state)" ;;
+            esac
+          done
 
       - name: Tunnel down
         if: always()
