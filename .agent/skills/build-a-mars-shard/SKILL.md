@@ -107,6 +107,8 @@ Worked example (shard 308, pbc-ffi needing `<gmp.h>`), added to `flake.nix`:
 | "requires a nightly or dev version of Rust" (pyo3 0.8.5), "older versions of wasm-bindgen are incompatible" (shard 1370) | crate too old for the pinned stable rustc | needs per-shard toolchain pinning or exclusion |
 | build.rs downloads vendor binaries (mosek, shard 1122/835) | network in sandbox | pre-fetch as a fixed-output derivation and pass via `inputs` |
 | crate's own C/C++ fails to compile (jsi-sys, shard 822) | upstream breakage | patch the crate or exclude it |
+| E0308 "found a different X" + note *multiple different versions of crate* | two version trains of one shared type-defining dep in one unit (1047: aws-types 1.7 switched to aws-smithy-schema 0.4 while aws-config stayed on ^0.2) | bisect the dep's tarballs from static.crates.io to find the switch; durable fix is a per-crate version constraint (#11), else exclude — hand-edited locks are rewritten by gen-crates |
+| E0308/E0599 on one call site, field or API changed shape in a newer dep version | API drift in the shared type-defining dep; check BOTH directions before picking a version (netget-tool 0.3.5 needs `JsonRpcError.id` non-Option ⇒ rmcp ≤1.6 and calls `schema_for_input` ⇒ ≥1.8, so it targets no published rmcp) | if the consumer straddles the boundary both ways it is an upstream bug: feature-gate it off via a per-crate constraint (#11) or exclude; do not commit lock/toml edits (gen-crates rewrites them) |
 
 ## Regenerating shards after an index update
 
@@ -128,3 +130,9 @@ consistent resolution, and appends each resolution to `shards/resolved.tsv` (git
 - `nix path-info --recursive .#N.dummy` under-reports (DD traversal unimplemented); count artifacts by
   listing store paths instead.
 - CI splits the shard list into chunks over WireGuard peers; a rerun only submits what the cache lacks.
+- A crate's index entry can be **stale** vs its published Cargo.toml (netget-tool 0.3.5 lists one
+  feature, no defaults; the .crate has nine default features). Resolution reads index summaries but
+  unit construction uses the real manifest, so `#[cfg(feature = ...)]` modules compile even when
+  nothing asked for them — read `/nix/store/*-<crate>-src/Cargo.toml`, not the index JSON. Requested
+  `features = [...]` validate against the index entry, so a stale index blocks selectively enabling
+  features.

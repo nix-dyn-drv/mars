@@ -95,6 +95,36 @@
               LIBCLANG_PATH = "${pkgs.llvmPackages.libclang.lib}/lib";
             };
           };
+          # dev pkgconfig dirs of a package plus everything it propagates: pkg-config
+          # resolves `Requires` transitively and needs every .pc on the path (pango.pc
+          # requires harfbuzz, which requires glib, ...)
+          pcClosure = p:
+            let
+              go = seen: queue:
+                if queue == [ ] then seen
+                else
+                  let
+                    head = builtins.head queue;
+                    # attribute names may not carry store-path context, so key on the name
+                    key = lib.getName head;
+                  in
+                  if seen ? "${key}" then go seen (builtins.tail queue)
+                  else
+                    go (seen // { "${key}" = head; })
+                      (
+                        builtins.tail queue
+                        ++ builtins.filter lib.isDerivation (head.propagatedBuildInputs or [ ])
+                      );
+              dirs = p': "${lib.getDev p'}/lib/pkgconfig:${lib.getDev p'}/share/pkgconfig";
+            in
+            lib.concatMapStringsSep ":" dirs (builtins.attrValues (go { } [ p ]));
+          # like `pc` but with one extra package's .pc closure searched first, for deps
+          # too heavy to put in the global pcDirs (which every build script sees)
+          pcWith = p: pc // {
+            env = pc.env // {
+              PKG_CONFIG_PATH = "${pcClosure p}:${pcDirs}";
+            };
+          };
           # jemalloc's build.rs drives an autotools configure+make through sh, so
           # its build script needs a shell and the coreutils the scripts call.
           jemalloc = {
@@ -111,6 +141,11 @@
                 binutils
               ]
             );
+            env = star.env;
+          };
+          # these crates' build scripts format generated code with rustfmt
+          sn-rustfmt = {
+            path = star.path ++ [ "${lib.getBin pkgs.rustfmt}/bin" ];
             env = star.env;
           };
         in
@@ -147,6 +182,26 @@
           "*" = star;
           "jemalloc-sys" = jemalloc;
           "tikv-jemalloc-sys" = jemalloc;
+          # probes smbclient via pkg-config; samba is too heavy for the global pcDirs
+          "pavao-sys" = pcWith pkgs.samba;
+          # nixpkgs pcsclite ships no .pc; pcsc-sys build.rs honours PCSC_LIB_DIR instead
+          "pcsc-sys" = {
+            path = [ ];
+            env = {
+              PCSC_LIB_DIR = "${lib.getLib pkgs.pcsclite}/lib";
+            };
+          };
+          "atk-sys" = pcWith pkgs.atk;
+          "cairo-sys-rs" = pcWith pkgs.cairo;
+          "gdk-pixbuf-sys" = pcWith pkgs.gdk-pixbuf;
+          "gdk-sys" = pcWith pkgs.gtk3;
+          "gtk-sys" = pcWith pkgs.gtk3;
+          "pango-sys" = pcWith pkgs.pango;
+          "soup3-sys" = pcWith pkgs.libsoup_3;
+          "javascriptcore-rs-sys" = pcWith pkgs.webkitgtk_4_1;
+          "webkit2gtk-sys" = pcWith pkgs.webkitgtk_4_1;
+          "sn_protocol" = sn-rustfmt;
+          "sn_service_management" = sn-rustfmt;
         };
 
       eachDefaultSystem =
