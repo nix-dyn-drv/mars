@@ -125,9 +125,9 @@
               PKG_CONFIG_PATH = "${pcClosure p}:${pcDirs}";
             };
           };
-          # jemalloc's build.rs drives an autotools configure+make through sh, so
-          # its build script needs a shell and the coreutils the scripts call.
-          jemalloc = {
+          # build scripts that drive autotools or plain make (jemalloc, vendored Lua)
+          # invoke sh and coreutils from their Makefiles; star.path has neither.
+          shellScripts = {
             path = star.path ++ map (p: "${lib.getBin p}/bin") (
               with pkgs.buildPackages;
               [
@@ -180,8 +180,10 @@
             };
           };
           "*" = star;
-          "jemalloc-sys" = jemalloc;
-          "tikv-jemalloc-sys" = jemalloc;
+          "jemalloc-sys" = shellScripts;
+          "tikv-jemalloc-sys" = shellScripts;
+          # vendored Lua 5.4 built by plain make; its Makefile calls sh (shard 1422)
+          "suricata-lua-sys" = shellScripts;
           # probes smbclient via pkg-config; samba is too heavy for the global pcDirs
           "pavao-sys" = pcWith pkgs.samba;
           # nixpkgs pcsclite ships no .pc; pcsc-sys build.rs honours PCSC_LIB_DIR instead
