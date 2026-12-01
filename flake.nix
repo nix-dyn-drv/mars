@@ -10,7 +10,7 @@
     cargo-dyndrv = {
       # Lisanna's fork, branch `mars`: upstream PR 4 plus the shard fixes and the `crates.drv`
       # output (`exposeCrates`); its overlay provides buildDynamicCrate.
-      url = "github:lisanna-dettwyler/cargo-dyndrv/mars";
+      url = "github:lisanna-dettwyler/cargo-dyndrv/refs/pull/1/head";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
