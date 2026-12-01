@@ -217,6 +217,9 @@ jobs:
           sudo install -d -m 700 /root/.ssh
           printf '%s\n' "$NSH_SSH_KEY" | sudo install -m 600 /dev/stdin /root/.ssh/id_ed25519
           printf 'Host *\n  StrictHostKeyChecking accept-new\n  ServerAliveInterval 30\n' | sudo install -m 600 /dev/stdin /root/.ssh/config
+          # The heredoc is unquoted so $SLURM_API_HOST expands, which means bash also runs any
+          # backtick span in these comments (a backticked nix-daemon ran on every runner, run
+          # 46672402571): quote with double quotes here, never backticks.
           sudo tee /etc/nix/nsh.conf >/dev/null <<EOF
           slurm-api-host = $SLURM_API_HOST
           slurm-api-port = 6820
@@ -225,13 +228,13 @@ jobs:
           slurm-batch-state-update = true
           ssh-port = 2222
           # The worker image's port-2222 login is the unprivileged nsh user (grey-havens slurmd
-          # image, SLURMD_SSH_USER); its `nix-daemon --stdio` proxies to the pod's real nix daemon,
+          # image, SLURMD_SSH_USER); its "nix-daemon --stdio" proxies to the pod's real nix daemon,
           # which trusts it. /bin/nix-daemon in the image is the fork's nix (builder-rpc-v0, the
           # same derivation as /tmp/nsh-nix here), so no store path needs seeding on the node.
           ssh-user = nsh
           remote-nix-bin-dir = /bin
-          # Make the login's `nix-daemon --stdio` forward to the pod's daemon: nix resolves the
-          # default `auto` store to "local" when /nix/var/nix is writable by the user (it is, in
+          # Make the login's "nix-daemon --stdio" forward to the pod's daemon: nix resolves the
+          # default "auto" store to "local" when /nix/var/nix is writable by the user (it is, in
           # the CI image), and the unprivileged login then dies on the db lock (run 44963866329).
           remote-store = daemon
           systems = x86_64-linux aarch64-linux
@@ -293,7 +296,11 @@ jobs:
         if: always()
         with:
           name: shard-status-${{ matrix.id }}
-          path: status.tsv
+          # build.log is the only record of why a shard failed (the step summary keeps 30
+          # lines of it); the scoreboard reads status.tsv alone.
+          path: |
+            status.tsv
+            build.log
 
       - name: Release leftover cluster jobs
         if: always()
