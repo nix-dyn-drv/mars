@@ -121,6 +121,18 @@ rm shards/resolved.tsv   # only after updating the crates.io-index submodule
 `index-select` skips yanked and unparseable index entries, buckets ≤ 50k crates per shard under one
 consistent resolution, and appends each resolution to `shards/resolved.tsv` (gitignored) for reuse.
 
+## CI feedback (is my change helping?)
+- The build workflow runs on `pull_request` too: it rebuilds shards whose `Cargo.lock` the PR
+  changes, plus — when flake.nix/flake.lock/patches are touched — a deterministic sample from the
+  scoreboard: up to 128 currently-failing shards (does the PR fix any?) and 64 passing ones
+  (regression check). The `scoreboard` job posts "newly green / regressions / still failing" as a
+  comment on the PR; the check itself stays green when only sampled shards fail.
+- Current per-shard status: `ci/scoreboard.tsv` on the orphan branch `scoreboard`:
+  `git fetch origin scoreboard && git show origin/scoreboard:ci/scoreboard.tsv`
+  (columns: shard, pass|fail, run id, date). Pushes to main and a weekly full sweep update it; PR
+  runs only read it, so unmerged changes never move the baseline. Manual full sweep: Actions ->
+  build workflow -> `shards=all`.
+
 ## Gotchas
 
 - `nix eval .#N.<out>.outPath` on a DD prints an unprefixed path (`/0an2…`) that does not exist yet;
