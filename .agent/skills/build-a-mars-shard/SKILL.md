@@ -16,7 +16,10 @@ A shard is `shards/<N>/` — one dummy package (`MARS`, bin `dummy`, `path = "/d
   `experimental-features`. Upstream nix ≥ 2.31 pre builds the DDs here; CI instead remote-builds onto
   the Slurm cluster through nsh (`--store nsh://`, see `.github/workflows/build.yml`).
 - Network for flake inputs: pinned nixpkgs-unstable, oxalica/rust-overlay, and
-  `github:obsidiansystems/cargo-dyndrv/refs/pull/4/head` plus `patches/cargo-dyndrv-mars.patch`.
+  `github:lisanna-dettwyler/cargo-dyndrv` branch `mars` (upstream PR 4 + the shard fixes; its overlay
+  provides `buildDynamicCrate`). Tool fixes go to that fork as branches/PRs — test one locally with
+  `nix build .#N --override-input cargo-dyndrv path:/tmp/fork`. The old in-repo
+  `patches/cargo-dyndrv-mars.patch` is gone (removed when the fork was pinned).
 - The `crates.io-index` submodule is only needed to regenerate shards (`gen-crates`), not to build one.
 
 ## Build and prove
@@ -29,6 +32,13 @@ ls /nix/store/*-syn-*                          # per-crate outputs: lib<name>.rl
 ```
 
 Pick a target by size when triaging: `grep -c '^\[\[package\]\]' shards/*/Cargo.lock | sort -t: -k2 -n`.
+
+Iterate on one crate without building its whole shard — every lock-file library unit is reachable as
+a flake output (`shards/index.json` maps crate+version → shard; `tools/gen-index.py` regenerates it):
+
+```bash
+nix build --no-link -L '.#crates.wgpu."30.0.1"'   # that crate and its deps only, via the shard's crates.drv
+```
 
 Sweep many shards cheaply (each failure is isolated, keep-going semantics per invocation):
 
@@ -97,7 +107,9 @@ Worked example (shard 308, pbc-ffi needing `<gmp.h>`), added to `flake.nix`:
 |---|---|---|
 | `Could not run pkg-config …` / missing `.pc` | system dep not declared | extend `externFor` (`pcDirs` + crate name) |
 | `fatal error: <x>.h: No such file or directory` | cc-rs/raw gcc header gap | check whether the build.rs can probe (pkg-config → `pcDirs` entry); if not, per-shard extern with `inputs` + `CFLAGS` (see 308) |
-| build.rs unwraps `PROFILE`, `NUM_JOBS`, `RUSTDOC`, `CARGO_ENCODED_RUSTFLAGS`, `CARGO_MANIFEST_LINKS` | missing cargo env | already fixed by `patches/cargo-dyndrv-mars.patch`; extend the patch if a new var shows up |
+| build.rs unwraps `PROFILE`, `NUM_JOBS`, `RUSTDOC`, `CARGO_ENCODED_RUSTFLAGS`, `CARGO_MANIFEST_LINKS` | missing cargo env | already fixed in the fork; send a branch/PR there if a new var shows up |
+| hundreds of E0277 "X cannot be shared between threads safely" / feature-gated code silently absent (wgpu-core's cfg_aliases `send_sync`, cranelift, blst, ahash 0.7) | build-script feature env: cargo sets `CARGO_FEATURE_*` to `1`; empty values make every `feature = ...` condition in build scripts false (`cfg_aliases!` compares `== "1"`) | fixed on fork branch `cargo-feature-env` (commit c5c7ab5); verify it is merged before debugging this class again |
+| Windows-only crate pinned ungated fails on Linux: `windows-future 0.3.x` E0425 (`windows_core::imp::IMarshal`, `windows_threading::submit` are cfg(windows)-only inside, but its std path uses them unconditionally) — reached via e.g. dx9's ungated `windows = "=0.62.2"` | crate cannot build for the host platform at all (real cargo fails too; the unit graph from `cargo build --unit-graph` IS host-filtered, so a Windows unit in it means an ungated edge) | exclude the root crate from the shard: delete its line from Cargo.toml and from MARS's lock dep list, then prune unreachable lock blocks (reachability from MARS); gen-crates rewrites this at next relock — durable fix is per-crate constraints (#11) |
 | `has unexpected crate types, ["cdylib","rlib"]` | multi-type unit | already fixed (`pick_crate_type` builds it as `lib`) |
 | `#![deny(warnings)]` trips on newer rustc | lint noise | already fixed (`--cap-lints allow` for registry crates) |
 | `sh: command not found`, `configure: No such file or directory` in build.rs output | autotools flow needs a shell; `"*"` has autoconf/make but no bash/coreutils | crate-name-keyed extern entry = star path ++ `[bash coreutils gawk gnused gnugrep diffutils findutils binutils]` (flake.nix `jemalloc` for jemalloc-sys/tikv-jemalloc-sys, shard 1001) |
