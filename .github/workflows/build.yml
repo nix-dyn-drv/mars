@@ -367,9 +367,13 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             # switch to the scoreboard branch BEFORE writing ci/scoreboard.tsv: checking out a tree
-            # that already carries the file would overwrite what we just wrote
-            base=$(git rev-parse -q --verify origin/scoreboard || git hash-object -t tree /dev/null)
-            git checkout -q -B scoreboard "$base"
+            # that already carries the file would overwrite what we just wrote. The first run has
+            # no branch yet: start an orphan one (checkout cannot target a bare tree object).
+            if git rev-parse -q --verify origin/scoreboard >/dev/null; then
+              git checkout -q -B scoreboard origin/scoreboard
+            else
+              git switch -q --orphan scoreboard
+            fi
             mkdir -p ci && mv merged.tsv ci/scoreboard.tsv
             git add ci/scoreboard.tsv
             git diff --cached --quiet || git commit -m "scoreboard: run $RUN_ID ($(wc -l < ci/scoreboard.tsv) shards tracked)"
