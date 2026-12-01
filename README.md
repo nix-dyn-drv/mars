@@ -12,6 +12,7 @@ Massive Assortment of Rust Stuff
 - Provide infrastructure + cache + funding.
 
 - Build a shard `.#SOME_NUMBER` and deal with the errors
+- Check where things stand first: per-shard pass/fail lives in `ci/scoreboard.tsv` on the `scoreboard` branch (`git fetch origin scoreboard && git show origin/scoreboard:ci/scoreboard.tsv`)
 
 ### Unexpected crate type
 ```
