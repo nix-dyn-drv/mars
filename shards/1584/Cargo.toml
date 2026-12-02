@@ -14,6 +14,7 @@ path = "/dev/null"
 [workspace]
 
 [dependencies]
+serde = "=1.0.223"
 worldinterface-connector = "=0.1.2"
 worldinterface-contextstore = "=0.1.2"
 worldinterface-coordinator = "=0.1.2"
