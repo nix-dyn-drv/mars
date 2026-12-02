@@ -121,6 +121,12 @@ rm shards/resolved.tsv   # only after updating the crates.io-index submodule
 `index-select` skips yanked and unparseable index entries, buckets ≤ 50k crates per shard under one
 consistent resolution, and appends each resolution to `shards/resolved.tsv` (gitignored) for reuse.
 
+## Contributing a fix
+- One branch + PR per shard: `shard-<N>-fix` off main, commit titled `shards/<N>: <change>` with the
+  error class and evidence in the body. Flake/tooling changes are their own PR (shard fixes usually
+  depend on them - land those first).
+- Create the PR (`gh pr create -R nix-dyn-drv/mars`) but NEVER self-merge; leave it open for review.
+
 ## CI feedback (is my change helping?)
 - The build workflow runs on `pull_request` too: it rebuilds shards whose `Cargo.lock` the PR
   changes, plus — when flake.nix/flake.lock/patches are touched — a deterministic sample from the
