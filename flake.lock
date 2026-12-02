@@ -7,16 +7,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1790413835,
-        "narHash": "sha256-zTjxJO6lKWmvHxcD3Go3cwtuig0pt8Zb3Dd4RDO4bow=",
-        "owner": "obsidiansystems",
+        "lastModified": 1796169643,
+        "narHash": "sha256-1ovD+aLuOrq1gef3Ek4XqlqFRqoCd6DGJK73ckzGdwM=",
+        "owner": "lisanna-dettwyler",
         "repo": "cargo-dyndrv",
-        "rev": "06c7f971419145ad2d84880e07c9a9986e3206c5",
+        "rev": "1dcaa5fa82cd722c3e2873469822a2eed093f590",
         "type": "github"
       },
       "original": {
-        "owner": "obsidiansystems",
-        "ref": "refs/pull/4/head",
+        "owner": "lisanna-dettwyler",
+        "ref": "refs/pull/1/head",
         "repo": "cargo-dyndrv",
         "type": "github"
       }

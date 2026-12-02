@@ -14,4 +14,3 @@ path = "/dev/null"
 [workspace]
 
 [dependencies]
-worker-wasm-interactions-rs = "=0.0.1"

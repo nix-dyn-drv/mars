@@ -14,4 +14,3 @@ path = "/dev/null"
 [workspace]
 
 [dependencies]
-wasmio = "=0.0.13"

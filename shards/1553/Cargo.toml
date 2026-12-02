@@ -14,5 +14,3 @@ path = "/dev/null"
 [workspace]
 
 [dependencies]
-vyre-std = "=0.1.0"
-vyre-wgpu = "=0.1.0"

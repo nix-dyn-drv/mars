@@ -14,6 +14,7 @@ path = "/dev/null"
 [workspace]
 
 [dependencies]
+protobuf = "=3.5.1"
 xstack-circuit = "=0.2.17"
 xstack-dnsaddr = "=0.2.17"
 xstack-quic = "=0.2.17"
