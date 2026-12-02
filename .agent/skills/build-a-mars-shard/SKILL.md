@@ -16,7 +16,12 @@ A shard is `shards/<N>/` — one dummy package (`MARS`, bin `dummy`, `path = "/d
   `experimental-features`. Upstream nix ≥ 2.31 pre builds the DDs here; CI instead remote-builds onto
   the Slurm cluster through nsh (`--store nsh://`, see `.github/workflows/build.yml`).
 - Network for flake inputs: pinned nixpkgs-unstable, oxalica/rust-overlay, and
-  `github:obsidiansystems/cargo-dyndrv/refs/pull/4/head` plus `patches/cargo-dyndrv-mars.patch`.
+  `github:lisanna-dettwyler/cargo-dyndrv/refs/pull/1/head` (upstream PR 4 + the shard fixes; its
+  overlay provides `buildDynamicCrate`). The PR head branch is `cargo-feature-env` on tomberek's
+  fork: push there, then `nix flake lock --update-input cargo-dyndrv` (GitHub updates
+  `refs/pull/1/head` a few seconds after the push). Test a local dyndrv change with
+  `nix build .#N --override-input cargo-dyndrv path:/tmp/fork`. The old in-repo
+  `patches/cargo-dyndrv-mars.patch` is gone (removed when the fork was pinned).
 - The `crates.io-index` submodule is only needed to regenerate shards (`gen-crates`), not to build one.
 
 ## Build and prove
@@ -29,6 +34,13 @@ ls /nix/store/*-syn-*                          # per-crate outputs: lib<name>.rl
 ```
 
 Pick a target by size when triaging: `grep -c '^\[\[package\]\]' shards/*/Cargo.lock | sort -t: -k2 -n`.
+
+Iterate on one crate without building its whole shard — every lock-file library unit is reachable as
+a flake output (`shards/index.json` maps crate+version → shard; `tools/gen-index.py` regenerates it):
+
+```bash
+nix build --no-link -L '.#crates.wgpu."30.0.1"'   # that crate and its deps only, via the shard's crates.drv
+```
 
 Sweep many shards cheaply (each failure is isolated, keep-going semantics per invocation):
 
@@ -51,7 +63,12 @@ crates.io-index/<shard>/<name>         # index JSON: jq 'select(.vers=="X") | .f
 
 ## Fixing a system dependency (the supported mechanism)
 
-Two layers of extern config (`ExternConfig { inputs, env, path }`):
+Two layers of extern config (`ExternConfig { inputs, env, path, rustflags }`; all fields default to
+empty, so `extern = { "web-sys" = { rustflags = [ "--cfg" "web_sys_unstable_apis" ]; }; };` is the
+whole entry. `rustflags` goes on that crate's own compile units — for crates whose real API surface
+is gated behind a plain rustc `--cfg` no manifest can set (web-sys unstable bindings). Lookup is
+first-match-wins and entries do not merge: any entry keyed to a crate replaces the `"*"` entry for
+that crate entirely, so if it also has a build script re-state the env/path it needs):
 
 - `externFor pkgs` in `flake.nix`: default map. Bare crate-name keys (`"openssl-sys"`) cover every
   version in the lock; a `"*"` entry gives every build script pkg-config, cmake, protoc, python3,
@@ -97,12 +114,15 @@ Worked example (shard 308, pbc-ffi needing `<gmp.h>`), added to `flake.nix`:
 |---|---|---|
 | `Could not run pkg-config …` / missing `.pc` | system dep not declared | extend `externFor` (`pcDirs` + crate name) |
 | `fatal error: <x>.h: No such file or directory` | cc-rs/raw gcc header gap | check whether the build.rs can probe (pkg-config → `pcDirs` entry); if not, per-shard extern with `inputs` + `CFLAGS` (see 308) |
-| build.rs unwraps `PROFILE`, `NUM_JOBS`, `RUSTDOC`, `CARGO_ENCODED_RUSTFLAGS`, `CARGO_MANIFEST_LINKS` | missing cargo env | already fixed by `patches/cargo-dyndrv-mars.patch`; extend the patch if a new var shows up |
+| build.rs unwraps `PROFILE`, `NUM_JOBS`, `RUSTDOC`, `CARGO_ENCODED_RUSTFLAGS`, `CARGO_MANIFEST_LINKS` | missing cargo env | already fixed in the fork; send a branch/PR there if a new var shows up |
+| hundreds of E0277 "X cannot be shared between threads safely" / feature-gated code silently absent (wgpu-core's cfg_aliases `send_sync`, cranelift, blst, ahash 0.7) | build-script feature env: cargo sets `CARGO_FEATURE_*` to `1`; empty values make every `feature = ...` condition in build scripts false (`cfg_aliases!` compares `== "1"`) | fixed on fork branch `cargo-feature-env` (commit c5c7ab5); verify it is merged before debugging this class again |
+| Windows-only crate pinned ungated fails on Linux: `windows-future 0.3.x` E0425 (`windows_core::imp::IMarshal`, `windows_threading::submit` are cfg(windows)-only inside, but its std path uses them unconditionally) — reached via e.g. dx9's ungated `windows = "=0.62.2"` | crate cannot build for the host platform at all (real cargo fails too; the unit graph from `cargo build --unit-graph` IS host-filtered, so a Windows unit in it means an ungated edge) | exclude the root crate from the shard: delete its line from Cargo.toml and from MARS's lock dep list, then prune unreachable lock blocks (reachability from MARS); gen-crates rewrites this at next relock — durable fix is per-crate constraints (#11) |
 | `has unexpected crate types, ["cdylib","rlib"]` | multi-type unit | already fixed (`pick_crate_type` builds it as `lib`) |
 | `#![deny(warnings)]` trips on newer rustc | lint noise | already fixed (`--cap-lints allow` for registry crates) |
 | `sh: command not found`, `configure: No such file or directory` in build.rs output | autotools flow needs a shell; `"*"` has autoconf/make but no bash/coreutils | crate-name-keyed extern entry = star path ++ `[bash coreutils gawk gnused gnugrep diffutils findutils binutils]` (flake.nix `jemalloc` for jemalloc-sys/tikv-jemalloc-sys, shard 1001) |
 | build.rs unwraps `DEP_<LINKS>_*` → `NotPresent` (wasmtime-wasi ← wasi-common `links = "wasi-common-19"`, shard 1012) | cargo-dyndrv does not propagate custom metadata from dependency build scripts to dependent build scripts | tooling gap: extend the dyndrv patch, else exclude |
 | `.crate` download 404 despite an index entry (tauri-plugin-zsuite-assistant 0.2.0, shard 1079) | tarball deleted from crates.io | dead end unless another version resolves |
+| `couldn't read .../src/../../<dir>/<file>` on a plain rustc unit — `include_str!` path escapes the package root (vyre-driver 0.4.1's `devices/blackwell_120.toml`, shard 1553) | published tarball lacks the workspace-sibling file; cargo never packages outside the crate dir, so every crates.io consumer fails | check newer versions in the required range (`find crates.io-index -name <c> | xargs jq .vers`); if the dependents pin an exact old family with no fixed release (vyre-std 0.1.0 → vyre ^0.4.0 → driver ^0.4.1, only 0.4.1 exists), exclude; empty leftover shards still build — dyndrv gives a zero-unit crates derivation an inert placeholder output |
 | `VcpkgNotFound`, or build.rs demands a vcpkg tree (shard 1216 / sdl2-sys via red-sdl's `use-vcpkg`) | features force vcpkg discovery; extern cannot redirect it, no build-script skip exists | exclude the crate from shards, or provide real vcpkg provisioning — new machinery, not an override |
 | "requires a nightly or dev version of Rust" (pyo3 0.8.5), "older versions of wasm-bindgen are incompatible" (shard 1370) | crate too old for the pinned stable rustc | needs per-shard toolchain pinning or exclusion |
 | build.rs downloads vendor binaries (mosek, shard 1122/835) | network in sandbox | pre-fetch as a fixed-output derivation and pass via `inputs` |
