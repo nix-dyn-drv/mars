@@ -16,5 +16,4 @@ path = "/dev/null"
 [dependencies]
 cargo-deprecate = "=1.0.1"
 deepmonkey-2d = "=0.1.0"
-dx9 = "=0.1.8"
 lightgbm-metal-rs = "=0.1.1"
