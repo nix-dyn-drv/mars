@@ -220,6 +220,17 @@
     in
     {
       overrides = {
+        "1595" = pkgs: {
+          extern = {
+            # xbp pulls the `libxdo`/`libxdo-sys` FFI stack; libxdo-sys just emits `-lxdo` with no
+            # search path, so the final dummy bin needs -L into nixpkgs' xdotool (its Makefile
+            # installs libxdo.so alongside the binary). Keyed by bare name: the root package is MARS.
+            "MARS" = {
+              inputs = [ "${pkgs.xdotool}" ];
+              rustflags = [ "-L${pkgs.xdotool}/lib" ];
+            };
+          };
+        };
         "308" = pkgs: {
           extern = {
             # pbc-ffi vendors the pbc headers but its bridge includes <gmp.h>; cc-rs takes the
