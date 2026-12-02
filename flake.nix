@@ -10,7 +10,7 @@
     cargo-dyndrv = {
       # Lisanna's fork, branch `mars`: upstream PR 4 plus the shard fixes and the `crates.drv`
       # output (`exposeCrates`); its overlay provides buildDynamicCrate.
-      url = "github:lisanna-dettwyler/cargo-dyndrv/mars";
+      url = "github:lisanna-dettwyler/cargo-dyndrv/refs/pull/1/head";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -79,6 +79,7 @@
                 libtool
                 nasm
                 clang
+                git
               ]
             );
             env = {
@@ -195,6 +196,10 @@
           "webkit2gtk-sys" = pcWith pkgs.webkitgtk_4_1;
           "sn_protocol" = sn-rustfmt;
           "sn_service_management" = sn-rustfmt;
+          # bhwi-wasm and friends use web-sys's HID/Serial/USB bindings, which are gated behind a
+          # plain `#[cfg(web_sys_unstable_apis)]` on top of their features; cargo users pass that
+          # in global RUSTFLAGS, dyndrv takes it from the extern entry (rustflags).
+          "web-sys" = { rustflags = [ "--cfg" "web_sys_unstable_apis" ]; };
         };
 
       eachDefaultSystem =
