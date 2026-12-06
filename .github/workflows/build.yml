@@ -46,8 +46,10 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    # weekly full sweep; keeps the scoreboard fresh as rust-overlay/nixpkgs inputs move
-    - cron: '23 5 * * 6'
+    # daily full sweep (weekly until Dec 2026); keeps the scoreboard fresh as rust-overlay/nixpkgs
+    # inputs move. The worker fleet autoscales with the queue, so a sweep costs nodes only while
+    # it runs.
+    - cron: '23 5 * * *'
   push:
     branches: [main]
     paths:
