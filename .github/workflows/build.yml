@@ -46,8 +46,10 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    # weekly full sweep; keeps the scoreboard fresh as rust-overlay/nixpkgs inputs move
-    - cron: '23 5 * * 6'
+    # daily full sweep (weekly until Dec 2026); keeps the scoreboard fresh as rust-overlay/nixpkgs
+    # inputs move. The worker fleet autoscales with the queue, so a sweep costs nodes only while
+    # it runs.
+    - cron: '23 5 * * *'
   push:
     branches: [main]
     paths:
@@ -199,14 +201,24 @@ jobs:
           NSH_SSH_KEY: ${{ secrets.MARS_NSH_SSH_KEY }}
         run: |
           set -euo pipefail
-          nix build "$NSH_FLAKE#nix-scheduler-hook" --out-link /tmp/nsh
+          # codeberg answers a burst of eight concurrent clones with 504s now and then (run
+          # 46672402571 lost seven of its eight chunks that way before building anything), so
+          # the two commands that fetch the nsh flake retry with a growing pause (5 min at most).
+          retry() {
+            local n=0
+            until "$@"; do
+              n=$((n + 1)); [ "$n" -ge 6 ] && return 1
+              echo "retry $n/5 in $((n * 20))s: $*" >&2; sleep $((n * 20))
+            done
+          }
+          retry nix build "$NSH_FLAKE#nix-scheduler-hook" --out-link /tmp/nsh
           # The plugin is linked against the nix the nsh flake pins (a development build), not the
           # installer's; every nsh-store command below runs that nix, taken from the flake's lock.
           # `#nix-cli` is the CLI component the plugin shares its libnix* closure with and is what
           # the mars workers seed into niks3; `#nix` is the "everything" package, which runs the
           # whole functional test suite as its install check (an hour on a runner, and it fails
           # inside the worker pods).
-          nixref=$(nix flake metadata --json "$NSH_FLAKE" \
+          nixref=$(retry nix flake metadata --json "$NSH_FLAKE" \
             | jq -r '.locks.nodes.nix.locked | "github:\(.owner)/\(.repo)/\(.rev)"')
           nix build "$nixref#nix-cli" --out-link /tmp/nsh-nix
           echo "nsh-nix=/tmp/nsh-nix/bin/nix ($(/tmp/nsh-nix/bin/nix --version))"

@@ -2,6 +2,11 @@
 
 Massive Assortment of Rust Stuff
 
+Think of it as [crater](https://github.com/rust-lang/crater), but run to keep the results.
+Crater compiles (and tests) every crate on crates.io to catch regressions in a new Rust release, then throws the builds away.
+MARS also compiles all of crates.io, and stores each compiled crate in a shared cache, so a project that depends on that crate downloads it instead of compiling it again.
+The builds use [Nix](https://nixos.org), which identifies each compiled crate by exactly what went into it (source, compiler, features, dependencies), so a cached result is reused only when it really is the same build.
+
 <!-- INSERT ART HERE -->
 
 ## How to use

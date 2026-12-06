@@ -119,9 +119,9 @@
               PKG_CONFIG_PATH = "${pcClosure p}:${pcDirs}";
             };
           };
-          # jemalloc's build.rs drives an autotools configure+make through sh, so
-          # its build script needs a shell and the coreutils the scripts call.
-          jemalloc = {
+          # build scripts that drive autotools or plain make (jemalloc, vendored Lua)
+          # invoke sh and coreutils from their Makefiles; star.path has neither.
+          shellScripts = {
             path = star.path ++ map (p: "${lib.getBin p}/bin") (
               with pkgs.buildPackages;
               [
@@ -141,6 +141,40 @@
           sn-rustfmt = {
             path = star.path ++ [ "${lib.getBin pkgs.rustfmt}/bin" ];
             env = star.env;
+          };
+          # c2rust-ast-exporter's CMakeLists clones tinycbor at a pinned commit; the sandbox
+          # has no network, so serve that exact source as a local git repo (on branch `mars`)
+          # and force the repo URL/tag through a cmake initial-cache file, since the crate's
+          # build.rs gives no -D passthrough but honors CMAKE_TOOLCHAIN_FILE.
+          tinycborGit = pkgs.runCommand "tinycbor-git-for-c2rust" {
+            nativeBuildInputs = [ pkgs.git ];
+          } ''
+            mkdir -p $out
+            tar xzf ${pkgs.fetchurl {
+              url = "https://github.com/intel/tinycbor/archive/d393c16f3eb30d0c47e6f9d92db62272f0ec4dc7.tar.gz";
+              sha256 = "sha256-oZ06wL3nVjVn0rzg774iwqIz87TueGEiYspGO8hCpbc=";
+            }} --strip-components=1 -C $out
+            cd $out
+            export GIT_AUTHOR_NAME=mars GIT_AUTHOR_EMAIL=mars@invalid \
+                   GIT_COMMITTER_NAME=mars GIT_COMMITTER_EMAIL=mars@invalid \
+                   GIT_AUTHOR_DATE='@0 +0000' GIT_COMMITTER_DATE='@0 +0000'
+            git init -q -b mars
+            git add -A
+            git commit -qm tinycbor
+          '';
+          tinycborCache = pkgs.writeText "c2rust-tinycbor-cache.cmake" ''
+            set(TINYCBOR_REPO "${tinycborGit}" CACHE STRING "" FORCE)
+            set(TINYCBOR_TAG "mars" CACHE STRING "" FORCE)
+          '';
+          # ast-exporter's build.rs emits rustc-link-search only for its LLVM_LIB_DIR, but
+          # nixpkgs splits libLLVM* (llvm.lib) from the clang libs (clang-unwrapped.lib);
+          # merge them so the -lclang-cpp / -lLLVM-21 it requests resolve at link time.
+          clangLlvmLibs = pkgs.symlinkJoin {
+            name = "c2rust-clang-llvm-libs";
+            paths = [
+              (lib.getLib pkgs.llvmPackages.clang-unwrapped)
+              (lib.getLib pkgs.llvmPackages.llvm)
+            ];
           };
         in
         lib.genAttrs [
@@ -174,8 +208,10 @@
             };
           };
           "*" = star;
-          "jemalloc-sys" = jemalloc;
-          "tikv-jemalloc-sys" = jemalloc;
+          "jemalloc-sys" = shellScripts;
+          "tikv-jemalloc-sys" = shellScripts;
+          # vendored Lua 5.4 built by plain make; its Makefile calls sh (shard 1422)
+          "suricata-lua-sys" = shellScripts;
           # probes smbclient via pkg-config; samba is too heavy for the global pcDirs
           "pavao-sys" = pcWith pkgs.samba;
           # nixpkgs pcsclite ships no .pc; pcsc-sys build.rs honours PCSC_LIB_DIR instead
@@ -196,6 +232,29 @@
           "webkit2gtk-sys" = pcWith pkgs.webkitgtk_4_1;
           "sn_protocol" = sn-rustfmt;
           "sn_service_management" = sn-rustfmt;
+          # c2rust-ast-exporter compiles a C++ libclang exporter with cmake; its build.rs
+          # wants llvm-config and the LLVM/Clang cmake packages + dev headers. nixpkgs'
+          # default LLVM (21) is the newest supported by c2rust-build-paths (shard 339).
+          "c2rust-ast-exporter" = {
+            # jemalloc.path = star + sh/coreutils, needed by tinycbor's make steps
+            path = jemalloc.path ++ [
+              "${lib.getDev pkgs.llvmPackages.llvm}/bin"
+              "${lib.getBin pkgs.git}/bin"
+              "${lib.getBin pkgs.patch}/bin"
+            ];
+            env = star.env // {
+              LLVM_CONFIG_PATH = "${lib.getDev pkgs.llvmPackages.llvm}/bin/llvm-config";
+              LLVM_LIB_DIR = "${clangLlvmLibs}/lib";
+              CMAKE_LLVM_DIR = "${lib.getDev pkgs.llvmPackages.llvm}/lib/cmake/llvm";
+              CMAKE_CLANG_DIR = "${lib.getDev pkgs.llvmPackages.clang-unwrapped}/lib/cmake/clang";
+              CMAKE_TOOLCHAIN_FILE = tinycborCache;
+              GIT_CONFIG_NOSYSTEM = "1";
+              GIT_CONFIG_COUNT = "1";
+              # the store repo is root-owned; builders run as nixbld
+              GIT_CONFIG_KEY_0 = "safe.directory";
+              GIT_CONFIG_VALUE_0 = "*";
+            };
+          };
           # bhwi-wasm and friends use web-sys's HID/Serial/USB bindings, which are gated behind a
           # plain `#[cfg(web_sys_unstable_apis)]` on top of their features; cargo users pass that
           # in global RUSTFLAGS, dyndrv takes it from the extern entry (rustflags).
