@@ -236,8 +236,8 @@
           # wants llvm-config and the LLVM/Clang cmake packages + dev headers. nixpkgs'
           # default LLVM (21) is the newest supported by c2rust-build-paths (shard 339).
           "c2rust-ast-exporter" = {
-            # jemalloc.path = star + sh/coreutils, needed by tinycbor's make steps
-            path = jemalloc.path ++ [
+            # shellScripts.path = star + sh/coreutils, needed by tinycbor's make steps
+            path = shellScripts.path ++ [
               "${lib.getDev pkgs.llvmPackages.llvm}/bin"
               "${lib.getBin pkgs.git}/bin"
               "${lib.getBin pkgs.patch}/bin"
