@@ -259,6 +259,15 @@
           # plain `#[cfg(web_sys_unstable_apis)]` on top of their features; cargo users pass that
           # in global RUSTFLAGS, dyndrv takes it from the extern entry (rustflags).
           "web-sys" = { rustflags = [ "--cfg" "web_sys_unstable_apis" ]; };
+          # xbp -> libxdo -> libxdo-sys: its build script emits only `rustc-link-lib=xdo`, so the
+          # unit that finally links needs nixpkgs' xdotool on its search path (the Makefile
+          # installs libxdo.so next to the binary). linkSearch rides along to every dependent
+          # unit like cargo's rustc-link-search, so one entry covers every shard that pulls the
+          # stack (1595); star keeps the build script's path/env since entries do not merge.
+          "libxdo-sys" = star // {
+            inputs = [ "${pkgs.xdotool}" ];
+            linkSearch = [ "${pkgs.xdotool}/lib" ];
+          };
         };
 
       eachDefaultSystem =
