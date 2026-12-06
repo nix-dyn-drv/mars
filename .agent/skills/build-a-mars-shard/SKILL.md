@@ -63,10 +63,13 @@ crates.io-index/<shard>/<name>         # index JSON: jq 'select(.vers=="X") | .f
 
 ## Fixing a system dependency (the supported mechanism)
 
-Two layers of extern config (`ExternConfig { inputs, env, path, rustflags }`; all fields default to
+Two layers of extern config (`ExternConfig { inputs, env, path, rustflags, linkSearch }`; all fields default to
 empty, so `extern = { "web-sys" = { rustflags = [ "--cfg" "web_sys_unstable_apis" ]; }; };` is the
 whole entry. `rustflags` goes on that crate's own compile units — for crates whose real API surface
-is gated behind a plain rustc `--cfg` no manifest can set (web-sys unstable bindings). Lookup is
+is gated behind a plain rustc `--cfg` no manifest can set (web-sys unstable bindings). `linkSearch` lists native library directories and,
+with the entry's `inputs`, reaches every unit that depends on the crate (the final link included),
+like cargo's `rustc-link-search`: use it when a `-sys` build script only emits `rustc-link-lib`
+(libxdo-sys, shard 1595). Lookup is
 first-match-wins and entries do not merge: any entry keyed to a crate replaces the `"*"` entry for
 that crate entirely, so if it also has a build script re-state the env/path it needs):
 
