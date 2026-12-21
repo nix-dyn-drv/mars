@@ -72,10 +72,11 @@ def parse(text, crates=None):
 
     crates: the shard's `<name>-<version>` strings (from shards/index.json); a failed derivation
     with one of those names is a crate failure, anything else (the dummy package, src) a shard
-    failure. Returns {'attempted': [...], 'failures': [...], 'notes': [...], 'infra': bool}.
+    failure. Returns {'attempted': [...], 'failures': [...], 'notes': [...], 'header': [...],
+    'infra': bool}: notes are stray error lines, header the leading "# " comments.
     """
     crates = set(crates or ())
-    attempted, failures, notes = [], [], []
+    attempted, failures, notes, header = [], [], [], []
     seen = set()
     infra = False
     lines = text.split("\n")
@@ -83,7 +84,7 @@ def parse(text, crates=None):
     while i < len(lines):
         line = lines[i]
         if line.startswith("# "):
-            notes.append(line[2:])
+            header.append(line[2:])
             i += 1
             continue
         m = BUILDING.match(line)
@@ -137,7 +138,7 @@ def parse(text, crates=None):
     # the client cancels its reservation after any failure; only a cancel or a lost connection
     # without a failed derivation points at the infrastructure
     infra = infra and not failures
-    return {"attempted": attempted, "failures": failures, "notes": notes, "infra": infra}
+    return {"attempted": attempted, "failures": failures, "notes": notes, "header": header, "infra": infra}
 
 
 def summary_line(failure):

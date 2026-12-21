@@ -238,7 +238,8 @@ async function renderShard(n) {
       f.excerpt.length ? h('pre', { class: 'excerpt' }, f.excerpt.join('\n')) : h('p', { class: 'meta' }, 'no build output was captured'));
   }
   if (d.infra) parts.push(h('p', null, 'The build was cut short by the infrastructure (cancelled reservation, lost connection or timeout), not by a crate.'));
-  for (const note of d.notes) parts.push(h('p', { class: 'meta mono' }, note));
+  for (const note of d.notes) parts.push(h('p', { class: 'mono' }, note));
+  for (const line of d.header || []) parts.push(h('p', { class: 'meta' }, line));
   if (d.log) parts.push(h('details', null, h('summary', null, 'full stored log'), h('pre', null, d.log)));
   const crates = d.crates.map((c) => c);
   const order = { f: 0, n: 1, p: 1, u: 2 };

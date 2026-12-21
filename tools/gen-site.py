@@ -103,7 +103,7 @@ def main():
         entry = board.get(shard)
         status = entry["status"] if entry else "untracked"
         names = {f"{n}-{v}" for n, v in crates}
-        log, parsed, logged = "", {"attempted": [], "failures": [], "notes": [], "infra": False}, False
+        log, parsed, logged = "", {"attempted": [], "failures": [], "notes": [], "header": [], "infra": False}, False
         path = os.path.join(logdir, f"{shard}.log")
         if os.path.isfile(path):
             with open(path, encoding="utf-8", errors="replace") as f:
@@ -131,7 +131,8 @@ def main():
             "shard": shard, "status": status, "run": entry["run"] if entry else "",
             "date": entry["date"] if entry else "", "logged": logged,
             "crates": [[n, v, st(n, v)] for n, v in crates],
-            "failures": parsed["failures"], "notes": parsed["notes"], "infra": parsed["infra"],
+            "failures": parsed["failures"], "notes": parsed["notes"], "header": parsed["header"],
+            "infra": parsed["infra"],
             "log": log,
         }
 
@@ -181,7 +182,7 @@ def main():
         "shards": {
             s: [d["status"], d["run"], d["date"], len(d["crates"]),
                 d["failures"][0]["drv"] if d["failures"] else "",
-                d["failures"][0]["summary"] if d["failures"] else ("" if not d["notes"] else d["notes"][-1][:200]),
+                d["failures"][0]["summary"] if d["failures"] else (d["notes"][-1][:200] if d["notes"] and d["status"] == "fail" else ""),
                 int(d["logged"])]
             for s, d in details.items()
         },
