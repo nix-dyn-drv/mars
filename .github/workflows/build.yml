@@ -12,7 +12,16 @@
 #   MARS_NSH_JWT      a Slurm JWT for slurmrestd (scontrol token username=<user> lifespan=...)
 #   MARS_NSH_SSH_KEY  the private key nsh uses to reach the workers' sshd (port 2222)
 # Repository variables:
-#   MARS_SLURM_API_HOST  the restapi load balancer's DNS name (internal, inside the tunnel)
+#   MARS_SLURM_API_HOST  the restapi load balancer's DNS name (internal, inside the tunnel); the
+#                        secret of the same name wins when set, so the name stays out of logs
+#   MARS_NSH_SSH_USER    the user nsh logs in as on the workers' port 2222 (default nsh)
+#   MARS_NSH_REMOTE_STORE the store the workers' "nix-daemon --stdio" serves (default daemon, the pod's
+#                        daemon socket; auto/local where the login is root and there is no daemon)
+#   MARS_NSH_SUBMIT_SCRIPT fs-poll = the reservation script waits for the outputs to appear in the
+#                        store without touching the nix database (workers without a daemon socket)
+#   MARS_NSH_SEED_NIX    true = copy the nsh flake's nix (the fork the shards need, builder-rpc-v0) to
+#                        every x86 worker over ssh-ng before building and run the workers' daemon
+#                        from it, for worker images whose own nix is not the fork
 #   MARS_NSH_FLAKE       nsh flake ref, default git+https://codeberg.org/lisanna/nix-scheduler-hook?ref=mars-cancel-on-failure
 #                        (dev-saronic plus the release of a reservation whose build did not finish)
 #
@@ -156,7 +165,7 @@ jobs:
     name: build (chunk ${{ matrix.id }})
     env:
       NSH_FLAKE: ${{ vars.MARS_NSH_FLAKE || 'git+https://codeberg.org/lisanna/nix-scheduler-hook?ref=mars-cancel-on-failure' }}
-      SLURM_API_HOST: ${{ vars.MARS_SLURM_API_HOST }}
+      SLURM_API_HOST: ${{ secrets.MARS_SLURM_API_HOST || vars.MARS_SLURM_API_HOST }}
     steps:
       - uses: actions/checkout@v5
 
@@ -232,6 +241,39 @@ jobs:
           # The heredoc is unquoted so $SLURM_API_HOST expands, which means bash also runs any
           # backtick span in these comments (a backticked nix-daemon ran on every runner, run
           # 46672402571): quote with double quotes here, never backticks.
+          # Where the workers have no nix daemon socket (the login is root with a plain local store),
+          # the job user cannot open the store's lock files, so the reservation script must not run
+          # nix-store at all: it waits for the output paths on the filesystem instead (nsh fills
+          # %3% store dir, %4% wanted output names, %5% the job's root file; CA outputs have no path
+          # and wait for the root file the client creates).
+          # Workers whose image ships a plain nix cannot build the shards (their dynamic derivations
+          # require the fork's builder-rpc-v0): seed the nsh flake's nix into each x86 worker's store
+          # over ssh-ng (only the paths it lacks; the addresses come from slurmrestd) and point nsh's
+          # remote daemon at it. A worker that cannot be seeded is reported, not fatal, so one
+          # drained node does not stop the chunk.
+          bindir=/bin
+          if [ "${{ vars.MARS_NSH_SEED_NIX }}" = true ]; then
+            bindir="$(readlink -f /tmp/nsh-nix)/bin"
+            nodes=$(curl -fsS --max-time 30 -H "X-SLURM-USER-TOKEN: $NSH_JWT" \
+              "http://$SLURM_API_HOST:6820/slurm/v0.0.43/nodes" \
+              | jq -r '.nodes[] | select((.partitions // []) | index("x86")) | .address // .hostname')
+            for node in $nodes; do
+              if sudo /tmp/nsh-nix/bin/nix copy --no-check-sigs --to "ssh-ng://root@$node:2222" /tmp/nsh-nix; then
+                echo "seeded the fork's nix on $node"
+              else
+                echo "::warning::could not seed the fork's nix on $node"
+              fi
+            done
+          fi
+          extra=
+          if [ "${{ vars.MARS_NSH_SUBMIT_SCRIPT }}" = fs-poll ]; then
+            sudo tee /etc/nix/nsh-submit.sh >/dev/null <<'EOS'
+          #!/bin/sh
+          for path in %4%; do while [ ! -e %3%/$path ]; do sleep 0.5; done; done
+          [ -n "%4%" ] || while [ ! -e "%5%" ]; do sleep 1; done
+          EOS
+            extra='submit-script = /etc/nix/nsh-submit.sh'
+          fi
           sudo tee /etc/nix/nsh.conf >/dev/null <<EOF
           slurm-api-host = $SLURM_API_HOST
           slurm-api-port = 6820
@@ -243,12 +285,13 @@ jobs:
           # image, SLURMD_SSH_USER); its "nix-daemon --stdio" proxies to the pod's real nix daemon,
           # which trusts it. /bin/nix-daemon in the image is the fork's nix (builder-rpc-v0, the
           # same derivation as /tmp/nsh-nix here), so no store path needs seeding on the node.
-          ssh-user = nsh
-          remote-nix-bin-dir = /bin
+          ssh-user = ${{ vars.MARS_NSH_SSH_USER || 'nsh' }}
+          remote-nix-bin-dir = $bindir
           # Make the login's "nix-daemon --stdio" forward to the pod's daemon: nix resolves the
           # default "auto" store to "local" when /nix/var/nix is writable by the user (it is, in
           # the CI image), and the unprivileged login then dies on the db lock (run 44963866329).
-          remote-store = daemon
+          remote-store = ${{ vars.MARS_NSH_REMOTE_STORE || 'daemon' }}
+          $extra
           systems = x86_64-linux aarch64-linux
           system-features = builder-rpc-v0 big-parallel benchmark
           remote-building = true
