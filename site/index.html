@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARS status</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1><a href="#">MARS status</a></h1>
+    <span id="meta" class="meta">loading…</span>
+  </div>
+  <div id="totals" class="totals"></div>
+  <div class="search">
+    <input id="q" type="search" autocomplete="off" spellcheck="false"
+           placeholder="crate name, shard number or error text — press / to focus">
+    <div id="filters" class="chips">
+      <button data-f="">all</button>
+      <button data-f="fail">failing</button>
+      <button data-f="pass">passing</button>
+      <button data-f="n">not built</button>
+      <button data-f="u">unbuilt</button>
+    </div>
+    <span id="loadstate" class="meta"></span>
+  </div>
+</header>
+<main>
+  <section id="results"></section>
+  <section id="detail" hidden></section>
+</main>
+<footer>
+  <p>Every push to main builds every shard on the cluster and this page is that run's result: per-shard pass/fail
+  from the run, per-crate status and error excerpts from the run's build logs (nothing is stored in the repository;
+  passes come from the cache, failures are not cached and rebuild every time). A crate version is <b>pass</b> when the
+  shard that provides it built, <b>failed</b> when its own derivation failed there, <b>not built</b> when that shard
+  failed on another derivation (the build stops at the first failure), <b>unbuilt</b> when the run did not get to the
+  shard (its chunk reached the 6 h ceiling or died). A crate version appears in many shards' lock files; the page
+  follows the shard <code>shards/index.json</code> names and lists the other shards it failed in.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

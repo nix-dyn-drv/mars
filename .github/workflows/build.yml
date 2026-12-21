@@ -25,19 +25,20 @@
 #   MARS_NSH_FLAKE       nsh flake ref, default git+https://codeberg.org/lisanna/nix-scheduler-hook?ref=mars-cancel-on-failure
 #                        (dev-saronic plus the release of a reservation whose build did not finish)
 #
-# `shards`: "changed" (shards whose Cargo.lock changed in the pushed range, the default), "all",
-# or an explicit space-separated list. The list is split into `chunks` parallel jobs; each job has
+# `shards` (workflow_dispatch): "all" (what every push to main and the daily sweep build), "changed"
+# (shards whose Cargo.lock changed in HEAD~1..HEAD) or an explicit space-separated list. The list is split into `chunks` parallel jobs; each job has
 # GitHub's 6 h ceiling, so keep chunks small enough for that (the cluster keeps the finished
 # derivations either way, a rerun only submits what is missing).
 #
-# Scoreboard: every shard build records an exact pass/fail line (`status.tsv` artifact); the
-# `scoreboard` job merges them into `ci/scoreboard.tsv` (shard <TAB> pass|fail <TAB> run id <TAB>
-# date) on the orphan branch `scoreboard`, force-pushed - never onto main, so it triggers nothing.
-# Read it with
-#   git fetch origin scoreboard && git show origin/scoreboard:ci/scoreboard.tsv
-# Pull requests rebuild their changed locks plus - when flake.nix/flake.lock/patches are touched,
-# which moves every derivation - a PR-seeded sample of 128 failing + 64 passing baseline shards;
-# the job comments newly-green / regressions. PR runs read the scoreboard but never write it.
+# Status page: every shard build records an exact pass/fail line (`status.tsv`) and its build log
+# (`logs/<shard>.log`) as run artifacts, and the `site` job turns a full build of main into the
+# status page (tools/gen-site.py, site/) on GitHub Pages. Nothing is tracked in the repository:
+# every push to main builds every shard (passes substitute from the cache; failures are not cached,
+# so they rebuild and their logs are fresh) and the page is that run's result, whatever a chunk
+# reached before the 6 h ceiling. Pull requests rebuild their changed locks plus - when
+# flake.nix/flake.lock/patches are touched, which moves every derivation - a PR-seeded sample of
+# 128 failing + 64 passing shards taken from the published page; the `report` job comments
+# newly-green / regressions.
 name: build
 
 on:
@@ -55,8 +56,8 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    # daily full sweep (weekly until Dec 2026); keeps the scoreboard fresh as rust-overlay/nixpkgs
-    # inputs move. The worker fleet autoscales with the queue, so a sweep costs nodes only while
+    # daily full sweep of main: republishes the status page on days without commits too, as the
+    # cluster and the caches move. The worker fleet autoscales with the queue, so a sweep costs nodes only while
     # it runs.
     - cron: '23 5 * * *'
   push:
@@ -66,6 +67,8 @@ on:
       - flake.nix
       - flake.lock
       - patches/**
+      - site/**
+      - tools/**
       - .github/workflows/build.yml
 
 # One run at a time across the whole repository, not per ref: every chunk index owns one
@@ -85,8 +88,10 @@ jobs:
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       count: ${{ steps.plan.outputs.count }}
+      mode: ${{ steps.plan.outputs.mode }}
     env:
       EVENT: ${{ github.event_name }}
+      SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
       INPUT_MODE: ${{ inputs.shards }}
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
@@ -101,8 +106,8 @@ jobs:
         run: |
           set -euo pipefail
           case "$EVENT" in
-            pull_request) MODE=pr ;;
-            schedule)     MODE=all ;;
+            pull_request)  MODE=pr ;;
+            schedule|push) MODE=all ;;
             *)            MODE="${INPUT_MODE:-changed}" ;;
           esac
 
@@ -111,12 +116,17 @@ jobs:
             # (a) lock edits: rebuild exactly the touched shards.
             changed=$(git diff --name-only "$BASE_SHA...HEAD" -- 'shards/*/Cargo.lock' | cut -d/ -f2 | sort -u)
             list="$changed"
-            # (b) flake/patch changes affect every derivation: sample the baseline scoreboard.
+            # (b) flake/patch changes affect every derivation: sample the published page, the last
+            #     full build of main (nothing in the repository tracks it).
             FAIL_CAP=128 GREEN_CAP=64
             fail_sample="" green_sample=""
             if ! git diff --quiet "$BASE_SHA...HEAD" -- flake.nix flake.lock patches; then
-              if git fetch -q origin scoreboard 2>/dev/null \
-                 && git show origin/scoreboard:ci/scoreboard.tsv > /tmp/baseline.tsv; then
+              if curl -fsS --max-time 30 "$SITE_URL/data/summary.json" -o /tmp/summary.json; then
+                python3 - <<'PY' > /tmp/baseline.tsv
+          import json
+          for n, row in json.load(open("/tmp/summary.json"))["shards"].items():
+              print(f"{n}\t{row[0]}")
+          PY
                 # deterministic shuffle seeded by the PR number (GNU shuf has no --seed): reruns of
                 # one commit sample the same shards, different PRs sample different ones.
                 sample() { awk -v s="$1" 'BEGIN{srand(s)}{print rand()"\t"$0}' | sort -n | cut -f2-; }
@@ -124,7 +134,7 @@ jobs:
                 green_sample=$(awk -F'\t' '$2=="pass"{print $1}' /tmp/baseline.tsv | sample "$((PR_NUMBER + 1))" | head -"$GREEN_CAP")
                 echo "pr mode: $(wc -w <<<"$changed") changed lock(s) + $(wc -w <<<"$fail_sample") sampled-fail + $(wc -w <<<"$green_sample") sampled-green (flake/patches touched)" >> "$GITHUB_STEP_SUMMARY"
               else
-                echo "pr mode: flake/patches touched but no scoreboard baseline exists yet; run the workflow with shards=all once to create one" >> "$GITHUB_STEP_SUMMARY"
+                echo "pr mode: flake/patches touched but no status page is published yet (the first full build of main publishes it)" >> "$GITHUB_STEP_SUMMARY"
               fi
             fi
             list=$(printf '%s\n%s\n%s\n' "$changed" "$fail_sample" "$green_sample" | sed '/^$/d' | sort -un)
@@ -142,6 +152,7 @@ jobs:
             esac
           fi
 
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           # The program arrives on stdin, so the shard list rides an environment variable
           # (a here-string and a heredoc on the same stdin leave python nothing to read).
           LIST="$list" python3 - "$CHUNKS" <<'PY'
@@ -327,39 +338,47 @@ jobs:
           SHARDS: ${{ matrix.shards }}
           MAX_JOBS: ${{ inputs.max_jobs || '16' }}
           EVENT: ${{ github.event_name }}
+          MODE: ${{ needs.plan.outputs.mode }}
         run: |
           set -euo pipefail
           echo "building $(wc -w <<<"$SHARDS") shard(s): $SHARDS"
           # One nix invocation per shard, MAX_JOBS in flight (same cluster load as one batched
-          # --max-jobs build), so every shard gets an exact pass/fail line for the scoreboard; a
-          # single batched build.log cannot be attributed to shards reliably.
+          # --max-jobs build), so every shard gets an exact pass/fail line and its own log; a single
+          # batched build.log cannot be attributed to shards reliably.
+          # Each shard writes logs/<shard>.log (the status page is generated from them); build.log is
+          # their concatenation, for the summary and the job cleanup below.
+          mkdir -p logs
           printf '%s\n' $SHARDS | xargs -P "$MAX_JOBS" -n1 bash -c '
             s=$1
-            if sudo /tmp/nsh-nix/bin/nix build --store nsh:// --no-link --print-out-paths ".#\"$s\"" >>build.log 2>&1; then
+            if sudo /tmp/nsh-nix/bin/nix build --store nsh:// --no-link --print-out-paths ".#\"$s\"" >"logs/$s.log" 2>&1; then
               printf "%s\tpass\n" "$s"
             else
               printf "%s\tfail\n" "$s"
             fi' _ > status.tsv
+          cat logs/*.log > build.log
           fails=$(awk '$2=="fail"' status.tsv | wc -l)
           passes=$(( $(wc -l < status.tsv) - fails ))
           {
             echo "## chunk ${{ matrix.id }}: $passes pass / $fails fail"
             awk '$2=="fail"{printf "%s ", $1}' status.tsv; echo
-            grep -E "^error: (builder for|Cannot build)" build.log | sed 's/^/- /' | head -30 || true
+            grep -E "^error: (build of|builder for)" build.log | sed 's/^/- /' | head -30 || true
           } >> "$GITHUB_STEP_SUMMARY"
-          # A PR chunk is not red just because sampled shards still fail; the scoreboard comment
-          # carries the verdict. Pushes, sweeps and dispatch runs keep failing loudly.
-          if [ "$EVENT" != pull_request ] && awk '$2=="fail"' status.tsv | grep -q .; then exit 1; fi
+          # A full build (pushes to main, the sweep) is a survey: the status page carries the verdict
+          # and a shard that still fails does not make the chunk red; a chunk is red only when it dies
+          # (the ceiling, the runner). A PR chunk is judged by the report comment. Dispatch runs of a
+          # list or of the changed locks keep failing loudly.
+          if [ "$EVENT" != pull_request ] && [ "$MODE" != all ] && awk '$2=="fail"' status.tsv | grep -q .; then exit 1; fi
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: shard-status-${{ matrix.id }}
-          # build.log is the only record of why a shard failed (the step summary keeps 30
-          # lines of it); the scoreboard reads status.tsv alone.
+          # logs/<shard>.log is the record of why a shard failed (the step summary keeps 30 lines
+          # of build.log, their concatenation); the site and report jobs read status.tsv and the logs.
           path: |
             status.tsv
             build.log
+            logs/
 
       - name: Release leftover cluster jobs
         if: always()
@@ -385,88 +404,103 @@ jobs:
         if: always()
         run: sudo wg-quick down wg0 || true
 
-  scoreboard:
+  report:
     needs: [plan, build]
-    if: always() # aggregate partial results even when a chunk died on infra
+    if: always() && github.event_name == 'pull_request' # partial results are still a result
     runs-on: ubuntu-latest
     permissions:
-      contents: write      # force-push the orphan `scoreboard` branch
       pull-requests: write # post the delta comment
     env:
-      EVENT: ${{ github.event_name }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
       RUN_ID: ${{ github.run_id }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v5
-
       - name: Collect chunk statuses
         run: |
           mkdir -p statuses
           if [ "${{ needs.plan.outputs.count }}" != "0" ]; then
-            gh run download "$RUN_ID" --pattern 'shard-status-*' --dir statuses
+            gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'shard-status-*' --dir statuses
           fi
-        env:
-          GH_TOKEN: ${{ github.token }}
 
-      - name: Scoreboard
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Comment the delta against the published page
         run: |
           set -euo pipefail
-          git fetch -q origin scoreboard || true
-          if git rev-parse -q --verify origin/scoreboard >/dev/null; then
-            git show origin/scoreboard:ci/scoreboard.tsv > baseline.tsv
-          else
-            : > baseline.tsv
+          cat statuses/*/status.tsv 2>/dev/null > fresh.tsv || true
+          if [ ! -s fresh.tsv ]; then
+            gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "No shards to rebuild for this diff (no lock changes; flake/patches untouched or no status page published yet). See $RUN_URL"
+            exit 0
           fi
-          cat statuses/*/status.tsv 2>/dev/null | sed "s|$|\t$RUN_ID\t$(date -u +%F)|" > fresh.tsv || true
+          # The baseline is the published page: the last full build of main. PR runs never publish.
+          : > baseline.tsv
+          if curl -fsS --max-time 30 "$SITE_URL/data/summary.json" -o summary.json; then
+            python3 - <<'PY' > baseline.tsv
+          import json
+          for n, row in json.load(open("summary.json"))["shards"].items():
+              print(f"{n}\t{row[0]}")
+          PY
+          fi
+          {
+            echo "## shard delta ([run]($RUN_URL))"
+            if [ -s baseline.tsv ]; then
+              echo "baseline ($SITE_URL): $(awk -F'\t' '$2=="pass"' baseline.tsv | wc -l) green / $(awk -F'\t' '$2=="fail"' baseline.tsv | wc -l) red of $(wc -l < baseline.tsv) shards"
+            else
+              echo "baseline: no status page published yet (the first full build of main publishes it)"
+            fi
+            echo "built here: $(awk '$2=="pass"' fresh.tsv | wc -l) pass / $(awk '$2=="fail"' fresh.tsv | wc -l) fail"
+            echo
+            newly_green=$(comm -12 \
+              <(awk '$2=="pass"{print $1}' fresh.tsv | sort) \
+              <(awk -F'\t' '$2=="fail"{print $1}' baseline.tsv | sort))
+            regressions=$(comm -12 \
+              <(awk '$2=="fail"{print $1}' fresh.tsv | sort) \
+              <(awk -F'\t' '$2=="pass"{print $1}' baseline.tsv | sort))
+            if [ -n "$newly_green" ]; then echo "**newly green:** $(tr '\n' ' ' <<<"$newly_green")"; fi
+            if [ -n "$regressions" ]; then echo "**REGRESSIONS:** $(tr '\n' ' ' <<<"$regressions")"; else echo "no regressions in the sampled green set"; fi
+          } > body.md
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file body.md
 
-          if [ "$EVENT" = pull_request ]; then
-            # PR runs only read the baseline; unmerged code must not move it.
-            if [ ! -s fresh.tsv ]; then
-              gh pr comment "$PR_NUMBER" --body "No shards to rebuild for this diff (no lock changes; flake/patches untouched or no scoreboard baseline yet). See $RUN_URL"
-              exit 0
-            fi
-            {
-              echo "## shard scoreboard delta ([run]($RUN_URL))"
-              if [ -s baseline.tsv ]; then
-                echo "baseline: $(awk -F'\t' '$2=="pass"' baseline.tsv | wc -l) green / $(awk -F'\t' '$2=="fail"' baseline.tsv | wc -l) red of $(wc -l < baseline.tsv) tracked"
-              else
-                echo "baseline: none yet (run the workflow with shards=all to create one)"
-              fi
-              echo "built here: $(awk '$2=="pass"' fresh.tsv | wc -l) pass / $(awk '$2=="fail"' fresh.tsv | wc -l) fail"
-              echo
-              newly_green=$(comm -12 \
-                <(awk '$2=="pass"{print $1}' fresh.tsv | sort) \
-                <(awk -F'\t' '$2=="fail"{print $1}' baseline.tsv | sort))
-              regressions=$(comm -12 \
-                <(awk '$2=="fail"{print $1}' fresh.tsv | sort) \
-                <(awk -F'\t' '$2=="pass"{print $1}' baseline.tsv | sort))
-              if [ -n "$newly_green" ]; then echo "**newly green:** $(tr '\n' ' ' <<<"$newly_green")"; fi
-              if [ -n "$regressions" ]; then echo "**REGRESSIONS:** $(tr '\n' ' ' <<<"$regressions")"; else echo "no regressions in the sampled green set"; fi
-            } > body.md
-            gh pr comment "$PR_NUMBER" --body-file body.md
-          else
-            # push / schedule / dispatch: merge into the scoreboard branch, last write wins per shard.
-            if [ -s fresh.tsv ]; then
-              awk -F'\t' 'NR==FNR{f[$1]=1; next} !($1 in f)' fresh.tsv baseline.tsv > kept.tsv
-            else
-              cat baseline.tsv > kept.tsv
-            fi
-            { cat fresh.tsv; cat kept.tsv; } | sort -t$'\t' -k1,1n -s | awk -F'\t' '!seen[$1]++' > merged.tsv
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            # switch to the scoreboard branch BEFORE writing ci/scoreboard.tsv: checking out a tree
-            # that already carries the file would overwrite what we just wrote. The first run has
-            # no branch yet: start an orphan one (checkout cannot target a bare tree object).
-            if git rev-parse -q --verify origin/scoreboard >/dev/null; then
-              git checkout -q -B scoreboard origin/scoreboard
-            else
-              git switch -q --orphan scoreboard
-            fi
-            mkdir -p ci && mv merged.tsv ci/scoreboard.tsv
-            git add ci/scoreboard.tsv
-            git diff --cached --quiet || git commit -m "scoreboard: run $RUN_ID ($(wc -l < ci/scoreboard.tsv) shards tracked)"
-            git push -q -f origin scoreboard
-          fi
+  site:
+    needs: [plan, build]
+    # The page is a full build of main, with whatever each chunk reached before the ceiling; a
+    # dispatch of some shards or of a branch leaves it alone.
+    if: always() && needs.plan.outputs.mode == 'all' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      RUN_ID: ${{ github.run_id }}
+      GH_TOKEN: ${{ github.token }}
+      # names the published logs must never carry (the page is public): the cluster endpoints
+      SCRUB_WORDS: ${{ secrets.MARS_SLURM_API_HOST || vars.MARS_SLURM_API_HOST }} ${{ vars.MARS_NIKS3_URL }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Collect this run's shard results
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          gh run download "$RUN_ID" --pattern 'shard-status-*' --dir results || true
+          n=0
+          for f in results/*/logs/*.log; do
+            [ -e "$f" ] || continue
+            python3 tools/buildlog.py trim < "$f" > "$f.trimmed" && mv "$f.trimmed" "$f"
+            n=$((n + 1))
+          done
+          echo "$(cat results/*/status.tsv 2>/dev/null | wc -l) shard result(s), $n log(s) scrubbed and trimmed"
+
+      - name: Generate the page
+        run: python3 tools/gen-site.py --results results --run "$RUN_ID" --commit "$GITHUB_SHA" --out _site
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
