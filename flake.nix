@@ -363,11 +363,32 @@
               }
             )
           ) shards;
+          # Every crate version of the index as a flat package next to the shards:
+          # `nix build .#serde-1_0_229` (the version's dots become underscores, dashes stay:
+          # `tokio-util-0_7_1`, `foo-1_0_0-alpha_1`) and `nix build .#serde` for the version
+          # shards/latest.json names (the newest stable, non-yanked one; tools/gen-index.py writes
+          # both files from the locks). The attribute is the crate's output of its shard's
+          # `crates.drv` (see exposeCrates). The index stays the source of truth: an attribute name
+          # cannot be split back into crate and version (`md-5-0_10_6`). Shard numbers win on a
+          # name clash so CI keeps building `.#<n>`.
+          index = builtins.fromJSON (builtins.readFile ./shards/index.json);
+          latest = builtins.fromJSON (builtins.readFile ./shards/latest.json);
+          crateOf = name: version: d.${index.${name}.${version}}.crate "${name}-${version}";
+          versioned = builtins.listToAttrs (
+            builtins.concatMap (
+              name:
+              map (version: {
+                name = "${name}-${builtins.replaceStrings [ "." ] [ "_" ] version}";
+                value = crateOf name version;
+              }) (builtins.attrNames index.${name})
+            ) (builtins.attrNames index)
+          );
+          aliases = builtins.mapAttrs crateOf latest;
         in
-        d
+        versioned // aliases // d
       );
 
-      # Top-level access to every crate: `nix build .#crates.serde."1.0.228"` (legacyPackages, so
+      # The same crates as a nested view, `nix build .#crates.serde."1.0.229"` (legacyPackages, so
       # `nix flake show` does not walk the 460k entries). shards/index.json (tools/gen-index.py,
       # regenerated with the locks) says which shard carries a crate version; the attribute links
       # that crate's output of the shard's `crates.drv` (see exposeCrates), whatever the shard's size.
