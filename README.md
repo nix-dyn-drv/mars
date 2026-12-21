@@ -19,10 +19,9 @@ The builds use [Nix](https://nixos.org), which identifies each compiled crate by
 - Build a shard `.#SOME_NUMBER` and deal with the errors
 - Check where things stand first: the status page https://nix-dyn-drv.github.io/mars/ lists every
   shard and crate version with its status and the error excerpt of each failure, searchable by crate
-  name, shard number or error text (it is rebuilt on every push to main and after every build run).
-  The data behind it is on the `scoreboard` branch: per-shard pass/fail in `ci/scoreboard.tsv`
-  (`git fetch origin scoreboard && git show origin/scoreboard:ci/scoreboard.tsv`) and each shard's
-  scrubbed build log in `ci/logs/<shard>.log`.
+  name, shard number or error text. It is the result of the latest full build of main: every push
+  builds every shard (passes come from the cache, failures rebuild) and the page is generated from
+  that run's `status.tsv` and `logs/<shard>.log` artifacts; nothing is stored in the repository.
 
 ### Unexpected crate type
 ```

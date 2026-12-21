@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Generate the MARS status site (GitHub Pages) from the shards, the scoreboard and the stored logs.
+"""Generate the MARS status site (GitHub Pages) from the shards and one build run's results.
 
-    python3 tools/gen-site.py --scoreboard <checkout of the scoreboard branch> --out _site
+    python3 tools/gen-site.py --results <dir of shard-status-* artifacts> --run <run id> --out _site
 
 Reads shards/*/Cargo.lock (which crate versions each shard builds), shards/index.json (the shard
-that provides each crate version to the flake), ci/scoreboard.tsv and ci/logs/<shard>.log from the
-scoreboard checkout, and site/ (the static page). Writes:
+that provides each crate version to the flake), the run's */status.tsv and */logs/<shard>.log
+(scrubbed and trimmed by tools/buildlog.py first), and site/ (the static page). Writes:
 
   _site/data/summary.json     totals, per-shard status (status, run, date, crate count, failure)
   _site/data/crates.txt       one line per crate: name TAB version:shard:status:failures|...
                               status p=pass f=failed n=not built (its shard failed elsewhere)
-                              u=untracked (never built); failures = shards where it failed
-  _site/data/errors.json      every failed derivation of every stored log, one summary line each
+                              u=unbuilt (not built in this run); failures = shards where it failed
+  _site/data/errors.json      every failed derivation of every log, one summary line each
   _site/data/shards/<n>.json  per shard: crates with status, failures with excerpts, the log
 """
 
@@ -43,17 +43,23 @@ def read_locks(root):
     return shards
 
 
-def read_scoreboard(path):
-    board = {}
-    if not os.path.isfile(path):
-        return board
-    with open(path) as f:
-        for line in f:
-            parts = line.rstrip("\n").split("\t")
-            if len(parts) >= 2 and parts[0].isdigit():
-                board[parts[0]] = {"status": parts[1], "run": parts[2] if len(parts) > 2 else "",
-                                   "date": parts[3] if len(parts) > 3 else ""}
-    return board
+def read_results(path):
+    """One run's shard-status-* artifacts: {shard: status} and {shard: log path}."""
+    board, logs = {}, {}
+    for d in sorted(os.listdir(path)) if os.path.isdir(path) else []:
+        tsv = os.path.join(path, d, "status.tsv")
+        if os.path.isfile(tsv):
+            with open(tsv) as f:
+                for line in f:
+                    parts = line.rstrip("\n").split("\t")
+                    if len(parts) >= 2 and parts[0].isdigit():
+                        board[parts[0]] = parts[1]
+        logdir = os.path.join(path, d, "logs")
+        if os.path.isdir(logdir):
+            for name in os.listdir(logdir):
+                if name.endswith(".log") and name[:-4].isdigit():
+                    logs[name[:-4]] = os.path.join(logdir, name)
+    return board, logs
 
 
 def git(root, *args):
@@ -66,10 +72,11 @@ def git(root, *args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-    ap.add_argument("--scoreboard", required=True, help="directory holding ci/scoreboard.tsv and ci/logs/")
+    ap.add_argument("--results", required=True, help="directory of the run's shard-status-* artifacts")
+    ap.add_argument("--run", default=os.environ.get("GITHUB_RUN_ID", ""), help="the run id")
+    ap.add_argument("--run-date", default=time.strftime("%Y-%m-%d", time.gmtime()))
     ap.add_argument("--out", default="_site")
     ap.add_argument("--commit", default=os.environ.get("GITHUB_SHA", ""))
-    ap.add_argument("--scoreboard-commit", default="")
     args = ap.parse_args()
     root = os.path.abspath(args.root)
     out = os.path.abspath(args.out)
@@ -78,10 +85,8 @@ def main():
     shards = read_locks(root)
     with open(os.path.join(root, "shards", "index.json")) as f:
         index = json.load(f)
-    board = read_scoreboard(os.path.join(args.scoreboard, "ci", "scoreboard.tsv"))
-    logdir = os.path.join(args.scoreboard, "ci", "logs")
-    print(f"{len(shards)} shards, {len(board)} on the scoreboard, "
-          f"{len(os.listdir(logdir)) if os.path.isdir(logdir) else 0} logs ({time.time() - t0:.1f}s)")
+    board, logs = read_results(args.results)
+    print(f"{len(shards)} shards, {len(board)} built in run {args.run or '?'}, {len(logs)} logs ({time.time() - t0:.1f}s)")
 
     # canonical shard per crate version: the index, else the first shard whose lock has it
     canonical = {}
@@ -100,12 +105,11 @@ def main():
     failed_in = {}  # (name, version) -> [shards where its derivation failed]
     errors = []
     for shard, crates in shards.items():
-        entry = board.get(shard)
-        status = entry["status"] if entry else "untracked"
+        status = board.get(shard, "unbuilt")
         names = {f"{n}-{v}" for n, v in crates}
         log, parsed, logged = "", {"attempted": [], "failures": [], "notes": [], "header": [], "infra": False}, False
-        path = os.path.join(logdir, f"{shard}.log")
-        if os.path.isfile(path):
+        path = logs.get(shard)
+        if path and os.path.isfile(path):
             with open(path, encoding="utf-8", errors="replace") as f:
                 log = f.read()
             parsed = buildlog.parse(log, names)
@@ -128,8 +132,8 @@ def main():
             return "u"
 
         details[shard] = {
-            "shard": shard, "status": status, "run": entry["run"] if entry else "",
-            "date": entry["date"] if entry else "", "logged": logged,
+            "shard": shard, "status": status, "run": args.run if shard in board else "",
+            "date": args.run_date if shard in board else "", "logged": logged,
             "crates": [[n, v, st(n, v)] for n, v in crates],
             "failures": parsed["failures"], "notes": parsed["notes"], "header": parsed["header"],
             "infra": parsed["infra"],
@@ -169,14 +173,14 @@ def main():
     for vs in by_name.values():
         for _, _, c, _ in vs:
             crate_counts[c] += 1
-    shard_counts = {"pass": 0, "fail": 0, "untracked": 0}
+    shard_counts = {"pass": 0, "fail": 0, "unbuilt": 0}
     for d in details.values():
-        shard_counts[d["status"] if d["status"] in shard_counts else "untracked"] += 1
+        shard_counts[d["status"] if d["status"] in shard_counts else "unbuilt"] += 1
     summary = {
         "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "commit": args.commit or git(root, "rev-parse", "HEAD"),
-        "scoreboard_commit": args.scoreboard_commit or git(args.scoreboard, "rev-parse", "HEAD"),
-        "scoreboard_date": max((e["date"] for e in board.values()), default=""),
+        "run": args.run,
+        "run_date": args.run_date if board else "",
         "totals": {"shards": shard_counts, "crates": crate_counts, "crate_names": len(by_name),
                    "crate_versions": sum(len(v) for v in by_name.values()), "errors": len(errors)},
         "shards": {

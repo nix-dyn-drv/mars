@@ -3,7 +3,7 @@
 'use strict';
 
 const REPO = 'https://github.com/nix-dyn-drv/mars';
-const STATUS = { p: 'pass', f: 'failed', n: 'not built', u: 'untracked' };
+const STATUS = { p: 'pass', f: 'failed', n: 'not built', u: 'unbuilt' };
 const MAX_ROWS = 400;
 
 const state = { summary: null, crates: [], errors: [], byName: new Map(), shardCache: new Map(), filter: '', q: '' };
@@ -49,7 +49,7 @@ function matchesFilter(c, f) {
 function shardMatchesFilter(st, f) {
   if (!f) return true;
   if (f === 'fail' || f === 'pass') return st === f;
-  if (f === 'u') return st === 'untracked';
+  if (f === 'u') return st === 'unbuilt';
   return f === 'n' ? st === 'fail' : true;
 }
 
@@ -123,12 +123,13 @@ function renderHeader() {
   const s = state.summary;
   const t = s.totals;
   $('meta').replaceChildren(
-    'scoreboard ', s.scoreboard_date || 'none yet', ' · site built ', s.generated.replace('T', ' ').replace('Z', ' UTC'),
-    ' · ', h('a', { href: `${REPO}/commit/${s.commit}` }, (s.commit || '').slice(0, 10)), ' · ', h('a', { href: REPO }, 'repository'));
+    'commit ', h('a', { href: `${REPO}/commit/${s.commit}` }, (s.commit || '').slice(0, 10)),
+    ' · ', s.run ? ['built by ', runLink(s.run), ' on ', s.run_date] : 'no build run yet',
+    ' · page generated ', s.generated.replace('T', ' ').replace('Z', ' UTC'), ' · ', h('a', { href: REPO }, 'repository'));
   const tile = (label, parts) => h('div', { class: 'tile' }, label, ': ', parts.flatMap((p, i) => [i ? ' · ' : '', h('b', null, p[0]), ' ', p[1]]));
   $('totals').replaceChildren(
-    tile('shards', [[t.shards.pass, 'pass'], [t.shards.fail, 'fail'], [t.shards.untracked, 'untracked']]),
-    tile('crate versions', [[t.crates.p, 'pass'], [t.crates.f, 'failed'], [t.crates.n, 'not built'], [t.crates.u, 'untracked']]),
+    tile('shards', [[t.shards.pass, 'pass'], [t.shards.fail, 'fail'], [t.shards.unbuilt, 'unbuilt']]),
+    tile('crate versions', [[t.crates.p, 'pass'], [t.crates.f, 'failed'], [t.crates.n, 'not built'], [t.crates.u, 'unbuilt']]),
     tile('crates', [[t.crate_names, 'names'], [t.crate_versions, 'versions']]),
     tile('failures recorded', [[t.errors, '']]));
 }
@@ -157,7 +158,7 @@ function crateTable(items) {
         n.p ? h('span', { class: 'st st-p' }, `${n.p} pass`) : null,
         n.f ? h('span', { class: 'st st-f' }, `${n.f} failed`) : null,
         n.n ? h('span', { class: 'st st-n' }, `${n.n} not built`) : null,
-        n.u ? h('span', { class: 'st st-u' }, `${n.u} untracked`) : null,
+        n.u ? h('span', { class: 'st st-u' }, `${n.u} unbuilt`) : null,
         n.x ? h('span', { class: 'meta' }, `${n.x} failed in other shards`) : null));
   });
   return h('table', null,
@@ -186,7 +187,7 @@ function renderResults() {
   const parts = [];
   if (!q) {
     const entries = Object.entries(s.shards).filter(([, e]) => shardMatchesFilter(e[0], f)).sort((a, b) => +a[0] - +b[0]);
-    parts.push(h('h2', null, `${entries.length} shards`, f ? ` (${f === 'u' ? 'untracked' : f === 'n' ? 'failed' : f})` : ''),
+    parts.push(h('h2', null, `${entries.length} shards`, f ? ` (${f === 'u' ? 'unbuilt' : f === 'n' ? 'failed' : f})` : ''),
       entries.length ? shardTable(entries) : h('p', { class: 'empty' }, 'nothing matches'));
     if (!state.crates.length) parts.push(h('p', { class: 'meta' }, 'crate search is available once the crate index has loaded'));
   } else {
@@ -227,10 +228,10 @@ async function renderShard(n) {
     h('a', { class: 'back', href: '#' }, '← all shards'),
     h('h2', null, `shard #${n} `, h('span', { class: `st st-${d.status}` }, d.status)),
     h('dl', { class: 'kv' },
-      h('dt', null, 'build'), h('dd', null, d.run ? [runLink(d.run), ' on ', d.date] : 'never built'),
+      h('dt', null, 'build'), h('dd', null, d.run ? [runLink(d.run), ' on ', d.date] : 'not built in this run'),
       h('dt', null, 'crates'), h('dd', null, `${d.crates.length} in its lock file`),
       h('dt', null, 'command'), h('dd', { class: 'mono' }, `nix build .#${n}`),
-      h('dt', null, 'log'), h('dd', null, d.logged ? 'stored' : (d.status === 'untracked' ? 'none' : 'not stored for this build (older than the log capture)'))),
+      h('dt', null, 'log'), h('dd', null, d.logged ? 'captured by this run' : 'none')),
   ];
   for (const f of d.failures) {
     parts.push(h('h3', null, f.kind === 'crate' ? ['crate ', h('span', { class: 'mono' }, f.drv), ' failed'] : ['shard-level derivation ', h('span', { class: 'mono' }, f.drv), ' failed']),
@@ -240,7 +241,7 @@ async function renderShard(n) {
   if (d.infra) parts.push(h('p', null, 'The build was cut short by the infrastructure (cancelled reservation, lost connection or timeout), not by a crate.'));
   for (const note of d.notes) parts.push(h('p', { class: 'mono' }, note));
   for (const line of d.header || []) parts.push(h('p', { class: 'meta' }, line));
-  if (d.log) parts.push(h('details', null, h('summary', null, 'full stored log'), h('pre', null, d.log)));
+  if (d.log) parts.push(h('details', null, h('summary', null, 'full log'), h('pre', null, d.log)));
   const crates = d.crates.map((c) => c);
   const order = { f: 0, n: 1, p: 1, u: 2 };
   crates.sort((a, b) => order[a[2]] - order[b[2]] || (a[0].toLowerCase() < b[0].toLowerCase() ? -1 : 1));
@@ -283,7 +284,7 @@ function renderCrate(name) {
       n.p ? h('span', { class: 'st st-p' }, `${n.p} pass`) : null, ' ',
       n.f ? h('span', { class: 'st st-f' }, `${n.f} failed`) : null, ' ',
       n.n ? h('span', { class: 'st st-n' }, `${n.n} not built`) : null, ' ',
-      n.u ? h('span', { class: 'st st-u' }, `${n.u} untracked`) : null),
+      n.u ? h('span', { class: 'st st-u' }, `${n.u} unbuilt`) : null),
     h('p', { class: 'meta' }, h('a', { href: `https://crates.io/crates/${encodeURIComponent(name)}` }, 'crates.io'),
       ' · the shard column is the one shards/index.json names for that version; "failed elsewhere" lists other shards whose build failed on this exact version'),
     h('table', null,
