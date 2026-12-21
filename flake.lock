@@ -16,7 +16,7 @@
       },
       "original": {
         "owner": "lisanna-dettwyler",
-        "ref": "refs/pull/1/head",
+        "ref": "mars-link-search",
         "repo": "cargo-dyndrv",
         "type": "github"
       }
