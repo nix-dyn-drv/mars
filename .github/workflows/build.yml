@@ -68,8 +68,12 @@ on:
       - patches/**
       - .github/workflows/build.yml
 
+# One run at a time across the whole repository, not per ref: every chunk index owns one
+# WireGuard peer (MARS_WG_CONF_<chunk>), and the gateway routes a peer's replies to a single
+# endpoint, so two concurrent runs (a PR run next to a manual dispatch, say) reset each other's
+# SSH sessions to the workers. Later runs queue; GitHub keeps one pending run per group.
 concurrency:
-  group: build-${{ github.ref }}
+  group: build-cluster
   cancel-in-progress: false
 
 permissions:
