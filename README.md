@@ -11,6 +11,16 @@ The builds use [Nix](https://nixos.org), which identifies each compiled crate by
 
 ## How to use
 - Not usable yet. Still in the early infancy.
+- Every crate version of the shards is a package of the flake, named `<crate>-<version>` with the
+  version's dots turned into underscores (dashes stay): `nix build .#serde-1_0_229`,
+  `.#tokio-util-0_7_16`, `.#foo-1_0_0-alpha_1`. The bare crate name is the newest stable, non-yanked
+  version: `nix build .#serde`. The same crates nest under `legacyPackages.<system>.crates.<crate>.<version>`
+  (`nix build '.#crates.serde."1.0.229"'`). Both views come from `shards/index.json` and
+  `shards/latest.json`, written by `tools/gen-index.py` from the shards' lock files; the attribute
+  name is not parsed back into crate and version (`md-5-0_10_6`), the index is the source of truth.
+  Each attribute is one crate's output of its shard's `crates.drv` (see `exposeCrates` below), so
+  building it builds that crate and its dependencies, not the whole shard. `nix flake show` walks
+  every package and is not practical on this flake.
 
 ## How to contribute
 - Reach out to help with design and to set up the project.
