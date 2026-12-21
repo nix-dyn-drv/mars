@@ -15,6 +15,10 @@
 #   MARS_SLURM_API_HOST  the restapi load balancer's DNS name (internal, inside the tunnel); the
 #                        secret of the same name wins when set, so the name stays out of logs
 #   MARS_NSH_SSH_USER    the user nsh logs in as on the workers' port 2222 (default nsh)
+#   MARS_NSH_REMOTE_STORE the store the workers' "nix-daemon --stdio" serves (default daemon, the pod's
+#                        daemon socket; auto/local where the login is root and there is no daemon)
+#   MARS_NSH_SUBMIT_SCRIPT fs-poll = the reservation script waits for the outputs to appear in the
+#                        store without touching the nix database (workers without a daemon socket)
 #   MARS_NSH_FLAKE       nsh flake ref, default git+https://codeberg.org/lisanna/nix-scheduler-hook?ref=mars-cancel-on-failure
 #                        (dev-saronic plus the release of a reservation whose build did not finish)
 #
@@ -234,6 +238,20 @@ jobs:
           # The heredoc is unquoted so $SLURM_API_HOST expands, which means bash also runs any
           # backtick span in these comments (a backticked nix-daemon ran on every runner, run
           # 46672402571): quote with double quotes here, never backticks.
+          # Where the workers have no nix daemon socket (the login is root with a plain local store),
+          # the job user cannot open the store's lock files, so the reservation script must not run
+          # nix-store at all: it waits for the output paths on the filesystem instead (nsh fills
+          # %3% store dir, %4% wanted output names, %5% the job's root file; CA outputs have no path
+          # and wait for the root file the client creates).
+          extra=
+          if [ "${{ vars.MARS_NSH_SUBMIT_SCRIPT }}" = fs-poll ]; then
+            sudo tee /etc/nix/nsh-submit.sh >/dev/null <<'EOS'
+          #!/bin/sh
+          for path in %4%; do while [ ! -e %3%/$path ]; do sleep 0.5; done; done
+          [ -n "%4%" ] || while [ ! -e "%5%" ]; do sleep 1; done
+          EOS
+            extra='submit-script = /etc/nix/nsh-submit.sh'
+          fi
           sudo tee /etc/nix/nsh.conf >/dev/null <<EOF
           slurm-api-host = $SLURM_API_HOST
           slurm-api-port = 6820
@@ -250,7 +268,8 @@ jobs:
           # Make the login's "nix-daemon --stdio" forward to the pod's daemon: nix resolves the
           # default "auto" store to "local" when /nix/var/nix is writable by the user (it is, in
           # the CI image), and the unprivileged login then dies on the db lock (run 44963866329).
-          remote-store = daemon
+          remote-store = ${{ vars.MARS_NSH_REMOTE_STORE || 'daemon' }}
+          $extra
           systems = x86_64-linux aarch64-linux
           system-features = builder-rpc-v0 big-parallel benchmark
           remote-building = true
