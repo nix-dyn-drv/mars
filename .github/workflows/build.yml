@@ -12,7 +12,9 @@
 #   MARS_NSH_JWT      a Slurm JWT for slurmrestd (scontrol token username=<user> lifespan=...)
 #   MARS_NSH_SSH_KEY  the private key nsh uses to reach the workers' sshd (port 2222)
 # Repository variables:
-#   MARS_SLURM_API_HOST  the restapi load balancer's DNS name (internal, inside the tunnel)
+#   MARS_SLURM_API_HOST  the restapi load balancer's DNS name (internal, inside the tunnel); the
+#                        secret of the same name wins when set, so the name stays out of logs
+#   MARS_NSH_SSH_USER    the user nsh logs in as on the workers' port 2222 (default nsh)
 #   MARS_NSH_FLAKE       nsh flake ref, default git+https://codeberg.org/lisanna/nix-scheduler-hook?ref=mars-cancel-on-failure
 #                        (dev-saronic plus the release of a reservation whose build did not finish)
 #
@@ -156,7 +158,7 @@ jobs:
     name: build (chunk ${{ matrix.id }})
     env:
       NSH_FLAKE: ${{ vars.MARS_NSH_FLAKE || 'git+https://codeberg.org/lisanna/nix-scheduler-hook?ref=mars-cancel-on-failure' }}
-      SLURM_API_HOST: ${{ vars.MARS_SLURM_API_HOST }}
+      SLURM_API_HOST: ${{ secrets.MARS_SLURM_API_HOST || vars.MARS_SLURM_API_HOST }}
     steps:
       - uses: actions/checkout@v5
 
@@ -243,7 +245,7 @@ jobs:
           # image, SLURMD_SSH_USER); its "nix-daemon --stdio" proxies to the pod's real nix daemon,
           # which trusts it. /bin/nix-daemon in the image is the fork's nix (builder-rpc-v0, the
           # same derivation as /tmp/nsh-nix here), so no store path needs seeding on the node.
-          ssh-user = nsh
+          ssh-user = ${{ vars.MARS_NSH_SSH_USER || 'nsh' }}
           remote-nix-bin-dir = /bin
           # Make the login's "nix-daemon --stdio" forward to the pod's daemon: nix resolves the
           # default "auto" store to "local" when /nix/var/nix is writable by the user (it is, in
