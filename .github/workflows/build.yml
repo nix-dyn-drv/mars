@@ -35,6 +35,8 @@
 # date) on the orphan branch `scoreboard`, force-pushed - never onto main, so it triggers nothing.
 # Read it with
 #   git fetch origin scoreboard && git show origin/scoreboard:ci/scoreboard.tsv
+# Next to it, `ci/logs/<shard>.log` keeps each rebuilt shard's build log, scrubbed and trimmed by
+# tools/buildlog.py; the status site (.github/workflows/pages.yml, tools/gen-site.py) reads both.
 # Pull requests rebuild their changed locks plus - when flake.nix/flake.lock/patches are touched,
 # which moves every derivation - a PR-seeded sample of 128 failing + 64 passing baseline shards;
 # the job comments newly-green / regressions. PR runs read the scoreboard but never write it.
@@ -333,19 +335,23 @@ jobs:
           # One nix invocation per shard, MAX_JOBS in flight (same cluster load as one batched
           # --max-jobs build), so every shard gets an exact pass/fail line for the scoreboard; a
           # single batched build.log cannot be attributed to shards reliably.
+          # Each shard writes its own logs/<shard>.log (the scoreboard branch and the status site keep
+          # it); build.log is their concatenation, for the summary and the job cleanup below.
+          mkdir -p logs
           printf '%s\n' $SHARDS | xargs -P "$MAX_JOBS" -n1 bash -c '
             s=$1
-            if sudo /tmp/nsh-nix/bin/nix build --store nsh:// --no-link --print-out-paths ".#\"$s\"" >>build.log 2>&1; then
+            if sudo /tmp/nsh-nix/bin/nix build --store nsh:// --no-link --print-out-paths ".#\"$s\"" >"logs/$s.log" 2>&1; then
               printf "%s\tpass\n" "$s"
             else
               printf "%s\tfail\n" "$s"
             fi' _ > status.tsv
+          cat logs/*.log > build.log
           fails=$(awk '$2=="fail"' status.tsv | wc -l)
           passes=$(( $(wc -l < status.tsv) - fails ))
           {
             echo "## chunk ${{ matrix.id }}: $passes pass / $fails fail"
             awk '$2=="fail"{printf "%s ", $1}' status.tsv; echo
-            grep -E "^error: (builder for|Cannot build)" build.log | sed 's/^/- /' | head -30 || true
+            grep -E "^error: (build of|builder for)" build.log | sed 's/^/- /' | head -30 || true
           } >> "$GITHUB_STEP_SUMMARY"
           # A PR chunk is not red just because sampled shards still fail; the scoreboard comment
           # carries the verdict. Pushes, sweeps and dispatch runs keep failing loudly.
@@ -355,11 +361,12 @@ jobs:
         if: always()
         with:
           name: shard-status-${{ matrix.id }}
-          # build.log is the only record of why a shard failed (the step summary keeps 30
-          # lines of it); the scoreboard reads status.tsv alone.
+          # logs/<shard>.log is the record of why a shard failed (the step summary keeps 30 lines
+          # of build.log, their concatenation); the scoreboard reads status.tsv and stores the logs.
           path: |
             status.tsv
             build.log
+            logs/
 
       - name: Release leftover cluster jobs
         if: always()
@@ -397,6 +404,8 @@ jobs:
       PR_NUMBER: ${{ github.event.pull_request.number }}
       RUN_ID: ${{ github.run_id }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      # names the stored logs must never carry (the branch is public): the cluster endpoints
+      SCRUB_WORDS: ${{ secrets.MARS_SLURM_API_HOST || vars.MARS_SLURM_API_HOST }} ${{ vars.MARS_NIKS3_URL }}
     steps:
       - uses: actions/checkout@v5
 
@@ -421,6 +430,14 @@ jobs:
             : > baseline.tsv
           fi
           cat statuses/*/status.tsv 2>/dev/null | sed "s|$|\t$RUN_ID\t$(date -u +%F)|" > fresh.tsv || true
+          # Scrub and trim every shard log before the branch switch below drops tools/ from the tree.
+          cp tools/buildlog.py /tmp/buildlog.py
+          mkdir -p /tmp/logs
+          for f in statuses/*/logs/*.log; do
+            [ -e "$f" ] || continue
+            python3 /tmp/buildlog.py trim < "$f" > "/tmp/logs/$(basename "$f")"
+          done
+          echo "$(ls /tmp/logs | wc -l) shard log(s) trimmed"
 
           if [ "$EVENT" = pull_request ]; then
             # PR runs only read the baseline; unmerged code must not move it.
@@ -465,8 +482,10 @@ jobs:
             else
               git switch -q --orphan scoreboard
             fi
-            mkdir -p ci && mv merged.tsv ci/scoreboard.tsv
-            git add ci/scoreboard.tsv
+            mkdir -p ci/logs && mv merged.tsv ci/scoreboard.tsv
+            # one log per rebuilt shard, replacing the previous build's
+            cp /tmp/logs/*.log ci/logs/ 2>/dev/null || true
+            git add ci/scoreboard.tsv ci/logs
             git diff --cached --quiet || git commit -m "scoreboard: run $RUN_ID ($(wc -l < ci/scoreboard.tsv) shards tracked)"
             git push -q -f origin scoreboard
           fi

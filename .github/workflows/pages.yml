@@ -1,0 +1,63 @@
+# The status site: https://nix-dyn-drv.github.io/mars/
+#
+# Built by tools/gen-site.py from the shards on main, the scoreboard branch (ci/scoreboard.tsv and
+# the stored shard logs ci/logs/<shard>.log) and site/ (the page: a client-side search over every
+# crate version, shard and recorded failure). Published to GitHub Pages on every push to main and
+# after every build run that moved the scoreboard (pushes, sweeps and dispatches; pull request runs
+# never write the scoreboard, so they are skipped). The repository's Pages source is "GitHub
+# Actions" (settings -> pages).
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [build]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# one deployment at a time; a newer trigger supersedes a queued one
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Fetch the scoreboard branch
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/scoreboard
+          if git fetch --depth=1 origin scoreboard; then
+            git archive FETCH_HEAD ci | tar -x -C /tmp/scoreboard
+            echo "SCOREBOARD_COMMIT=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+            echo "scoreboard $(git rev-parse --short FETCH_HEAD): $(wc -l < /tmp/scoreboard/ci/scoreboard.tsv) shards, $(ls /tmp/scoreboard/ci/logs 2>/dev/null | wc -l) logs"
+          else
+            echo "no scoreboard branch yet: every shard is untracked"
+          fi
+      - name: Generate the site
+        run: python3 tools/gen-site.py --scoreboard /tmp/scoreboard --scoreboard-commit "${SCOREBOARD_COMMIT:-}" --out _site --commit "$GITHUB_SHA"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
