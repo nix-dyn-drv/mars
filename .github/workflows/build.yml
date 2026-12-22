@@ -26,9 +26,20 @@
 #                        (dev-saronic plus the release of a reservation whose build did not finish)
 #
 # `shards` (workflow_dispatch): "all" (what every push to main and the daily sweep build), "changed"
-# (shards whose Cargo.lock changed in HEAD~1..HEAD) or an explicit space-separated list. The list is split into `chunks` parallel jobs; each job has
-# GitHub's 6 h ceiling, so keep chunks small enough for that (the cluster keeps the finished
-# derivations either way, a rerun only submits what is missing).
+# (shards whose Cargo.lock changed in HEAD~1..HEAD) or an explicit space-separated list. The list is
+# split into `chunks` parallel jobs.
+#
+# The 6 h ceiling: GitHub kills a hosted job at 6 h, so a chunk stops building at BUILD_CEILING
+# (5 h 10 min after the job started). A shard still building then is killed and listed in cut.txt
+# instead of status.tsv (its partial log moves to cut-logs/); shards not started by then are listed
+# there too. The `continue` job unions every chunk's cut.txt and dispatches this workflow again on
+# the same ref for exactly those shards: `continues` carries the chain's run ids, `commit` the
+# commit the chain builds, `origin` the mode of the chain's first run and `pr` its pull request,
+# all set by the workflow itself, for at most CHAIN_MAX hops. Finished derivations stay in the
+# cluster's store and the niks3 cache, so a hop only rebuilds what the cut interrupted. The `site`
+# and `report` jobs read the artifacts of the whole chain, so each hop's page or comment carries
+# everything built so far. No hop is dispatched when the ref moved on (a newer push gets its own
+# run) or when the chain started from a fork PR (its branch cannot be dispatched here).
 #
 # Status page: every shard build records an exact pass/fail line (`status.tsv`) and its build log
 # (`logs/<shard>.log`) as run artifacts, and the `site` job turns a full build of main into the
@@ -40,6 +51,8 @@
 # 128 failing + 64 passing shards taken from the published page; the `report` job comments
 # newly-green / regressions.
 name: build
+# a hop of a chain says so in the run list; everything else keeps GitHub's event-specific name
+run-name: ${{ inputs.continues != '' && format('build (continues {0})', inputs.continues) || '' }}
 
 on:
   workflow_dispatch:
@@ -53,6 +66,19 @@ on:
       max_jobs:
         description: concurrent submissions per job (nix --max-jobs)
         default: "16"
+      # the four below are set by the workflow itself when it continues past the ceiling
+      continues:
+        description: 'run ids of the chain this run continues, oldest first (set by the workflow)'
+        default: ""
+      commit:
+        description: 'the commit the chain builds (set by the workflow)'
+        default: ""
+      origin:
+        description: 'mode of the run that started the chain: all | pr | changed | list (set by the workflow)'
+        default: ""
+      pr:
+        description: 'pull request number the chain reports to (set by the workflow)'
+        default: ""
   pull_request:
     branches: [main]
   schedule:
@@ -89,8 +115,12 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       count: ${{ steps.plan.outputs.count }}
       mode: ${{ steps.plan.outputs.mode }}
+      origin: ${{ steps.plan.outputs.origin }}
+      hop: ${{ steps.plan.outputs.hop }}
     env:
       EVENT: ${{ github.event_name }}
+      CONTINUES: ${{ inputs.continues }}
+      ORIGIN: ${{ inputs.origin }}
       SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
       INPUT_MODE: ${{ inputs.shards }}
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -100,6 +130,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          ref: ${{ inputs.commit }} # a hop builds the chain's commit, not the ref's current tip
       - id: plan
         env:
           CHUNKS: ${{ inputs.chunks || '8' }}
@@ -110,6 +141,9 @@ jobs:
             schedule|push) MODE=all ;;
             *)            MODE="${INPUT_MODE:-changed}" ;;
           esac
+          # A hop of a chain builds the shards the previous hop cut, an explicit list; the chain's
+          # first run decides what gets published (`origin` below).
+          if [ -n "$CONTINUES" ]; then MODE="$INPUT_MODE"; fi
 
           list=""
           if [ "$MODE" = pr ]; then
@@ -153,6 +187,10 @@ jobs:
           fi
 
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          origin="${ORIGIN:-$MODE}"
+          case "$origin" in all|pr|changed) ;; *) origin=list ;; esac
+          echo "origin=$origin" >> "$GITHUB_OUTPUT"
+          echo "hop=$(( $(wc -w <<<"$CONTINUES") + 1 ))" >> "$GITHUB_OUTPUT"
           # The program arrives on stdin, so the shard list rides an environment variable
           # (a here-string and a heredoc on the same stdin leave python nothing to read).
           LIST="$list" python3 - "$CHUNKS" <<'PY'
@@ -182,7 +220,11 @@ jobs:
       NSH_FLAKE: ${{ vars.MARS_NSH_FLAKE || 'git+https://codeberg.org/lisanna/nix-scheduler-hook?ref=mars-cancel-on-failure' }}
       SLURM_API_HOST: ${{ secrets.MARS_SLURM_API_HOST || vars.MARS_SLURM_API_HOST }}
     steps:
+      # The build step's deadline counts from here (see the header on the 6 h ceiling).
+      - run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.commit }}
 
       # The nsh plugin is built against the Determinate Nix pinned in the nsh flake; the installed
       # nix has to be the same major/minor for the plugin to load. Pin `determinate-nix-version`
@@ -347,21 +389,35 @@ jobs:
           # batched build.log cannot be attributed to shards reliably.
           # Each shard writes logs/<shard>.log (the status page is generated from them); build.log is
           # their concatenation, for the summary and the job cleanup below.
-          mkdir -p logs
-          printf '%s\n' $SHARDS | xargs -P "$MAX_JOBS" -n1 bash -c '
+          # GitHub kills the job at 6 h; building stops BUILD_CEILING after the job started so the
+          # cleanup below (cancel, upload, tunnel down) still runs. A shard killed by the deadline
+          # or never started is "cut": listed in cut.txt, log in cut-logs/, no status line; the
+          # `continue` job dispatches a follow-up run for the cut shards (see the header).
+          BUILD_CEILING=18600 # 5 h 10 min
+          DEADLINE=$(( JOB_START + BUILD_CEILING ))
+          mkdir -p logs cut-logs
+          : > cut.txt
+          printf '%s\n' $SHARDS | DEADLINE=$DEADLINE xargs -P "$MAX_JOBS" -n1 bash -c '
             s=$1
-            if sudo /tmp/nsh-nix/bin/nix build --store nsh:// --no-link --print-out-paths ".#\"$s\"" >"logs/$s.log" 2>&1; then
+            remain=$(( DEADLINE - $(date +%s) ))
+            if [ "$remain" -le 0 ]; then echo "$s" >> cut.txt; exit 0; fi
+            if sudo timeout -k 30 "$remain" /tmp/nsh-nix/bin/nix build --store nsh:// --no-link --print-out-paths ".#\"$s\"" >"logs/$s.log" 2>&1; then
               printf "%s\tpass\n" "$s"
+            elif [ "$(date +%s)" -ge "$DEADLINE" ]; then
+              mv "logs/$s.log" "cut-logs/$s.log"; echo "$s" >> cut.txt
             else
               printf "%s\tfail\n" "$s"
             fi' _ > status.tsv
-          cat logs/*.log > build.log
+          # build.log: every log, the cut ones included, so the cleanup below finds their jobs too
+          cat logs/*.log cut-logs/*.log > build.log 2>/dev/null || true
           fails=$(awk '$2=="fail"' status.tsv | wc -l)
           passes=$(( $(wc -l < status.tsv) - fails ))
+          cut=$(wc -l < cut.txt)
           {
-            echo "## chunk ${{ matrix.id }}: $passes pass / $fails fail"
+            echo "## chunk ${{ matrix.id }}: $passes pass / $fails fail / $cut cut at the ceiling"
             awk '$2=="fail"{printf "%s ", $1}' status.tsv; echo
             grep -E "^error: (build of|builder for)" build.log | sed 's/^/- /' | head -30 || true
+            [ "$cut" -eq 0 ] || { echo; echo "cut, a follow-up run builds them: $(tr '\n' ' ' < cut.txt)"; }
           } >> "$GITHUB_STEP_SUMMARY"
           # A full build (pushes to main, the sweep) is a survey: the status page carries the verdict
           # and a shard that still fails does not make the chunk red; a chunk is red only when it dies
@@ -379,6 +435,8 @@ jobs:
             status.tsv
             build.log
             logs/
+            cut.txt
+            cut-logs/
 
       - name: Release leftover cluster jobs
         if: always()
@@ -404,30 +462,78 @@ jobs:
         if: always()
         run: sudo wg-quick down wg0 || true
 
+  continue:
+    needs: [plan, build]
+    # Dispatch one follow-up run for the union of every chunk's cut shards (see the header).
+    if: always() && needs.plan.outputs.count != '0' && !cancelled()
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write # gh workflow run
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ github.run_id }}
+      REF: ${{ github.head_ref || github.ref_name }}
+      COMMIT: ${{ inputs.commit || github.event.pull_request.head.sha || github.sha }}
+      CHAIN: ${{ inputs.continues }}
+      HOP: ${{ needs.plan.outputs.hop }}
+      CHAIN_MAX: "8"
+      ORIGIN: ${{ needs.plan.outputs.origin }}
+      PR: ${{ inputs.pr || github.event.pull_request.number }}
+      CHUNKS: ${{ inputs.chunks || '8' }}
+      MAX_JOBS: ${{ inputs.max_jobs || '16' }}
+      FORK: ${{ github.event.pull_request.head.repo.fork }}
+    steps:
+      - name: Dispatch a follow-up run for the cut shards
+        run: |
+          set -euo pipefail
+          mkdir -p statuses
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'shard-status-*' --dir statuses || true
+          cut=$(cat statuses/*/cut.txt 2>/dev/null | sort -un | tr '\n' ' ' | sed 's/ $//')
+          if [ -z "$cut" ]; then echo "nothing cut at the ceiling: the chain is complete"; exit 0; fi
+          echo "$(wc -w <<<"$cut") shard(s) cut at the ceiling: $cut"
+          if [ "$HOP" -ge "$CHAIN_MAX" ]; then
+            echo "::warning::hop $HOP of $CHAIN_MAX: the chain stops here, the cut shards stay unbuilt"; exit 0
+          fi
+          if [ "$FORK" = true ]; then
+            echo "::warning::fork PR: its branch cannot be dispatched here, the cut shards stay unbuilt"; exit 0
+          fi
+          tip=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$REF" --jq .object.sha 2>/dev/null || true)
+          if [ "$tip" != "$COMMIT" ]; then
+            echo "$REF moved on from $COMMIT (now ${tip:-gone}): a newer push gets its own run, no follow-up"; exit 0
+          fi
+          gh workflow run build.yml --repo "$GITHUB_REPOSITORY" --ref "$REF" \
+            -f shards="$cut" -f chunks="$CHUNKS" -f max_jobs="$MAX_JOBS" \
+            -f continues="${CHAIN:+$CHAIN }$RUN_ID" -f commit="$COMMIT" -f origin="$ORIGIN" -f pr="$PR"
+          echo "dispatched hop $((HOP + 1)) on $REF for $(wc -w <<<"$cut") cut shard(s)" | tee -a "$GITHUB_STEP_SUMMARY"
+
   report:
     needs: [plan, build]
-    if: always() && github.event_name == 'pull_request' # partial results are still a result
+    # partial results are still a result; a hop of a PR's chain reports to the same PR
+    if: always() && (github.event_name == 'pull_request' || inputs.pr != '')
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write # post the delta comment
     env:
-      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_NUMBER: ${{ inputs.pr || github.event.pull_request.number }}
+      CHAIN: ${{ inputs.continues }}
       RUN_ID: ${{ github.run_id }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Collect chunk statuses
+      - name: Collect the chain's chunk statuses
         run: |
+          # every hop so far: a shard's line sits in the one hop that finished it
           mkdir -p statuses
-          if [ "${{ needs.plan.outputs.count }}" != "0" ]; then
-            gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'shard-status-*' --dir statuses
-          fi
+          for id in $CHAIN "$RUN_ID"; do
+            gh run download "$id" --repo "$GITHUB_REPOSITORY" --pattern 'shard-status-*' --dir "statuses/run-$id" || true
+          done
 
       - name: Comment the delta against the published page
         run: |
           set -euo pipefail
-          cat statuses/*/status.tsv 2>/dev/null > fresh.tsv || true
+          cat statuses/*/*/status.tsv 2>/dev/null > fresh.tsv || true
+          cut=$(cat statuses/*/*/cut.txt 2>/dev/null | sort -un | wc -l)
           if [ ! -s fresh.tsv ]; then
             gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "No shards to rebuild for this diff (no lock changes; flake/patches untouched or no status page published yet). See $RUN_URL"
             exit 0
@@ -448,7 +554,7 @@ jobs:
             else
               echo "baseline: no status page published yet (the first full build of main publishes it)"
             fi
-            echo "built here: $(awk '$2=="pass"' fresh.tsv | wc -l) pass / $(awk '$2=="fail"' fresh.tsv | wc -l) fail"
+            echo "built here: $(awk '$2=="pass"' fresh.tsv | wc -l) pass / $(awk '$2=="fail"' fresh.tsv | wc -l) fail${cut:+ / $cut cut at the ceiling (a follow-up run builds them)}"
             echo
             newly_green=$(comm -12 \
               <(awk '$2=="pass"{print $1}' fresh.tsv | sort) \
@@ -463,9 +569,9 @@ jobs:
 
   site:
     needs: [plan, build]
-    # The page is a full build of main, with whatever each chunk reached before the ceiling; a
-    # dispatch of some shards or of a branch leaves it alone.
-    if: always() && needs.plan.outputs.mode == 'all' && github.ref == 'refs/heads/main'
+    # The page is a full build of main, every hop of its chain republishes it with everything built
+    # so far; a dispatch of some shards or of a branch leaves it alone.
+    if: always() && needs.plan.outputs.origin == 'all' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -476,17 +582,28 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     env:
       RUN_ID: ${{ github.run_id }}
+      CHAIN: ${{ inputs.continues }}
+      COMMIT: ${{ inputs.commit || github.sha }}
       GH_TOKEN: ${{ github.token }}
       # names the published logs must never carry (the page is public): the cluster endpoints
       SCRUB_WORDS: ${{ secrets.MARS_SLURM_API_HOST || vars.MARS_SLURM_API_HOST }} ${{ vars.MARS_NIKS3_URL }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.commit }}
 
-      - name: Collect this run's shard results
+      - name: Collect the chain's shard results
         run: |
           set -euo pipefail
+          shopt -s nullglob
           mkdir -p results
-          gh run download "$RUN_ID" --pattern 'shard-status-*' --dir results || true
+          # every hop so far, each artifact under run-<id>-shard-status-<chunk> (gen-site reads the
+          # run id off the name): a shard's result sits in the one hop that finished it
+          for id in $CHAIN "$RUN_ID"; do
+            gh run download "$id" --pattern 'shard-status-*' --dir "results/run-$id" || true
+            for d in "results/run-$id"/shard-status-*; do mv "$d" "results/run-$id-$(basename "$d")"; done
+            rmdir "results/run-$id" 2>/dev/null || true
+          done
           n=0
           for f in results/*/logs/*.log; do
             [ -e "$f" ] || continue
@@ -496,7 +613,7 @@ jobs:
           echo "$(cat results/*/status.tsv 2>/dev/null | wc -l) shard result(s), $n log(s) scrubbed and trimmed"
 
       - name: Generate the page
-        run: python3 tools/gen-site.py --results results --run "$RUN_ID" --commit "$GITHUB_SHA" --out _site
+        run: python3 tools/gen-site.py --results results --run "$RUN_ID" --commit "$COMMIT" --out _site
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
