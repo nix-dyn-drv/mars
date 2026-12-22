@@ -533,7 +533,8 @@ jobs:
         run: |
           set -euo pipefail
           cat statuses/*/*/status.tsv 2>/dev/null > fresh.tsv || true
-          cut=$(cat statuses/*/*/cut.txt 2>/dev/null | sort -un | wc -l)
+          cut=$( { cat statuses/*/*/cut.txt 2>/dev/null || true; } | sort -un | wc -l)
+          cutnote=""; [ "$cut" -eq 0 ] || cutnote=" / $cut cut at the ceiling (a follow-up run builds them)"
           if [ ! -s fresh.tsv ]; then
             gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "No shards to rebuild for this diff (no lock changes; flake/patches untouched or no status page published yet). See $RUN_URL"
             exit 0
@@ -554,7 +555,7 @@ jobs:
             else
               echo "baseline: no status page published yet (the first full build of main publishes it)"
             fi
-            echo "built here: $(awk '$2=="pass"' fresh.tsv | wc -l) pass / $(awk '$2=="fail"' fresh.tsv | wc -l) fail${cut:+ / $cut cut at the ceiling (a follow-up run builds them)}"
+            echo "built here: $(awk '$2=="pass"' fresh.tsv | wc -l) pass / $(awk '$2=="fail"' fresh.tsv | wc -l) fail$cutnote"
             echo
             newly_green=$(comm -12 \
               <(awk '$2=="pass"{print $1}' fresh.tsv | sort) \
