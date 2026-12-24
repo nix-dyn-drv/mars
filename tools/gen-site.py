@@ -44,9 +44,11 @@ def read_locks(root):
 
 
 def read_results(path):
-    """One run's shard-status-* artifacts: {shard: status} and {shard: log path}."""
-    board, logs = {}, {}
+    """The shard-status-* artifacts of a run, or of a chain of runs (each hop's artifacts under
+    run-<id>-shard-status-<chunk>): {shard: status}, {shard: log path} and {shard: run id}."""
+    board, logs, runs = {}, {}, {}
     for d in sorted(os.listdir(path)) if os.path.isdir(path) else []:
+        hop = re.match(r"run-(\d+)-", d)
         tsv = os.path.join(path, d, "status.tsv")
         if os.path.isfile(tsv):
             with open(tsv) as f:
@@ -54,12 +56,14 @@ def read_results(path):
                     parts = line.rstrip("\n").split("\t")
                     if len(parts) >= 2 and parts[0].isdigit():
                         board[parts[0]] = parts[1]
+                        if hop:
+                            runs[parts[0]] = hop.group(1)
         logdir = os.path.join(path, d, "logs")
         if os.path.isdir(logdir):
             for name in os.listdir(logdir):
                 if name.endswith(".log") and name[:-4].isdigit():
                     logs[name[:-4]] = os.path.join(logdir, name)
-    return board, logs
+    return board, logs, runs
 
 
 def git(root, *args):
@@ -85,7 +89,7 @@ def main():
     shards = read_locks(root)
     with open(os.path.join(root, "shards", "index.json")) as f:
         index = json.load(f)
-    board, logs = read_results(args.results)
+    board, logs, runs = read_results(args.results)
     print(f"{len(shards)} shards, {len(board)} built in run {args.run or '?'}, {len(logs)} logs ({time.time() - t0:.1f}s)")
 
     # canonical shard per crate version: the index, else the first shard whose lock has it
@@ -132,7 +136,7 @@ def main():
             return "u"
 
         details[shard] = {
-            "shard": shard, "status": status, "run": args.run if shard in board else "",
+            "shard": shard, "status": status, "run": runs.get(shard, args.run) if shard in board else "",
             "date": args.run_date if shard in board else "", "logged": logged,
             "crates": [[n, v, st(n, v)] for n, v in crates],
             "failures": parsed["failures"], "notes": parsed["notes"], "header": parsed["header"],
