@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796530388,
-        "narHash": "sha256-1Cf+rU8gFuAom2yGrdrfbPrZbuTSU7H3l6s1L5y4/Ds=",
+        "lastModified": 1798448207,
+        "narHash": "sha256-Zz3ELvEWJSS46OaBIF2D6O420YjxSVZkoFql2tw42ic=",
         "owner": "lisanna-dettwyler",
         "repo": "cargo-dyndrv",
-        "rev": "9085c1cce3b527a3c946e377ed46a0b863782155",
+        "rev": "1b4ac4276fc87f4dc45698fcb1f0934c8eb69e29",
         "type": "github"
       },
       "original": {
