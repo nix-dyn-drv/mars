@@ -385,7 +385,12 @@
           "pangocairo-sys" = pcWith pkgs.pango; # pangocairo.pc ships with pango
           "tectonic_bridge_icu" = pcWith pkgs.icu; # icu-uc
           "fitsio-sys" = starWith [ pkgs.cfitsio ]; # cfitsio, bindgen behind a feature
-          "libnftables1-sys" = starWith [ pkgs.nftables ]; # libnftables, bindgen
+          # libnftables1-sys probes libnftables through pkg-config but hands bindgen no include path
+          "libnftables1-sys" =
+            let
+              s = starWith [ pkgs.nftables ];
+            in
+            s // { env = s.env // { BINDGEN_EXTRA_CLANG_ARGS = "-I${pkgs.nftables}/include"; }; };
           "hyperscan-sys" = starWith [ pkgs.vectorscan ]; # libhs: vectorscan keeps hyperscan's .pc names
           "virt-sys" = pcWith pkgs.libvirt; # libvirt, libvirt-qemu
           "geos-sys" = pcWith pkgs.geos; # geos.pc
