@@ -22,8 +22,9 @@
 #   MARS_NSH_SEED_NIX    true = copy the nsh flake's nix (the fork the shards need, builder-rpc-v0) to
 #                        every x86 worker over ssh-ng before building and run the workers' daemon
 #                        from it, for worker images whose own nix is not the fork
-#   MARS_NSH_FLAKE       nsh flake ref, default git+https://codeberg.org/lisanna/nix-scheduler-hook?ref=mars-cancel-on-failure
-#                        (dev-saronic plus the release of a reservation whose build did not finish)
+#   MARS_NSH_FLAKE       nsh flake ref, default github:nix-dyn-drv/nix-scheduler-hook/mars-cancel-on-failure
+#                        (a GitHub mirror of codeberg.org/lisanna/nix-scheduler-hook; the branch
+#                        releases a reservation whose build did not finish)
 #
 # `shards` (workflow_dispatch): "all" (what every push to main and the daily sweep build), "changed"
 # (shards whose Cargo.lock changed in HEAD~1..HEAD) or an explicit space-separated list. The list is
@@ -217,7 +218,7 @@ jobs:
         include: ${{ fromJson(needs.plan.outputs.matrix) }}
     name: build (chunk ${{ matrix.id }})
     env:
-      NSH_FLAKE: ${{ vars.MARS_NSH_FLAKE || 'git+https://codeberg.org/lisanna/nix-scheduler-hook?ref=mars-cancel-on-failure' }}
+      NSH_FLAKE: ${{ vars.MARS_NSH_FLAKE || 'github:nix-dyn-drv/nix-scheduler-hook/mars-cancel-on-failure' }}
       SLURM_API_HOST: ${{ secrets.MARS_SLURM_API_HOST || vars.MARS_SLURM_API_HOST }}
     steps:
       # The build step's deadline counts from here (see the header on the 6 h ceiling).
@@ -267,9 +268,11 @@ jobs:
           NSH_SSH_KEY: ${{ secrets.MARS_NSH_SSH_KEY }}
         run: |
           set -euo pipefail
-          # codeberg answers a burst of eight concurrent clones with 504s now and then (run
-          # 46672402571 lost seven of its eight chunks that way before building anything), so
-          # the two commands that fetch the nsh flake retry with a growing pause (5 min at most).
+          # The nsh flake comes from a GitHub mirror (github:) rather than codeberg: codeberg answered
+          # a burst of eight concurrent clones with 504s now and then (run 46672402571 lost seven of
+          # its eight chunks that way before building anything) and then every clone for hours on
+          # Dec 28 2026 (runs 52244677768 to 52249539086). The two commands that fetch the flake
+          # still retry with a growing pause (5 min at most) for transient fetch failures.
           retry() {
             local n=0
             until "$@"; do
