@@ -1,5 +1,9 @@
 # MARS
 
+![The MARS build cluster as gradjoeng shows it](docs/mars-cluster.png)
+
+*The MARS build cluster as gradjoeng shows it: x86-64 and aarch64 workers, their nodes, running jobs, and the queue at the warp gate.*
+
 Massive Assortment of Rust Stuff
 
 Think of it as [crater](https://github.com/rust-lang/crater), but run to keep the results.
