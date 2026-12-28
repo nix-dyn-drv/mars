@@ -514,6 +514,8 @@
             env = star.env // { CFLAGS = "-I${lib.getDev pkgs.bzip2}/include -I${lib.getDev pkgs.xz}/include"; };
             linkSearch = [ "${lib.getLib pkgs.bzip2}/lib" "${lib.getLib pkgs.xz}/lib" ];
           };
+          # idntkown compiles its Cap'n Proto schema with the capnp binary (capnpc)
+          "idntkown" = star // { path = star.path ++ [ "${lib.getBin pkgs.buildPackages.capnproto}/bin" ]; };
           "registry+https://github.com/rust-lang/crates.io-index#utoipa-swagger-ui@9.0.2" = star // {
             env = star.env // {
               SWAGGER_UI_DOWNLOAD_URL = "file://${swaggerUi "5.17.14" "1p6cf4zf3jrswqa9b7wwgxhp3ca2v5qrzxzfp8gv35r0h78484j8"}";
