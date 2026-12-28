@@ -309,6 +309,8 @@
           "audiopus_sys" = cmakeLegacy;
           "shaderc-sys" = cmakeLegacy;
           "olm-sys" = cmakeLegacy;
+          # milagro-crypto drives its vendored build with sh and make before cmake
+          "milagro-crypto" = cmakeLegacy // { path = shellScripts.path; };
           # 0.8.3 probes libzmq through pkg-config, 0.11.0 builds the vendored one through cmake
           "zmq-sys" =
             let
