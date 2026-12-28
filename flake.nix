@@ -505,6 +505,13 @@
               s = starWith [ pkgs.openssl pkgs.libevent pkgs.zlib ];
             in
             s // { path = shellScripts.path ++ [ "${lib.getBin pkgs.buildPackages.m4}/bin" ]; };
+          # hts-sys compiles the bundled htslib with bzip2 and lzma support but only learns their
+          # include paths from DEP_* metadata; the headers go on CFLAGS and the libraries on the
+          # unit's link search path
+          "hts-sys" = star // {
+            env = star.env // { CFLAGS = "-I${lib.getDev pkgs.bzip2}/include -I${lib.getDev pkgs.xz}/include"; };
+            linkSearch = [ "${lib.getLib pkgs.bzip2}/lib" "${lib.getLib pkgs.xz}/lib" ];
+          };
           "registry+https://github.com/rust-lang/crates.io-index#utoipa-swagger-ui@9.0.2" = star // {
             env = star.env // {
               SWAGGER_UI_DOWNLOAD_URL = "file://${swaggerUi "5.17.14" "1p6cf4zf3jrswqa9b7wwgxhp3ca2v5qrzxzfp8gv35r0h78484j8"}";
