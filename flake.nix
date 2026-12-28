@@ -333,6 +333,8 @@
           "webkit2gtk-sys" = pcWith pkgs.webkitgtk_4_1;
           "sn_protocol" = sn-rustfmt;
           "sn_service_management" = sn-rustfmt;
+          "sn_testnet" = sn-rustfmt;
+          "gemachain-storage-proto" = sn-rustfmt;
           # c2rust-ast-exporter compiles a C++ libclang exporter with cmake; its build.rs
           # wants llvm-config and the LLVM/Clang cmake packages + dev headers. nixpkgs'
           # default LLVM (21) is the newest supported by c2rust-build-paths (shard 339).
