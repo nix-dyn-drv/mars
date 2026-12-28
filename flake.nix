@@ -288,6 +288,20 @@
           };
           # libxml 0.3 regenerates its bindings with bindgen, so it needs the tool set (libclang)
           "libxml" = starWith [ pkgs.libxml2 ]; # libxml-2.0, bindgen
+          # squire-sqlite3-sys compiles a probe against sqlite3.h, links it with -lsqlite3 from the
+          # build script and regenerates its bindings with bindgen
+          "squire-sqlite3-sys" =
+            let
+              s = starWith [ pkgs.sqlite ];
+            in
+            s // {
+              env = s.env // {
+                BINDGEN_EXTRA_CLANG_ARGS = "-I${lib.getDev pkgs.sqlite}/include";
+                CFLAGS = "-I${lib.getDev pkgs.sqlite}/include";
+                LIBRARY_PATH = "${lib.getLib pkgs.sqlite}/lib";
+              };
+              linkSearch = [ "${lib.getLib pkgs.sqlite}/lib" ];
+            };
           "*" = star;
           "jemalloc-sys" = shellScripts;
           "tikv-jemalloc-sys" = shellScripts;
