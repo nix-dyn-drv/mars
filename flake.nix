@@ -149,6 +149,30 @@
               PYO3_PYTHON = "${pkgs.python312}/bin/python3";
             };
           };
+          # v8 links denoland's prebuilt librusty_v8 (built from the matching V8 checkout, hours of
+          # work the build script would otherwise download). RUSTY_V8_ARCHIVE hands it the archive;
+          # the build script then copies it next to a cargo target dir that does not exist here, so
+          # the unpacked library also goes on the unit's own link search path.
+          rustyV8 =
+            version: asset: sha256:
+            let
+              archive = pkgs.fetchurl {
+                url = "https://github.com/denoland/rusty_v8/releases/download/v${version}/${asset}";
+                inherit sha256;
+              };
+              unpacked = pkgs.runCommand "rusty-v8-${version}-lib" { } (
+                if lib.hasSuffix ".gz" asset then
+                  "mkdir -p $out && gzip -dc ${archive} > $out/librusty_v8.a"
+                else
+                  "mkdir -p $out && cp ${archive} $out/librusty_v8.a"
+              );
+            in
+            star // {
+              env = star.env // {
+                RUSTY_V8_ARCHIVE = "${archive}";
+              };
+              linkSearch = [ "${unpacked}" ];
+            };
           # build scripts that drive autotools or plain make (jemalloc, vendored Lua)
           # invoke sh and coreutils from their Makefiles; star.path has neither.
           shellScripts = {
@@ -394,6 +418,32 @@
           "libsodium-sys" = sodiumPc;
           "libsodium-sys-stable" = sodiumPc;
           "rust_sodium-sys" = sodiumPc // { env = sodiumPc.env // { RUST_SODIUM_USE_PKG_CONFIG = "1"; }; };
+        }
+        // lib.optionalAttrs pkgs.stdenv.hostPlatform.isx86_64 {
+          # the v8 crate links denoland's prebuilt librusty_v8 and downloads it in build.rs (no
+          # network in the sandbox): RUSTY_V8_ARCHIVE points it at the same release asset fetched as
+          # a fixed-output derivation, one entry per pinned version (the asset name changed to .a.gz
+          # at 0.89). x86_64-linux only; the entry is keyed by package id so other versions are untouched.
+          "registry+https://github.com/rust-lang/crates.io-index#v8@0.36.0" = rustyV8 "0.36.0" "librusty_v8_release_x86_64-unknown-linux-gnu.a" "0256b7693e685eb63ec70cd77c1fa92ebea0c5fa121dc31e9fd7a509b752f665";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@0.38.1" = rustyV8 "0.38.1" "librusty_v8_release_x86_64-unknown-linux-gnu.a" "bd191be59ac839848a6bce146ec243f8eb9ad30bdeedfd587f790c83f9246126";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@0.43.1" = rustyV8 "0.43.1" "librusty_v8_release_x86_64-unknown-linux-gnu.a" "c6c295dff317c1013138de41ab5a9151284f574c1712d50707f0d356357259f4";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@0.49.0" = rustyV8 "0.49.0" "librusty_v8_release_x86_64-unknown-linux-gnu.a" "97af8d74ccd823daf668753bfce5216e099cfcb9806631052fccbc1ab27e117f";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@0.60.1" = rustyV8 "0.60.1" "librusty_v8_release_x86_64-unknown-linux-gnu.a" "3fc1fe5c9aabb7d8dd28cf3ce4bd5ea4c95da7eb2dc26130fb41ad776c77af88";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@0.71.2" = rustyV8 "0.71.2" "librusty_v8_release_x86_64-unknown-linux-gnu.a" "402a8225d35a38b5e080819084b395fcdbdb31e6df0378358b2881b643c34bd0";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@0.83.2" = rustyV8 "0.83.2" "librusty_v8_release_x86_64-unknown-linux-gnu.a" "44935dcb98d164addd4e0ac7b16b996401d4cb2d44a20c8d36e05e919dc0aeb9";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@0.89.0" = rustyV8 "0.89.0" "librusty_v8_release_x86_64-unknown-linux-gnu.a.gz" "5f15f7c772c18892bbebc82fcc8b15eda2a6e989f974b4b72c835d0ce5230c65";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@0.90.1" = rustyV8 "0.90.1" "librusty_v8_release_x86_64-unknown-linux-gnu.a.gz" "9441afc4163dd5c83818e4d40a82e729e64e70a3a5fac74049efeafacddea643";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@0.91.1" = rustyV8 "0.91.1" "librusty_v8_release_x86_64-unknown-linux-gnu.a.gz" "d89fd80d3b52097a369ec3b42f1ea626a29216eda151cf0798d00bd920fd2262";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@0.93.1" = rustyV8 "0.93.1" "librusty_v8_release_x86_64-unknown-linux-gnu.a.gz" "b6d6f0231ccc82285fc308e1deeb2eec5c554f02ededc79753e3326b15df9319";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@0.106.0" = rustyV8 "0.106.0" "librusty_v8_release_x86_64-unknown-linux-gnu.a.gz" "8cb625fc2269d99f94b7aa99961eaef82b51f0a37e4e835307eef642755b20a3";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@130.0.7" = rustyV8 "130.0.7" "librusty_v8_release_x86_64-unknown-linux-gnu.a.gz" "a6476cb94e9b0247081c465424eb793d77732b8db80848132d78cbb50f34b75d";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@137.3.0" = rustyV8 "137.3.0" "librusty_v8_release_x86_64-unknown-linux-gnu.a.gz" "a2681fde53018abd3366018f132617dd598002df78f156c7bc6d2ff608b56567";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@145.0.0" = rustyV8 "145.0.0" "librusty_v8_release_x86_64-unknown-linux-gnu.a.gz" "7215753c0c78d141f752d7b993794bae07e18a1dfd466dcaa84fa64e76bacac1";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@147.4.0" = rustyV8 "147.4.0" "librusty_v8_release_x86_64-unknown-linux-gnu.a.gz" "09ddef6c51192afff0541131a0ef9c00f83185d2391daab180382a3abf36ac95";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@149.2.0" = rustyV8 "149.2.0" "librusty_v8_release_x86_64-unknown-linux-gnu.a.gz" "8aed98637db7e77dc8bfb8bb4759ec5bde472d0bf7943f58e0e62a350945c559";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@149.4.0" = rustyV8 "149.4.0" "librusty_v8_release_x86_64-unknown-linux-gnu.a.gz" "e4f6c8478b2c19bf237ca05b5c20ec89abe640e73f684cd6bafc68844f5e9c15";
+          "registry+https://github.com/rust-lang/crates.io-index#v8@150.4.0" = rustyV8 "150.4.0" "librusty_v8_release_x86_64-unknown-linux-gnu.a.gz" "5869fdb7071b1f21f200a97ce97d20125877e0f31cd802ed99de2c53f488b06c";
+
         };
 
       eachDefaultSystem =
