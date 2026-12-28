@@ -325,6 +325,8 @@
           "olm-sys" = cmakeLegacy;
           # milagro-crypto drives its vendored build with sh and make before cmake
           "milagro-crypto" = cmakeLegacy // { path = shellScripts.path; };
+          # px8_plugin_lua builds its vendored lua with make before compiling the glue
+          "px8_plugin_lua" = shellScripts;
           # 0.8.3 probes libzmq through pkg-config, 0.11.0 builds the vendored one through cmake
           "zmq-sys" =
             let
