@@ -358,6 +358,8 @@
           "p256k1" = sn-rustfmt // {
             env = sn-rustfmt.env // { RUSTFMT = "${lib.getBin pkgs.rustfmt}/bin/rustfmt"; };
           };
+          # hamelin_lib generates its parsers with the ANTLR jar it ships, through java
+          "hamelin_lib" = star // { path = star.path ++ [ "${lib.getBin pkgs.jre_headless}/bin" ]; };
           # c2rust-ast-exporter compiles a C++ libclang exporter with cmake; its build.rs
           # wants llvm-config and the LLVM/Clang cmake packages + dev headers. nixpkgs'
           # default LLVM (21) is the newest supported by c2rust-build-paths (shard 339).
