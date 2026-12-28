@@ -422,6 +422,11 @@
           # shared library, so the crate is told to link dynamically and finds it through linkSearch (the
           # older build scripts symlink every file in ORT_LIB_LOCATION into a cargo target dir that does
           # not exist here, hence the empty directory)
+          # gmp-mpfr-sys configures and builds its vendored gmp/mpfr/mpc: a shell plus m4 for gmp's
+          # generated sources
+          "gmp-mpfr-sys" = shellScripts // {
+            path = shellScripts.path ++ [ "${lib.getBin pkgs.buildPackages.m4}/bin" ];
+          };
           "ort-sys" = star // {
             env = star.env // {
               ORT_STRATEGY = "system";
