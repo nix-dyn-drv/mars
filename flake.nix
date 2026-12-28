@@ -366,6 +366,10 @@
               CFLAGS = "-I${lib.getDev pkgs.udev}/include";
             };
           };
+          # sha3-asm generates its assembly with a perl script
+          "sha3-asm" = star // {
+            path = star.path ++ [ "${lib.getBin pkgs.buildPackages.perl}/bin" ];
+          };
           # libsodium-sys, libsodium-sys-stable and rust_sodium-sys configure and compile their
           # vendored libsodium by default and fail in the sandbox ("Unable to compile or find
           # libsodium", "Failed to configure libsodium"); with *_USE_PKG_CONFIG set they link the
