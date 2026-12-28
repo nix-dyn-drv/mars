@@ -380,6 +380,13 @@
           # version"); its build scripts probe the interpreter PYO3_PYTHON names instead
           "pyo3-build-config" = pyo3Python;
           "pyo3-ffi" = pyo3Python;
+          # libyang's CMakeLists does find_package(PCRE2) with its own module (find_path/find_library):
+          # the cmake crate passes CMAKE_PREFIX_PATH through, so nixpkgs pcre2's dev and lib go there
+          "libyang5-sys" = star // {
+            env = star.env // {
+              CMAKE_PREFIX_PATH = "${lib.getDev pkgs.pcre2}:${lib.getLib pkgs.pcre2}";
+            };
+          };
           # libsodium-sys, libsodium-sys-stable and rust_sodium-sys configure and compile their
           # vendored libsodium by default and fail in the sandbox ("Unable to compile or find
           # libsodium", "Failed to configure libsodium"); with *_USE_PKG_CONFIG set they link the
