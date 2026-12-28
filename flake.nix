@@ -229,6 +229,9 @@
             git init -q -b mars
             git add -A
             git commit -qm tinycbor
+            # the index records inode numbers and ctimes of the checkout, different in every
+            # sandbox; a clone needs only objects and refs
+            rm -f .git/index
           '';
           tinycborCache = pkgs.writeText "c2rust-tinycbor-cache.cmake" ''
             set(TINYCBOR_REPO "${tinycborGit}" CACHE STRING "" FORCE)
