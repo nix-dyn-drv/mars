@@ -487,6 +487,12 @@
             };
             linkSearch = [ "${lib.getLib pkgs.onnxruntime}/lib" ];
           };
+          # lgbm-sys links a prebuilt LightGBM named by LIGHTGBM_LIB_DIR; dependents link it from the
+          # same directory
+          "lgbm-sys" = star // {
+            env = star.env // { LIGHTGBM_LIB_DIR = "${lib.getLib pkgs.lightgbm}/lib"; };
+            linkSearch = [ "${lib.getLib pkgs.lightgbm}/lib" ];
+          };
           "registry+https://github.com/rust-lang/crates.io-index#utoipa-swagger-ui@9.0.2" = star // {
             env = star.env // {
               SWAGGER_UI_DOWNLOAD_URL = "file://${swaggerUi "5.17.14" "1p6cf4zf3jrswqa9b7wwgxhp3ca2v5qrzxzfp8gv35r0h78484j8"}";
