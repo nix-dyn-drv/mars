@@ -418,6 +418,18 @@
           "libsodium-sys" = sodiumPc;
           "libsodium-sys-stable" = sodiumPc;
           "rust_sodium-sys" = sodiumPc // { env = sodiumPc.env // { RUST_SODIUM_USE_PKG_CONFIG = "1"; }; };
+          # ort-sys downloads a prebuilt onnxruntime unless ORT_STRATEGY=system; nixpkgs ships only the
+          # shared library, so the crate is told to link dynamically and finds it through linkSearch (the
+          # older build scripts symlink every file in ORT_LIB_LOCATION into a cargo target dir that does
+          # not exist here, hence the empty directory)
+          "ort-sys" = star // {
+            env = star.env // {
+              ORT_STRATEGY = "system";
+              ORT_LIB_LOCATION = "${pkgs.emptyDirectory}";
+              ORT_PREFER_DYNAMIC_LINK = "1";
+            };
+            linkSearch = [ "${lib.getLib pkgs.onnxruntime}/lib" ];
+          };
         }
         // lib.optionalAttrs pkgs.stdenv.hostPlatform.isx86_64 {
           # the v8 crate links denoland's prebuilt librusty_v8 and downloads it in build.rs (no
