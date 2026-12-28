@@ -98,16 +98,25 @@ jobs:
           nix develop --command true
           echo "build index-select: $(( $(date +%s) - start )) s" | tee -a /tmp/timings
 
+      # The first dry run (a plain gen-crates on all 4 cores) was lost after 88 min: "the runner lost
+      # communication", i.e. it starved the runner of memory or CPU. So: three cores, a cgroup memory
+      # cap that kills only gen-crates, swap on the second disk, and a progress line every minute.
       - name: Relock the shards
         run: |
           set -euo pipefail
           start=$(date +%s)
           if [ -f shards/resolved.tsv ]; then echo "resuming from a saved resolved.tsv: $(wc -l < shards/resolved.tsv) crates"; fi
-          (while sleep 60; do echo "$(date +%s) $(free -m | awk 'NR==2{print $3}') $(df -m / | awk 'NR==2{print $4}')"; done) > /tmp/mem.log &
-          /usr/bin/time -v -o /tmp/gen-crates.time nix develop --command gen-crates > /tmp/gen-crates.log 2>&1 || { tail -n 60 /tmp/gen-crates.log; exit 1; }
+          sudo fallocate -l 12G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile >/dev/null && sudo swapon /mnt/swapfile
+          (while sleep 60; do echo "$(date +%s) used=$(free -m | awk 'NR==2{print $3}') swap=$(free -m | awk 'NR==3{print $3}') disk=$(df -m / | awk 'NR==2{print $4}') resolved=$( [ -f shards/resolved.tsv ] && wc -l < shards/resolved.tsv || echo 0)"; done) > /tmp/mem.log &
+          rc=0
+          sudo systemd-run --scope --quiet --uid="$(id -u)" --gid="$(id -g)" -p MemoryMax=12G -p MemorySwapMax=8G \
+            -E PATH="$PATH" -E HOME="$HOME" -- \
+            /usr/bin/time -v -o /tmp/gen-crates.time taskset -c 0-2 nix develop --command gen-crates > /tmp/gen-crates.log 2>&1 || rc=$?
+          echo "gen-crates exit $rc after $(( $(date +%s) - start )) s" | tee -a /tmp/timings
+          tail -n 3 /tmp/mem.log | tee -a /tmp/timings
+          [ "$rc" -eq 0 ] || { tail -n 40 /tmp/gen-crates.log; exit 1; }
           grep -v "shard [0-9]* resolved with" /tmp/gen-crates.log | tail -n 30
-          echo "gen-crates: $(( $(date +%s) - start )) s" | tee -a /tmp/timings
-          awk '{if($2>m)m=$2} END{print "peak used memory (MiB, sampled each minute): " m}' /tmp/mem.log | tee -a /tmp/timings
+          awk '{split($2,u,"=");if(u[2]>m)m=u[2]} END{print "peak used memory (MiB, sampled each minute): " m}' /tmp/mem.log | tee -a /tmp/timings
           grep -E "Maximum resident|Elapsed" /tmp/gen-crates.time | tee -a /tmp/timings
 
       - name: Save the resolutions of this index
@@ -142,6 +151,13 @@ jobs:
           grep -E "left out|moved|excluded" /tmp/gen-crates.log | tail -200 > /tmp/out/relock-notes.txt || true
           cp /tmp/mem.log /tmp/out/mem.log
           tail -n 200 /tmp/gen-crates.log > /tmp/out/gen-crates.tail.log
+
+      - name: Keep the progress log when the relock failed
+        if: always()
+        run: |
+          mkdir -p /tmp/out
+          cp /tmp/mem.log /tmp/timings /tmp/out/ 2>/dev/null || true
+          tail -n 200 /tmp/gen-crates.log > /tmp/out/gen-crates.tail.log 2>/dev/null || true
 
       - uses: actions/upload-artifact@v4
         if: always()
