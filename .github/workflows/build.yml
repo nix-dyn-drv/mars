@@ -11,6 +11,10 @@
 #                     chunk N always uses peer N and the pool caps the parallelism at 8
 #   MARS_NSH_JWT      a Slurm JWT for slurmrestd (scontrol token username=<user> lifespan=...)
 #   MARS_NSH_SSH_KEY  the private key nsh uses to reach the workers' sshd (port 2222)
+#   MARS_GRADIENT_URL the Gradient server (the build service that evaluates this repository beside
+#                     the CI and checks every derivation it builds for reproducibility), inside the
+#                     tunnel; MARS_GRADIENT_API_KEY a read-only API key for it. Both unset = the
+#                     status page shows no reproducibility verdicts
 # Repository variables:
 #   MARS_SLURM_API_HOST  the restapi load balancer's DNS name (internal, inside the tunnel); the
 #                        secret of the same name wins when set, so the name stays out of logs
@@ -51,6 +55,14 @@
 # flake.nix/flake.lock/patches are touched, which moves every derivation - a PR-seeded sample of
 # 128 failing + 64 passing shards taken from the published page; the `report` job comments
 # newly-green / regressions.
+#
+# Reproducibility: the Gradient server builds every derivation a second time on the machine that
+# built it and compares the outputs byte for byte. The "Reproducibility verdicts" step asks it
+# (read-only, tools/reproducibility.py) for the verdicts of each shard's closure at the run's
+# commit and records them next to status.tsv as determinism.tsv + determinism/<shard>.json: a
+# shard is checked, pending (the server has not built the commit yet), none (no task covers it)
+# or error (the server could not be asked). The step never fails a chunk; the page shows the
+# verdicts per shard.
 name: build
 # a hop of a chain says so in the run list; everything else keeps GitHub's event-specific name
 run-name: ${{ inputs.continues != '' && format('build (continues {0})', inputs.continues) || '' }}
@@ -428,6 +440,19 @@ jobs:
           # list or of the changed locks keep failing loudly.
           if [ "$EVENT" != pull_request ] && [ "$MODE" != all ] && awk '$2=="fail"' status.tsv | grep -q .; then exit 1; fi
 
+      - name: Reproducibility verdicts
+        if: always()
+        env:
+          SHARDS: ${{ matrix.shards }}
+          COMMIT: ${{ inputs.commit || github.sha }}
+          MARS_GRADIENT_URL: ${{ secrets.MARS_GRADIENT_URL }}
+          MARS_GRADIENT_API_KEY: ${{ secrets.MARS_GRADIENT_API_KEY }}
+        run: |
+          # The Gradient server's verdicts for this chunk's shards (see the header): determinism.tsv
+          # and determinism/<shard>.json next to status.tsv. Soft: unset secrets write "none", an
+          # unreachable server "error", and nothing here fails the chunk.
+          python3 -I tools/reproducibility.py --commit "$COMMIT" --out . $SHARDS | tee -a "$GITHUB_STEP_SUMMARY" || true
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -440,6 +465,8 @@ jobs:
             logs/
             cut.txt
             cut-logs/
+            determinism.tsv
+            determinism/
 
       - name: Release leftover cluster jobs
         if: always()
@@ -589,8 +616,8 @@ jobs:
       CHAIN: ${{ inputs.continues }}
       COMMIT: ${{ inputs.commit || github.sha }}
       GH_TOKEN: ${{ github.token }}
-      # names the published logs must never carry (the page is public): the cluster endpoints
-      SCRUB_WORDS: ${{ secrets.MARS_SLURM_API_HOST || vars.MARS_SLURM_API_HOST }} ${{ vars.MARS_NIKS3_URL }}
+      # names the published logs and verdicts must never carry (the page is public): the cluster endpoints
+      SCRUB_WORDS: ${{ secrets.MARS_SLURM_API_HOST || vars.MARS_SLURM_API_HOST }} ${{ vars.MARS_NIKS3_URL }} ${{ secrets.MARS_GRADIENT_URL }}
     steps:
       - uses: actions/checkout@v5
         with:
