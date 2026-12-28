@@ -5,14 +5,19 @@
 
 Reads shards/*/Cargo.lock (which crate versions each shard builds), shards/index.json (the shard
 that provides each crate version to the flake), the run's */status.tsv and */logs/<shard>.log
-(scrubbed and trimmed by tools/buildlog.py first), and site/ (the static page). Writes:
+(scrubbed and trimmed by tools/buildlog.py first), its */determinism/<shard>.json reproducibility
+verdicts (tools/reproducibility.py; their messages are scrubbed here with SCRUB_WORDS), and site/
+(the static page). Writes:
 
-  _site/data/summary.json     totals, per-shard status (status, run, date, crate count, failure)
+  _site/data/summary.json     totals, per-shard status (status, run, date, crate count, failure,
+                              logged, reproducibility [state, reproducible, non-reproducible,
+                              inconclusive, unchecked])
   _site/data/crates.txt       one line per crate: name TAB version:shard:status:failures|...
                               status p=pass f=failed n=not built (its shard failed elsewhere)
                               u=unbuilt (not built in this run); failures = shards where it failed
   _site/data/errors.json      every failed derivation of every log, one summary line each
-  _site/data/shards/<n>.json  per shard: crates with status, failures with excerpts, the log
+  _site/data/shards/<n>.json  per shard: crates with status, failures with excerpts, the log, the
+                              reproducibility verdicts of its closure
 """
 
 import argparse
@@ -28,6 +33,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import buildlog  # noqa: E402
 
 LOCK_PKG = re.compile(r'\[\[package\]\]\nname = "([^"]+)"\nversion = "([^"]+)"\nsource = "registry\+')
+COUNTS = ("reproducible", "non_reproducible", "inconclusive", "unchecked")
+# a hop's verdict for a shard replaces an earlier hop's unless it says less
+REPRO_RANK = {"checked": 3, "pending": 2, "none": 1, "error": 0}
+MAX_MESSAGE = 1000
 
 
 def read_locks(root):
@@ -43,10 +52,11 @@ def read_locks(root):
     return shards
 
 
-def read_results(path):
+def read_results(path, scrub_words=()):
     """The shard-status-* artifacts of a run, or of a chain of runs (each hop's artifacts under
-    run-<id>-shard-status-<chunk>): {shard: status}, {shard: log path} and {shard: run id}."""
-    board, logs, runs = {}, {}, {}
+    run-<id>-shard-status-<chunk>): {shard: status}, {shard: log path}, {shard: run id} and
+    {shard: reproducibility verdicts}."""
+    board, logs, runs, repro = {}, {}, {}, {}
     for d in sorted(os.listdir(path)) if os.path.isdir(path) else []:
         hop = re.match(r"run-(\d+)-", d)
         tsv = os.path.join(path, d, "status.tsv")
@@ -63,7 +73,41 @@ def read_results(path):
             for name in os.listdir(logdir):
                 if name.endswith(".log") and name[:-4].isdigit():
                     logs[name[:-4]] = os.path.join(logdir, name)
-    return board, logs, runs
+        detdir = os.path.join(path, d, "determinism")
+        if os.path.isdir(detdir):
+            for name in os.listdir(detdir):
+                if name.endswith(".json") and name[:-5].isdigit():
+                    v = read_verdicts(os.path.join(detdir, name), scrub_words)
+                    if v and REPRO_RANK.get(v["state"], -1) >= REPRO_RANK.get(repro.get(name[:-5], {}).get("state"), -1):
+                        repro[name[:-5]] = v
+    return board, logs, runs, repro
+
+
+def read_verdicts(path, scrub_words=()):
+    """One determinism/<shard>.json, normalised: state, evaluation, message, counts, builds."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            raw = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(raw, dict) or raw.get("state") not in REPRO_RANK:
+        return None
+    clean = lambda s: buildlog.scrub(str(s or "")[:MAX_MESSAGE], scrub_words)
+    counts = raw.get("counts") if isinstance(raw.get("counts"), dict) else {}
+    return {
+        "state": raw["state"],
+        "evaluation": str(raw.get("evaluation") or ""),
+        "evaluation_status": str(raw.get("evaluation_status") or ""),
+        "message": clean(raw.get("message")),
+        "counts": {k: int(counts.get(k) or 0) for k in COUNTS},
+        "builds": [{"name": clean(b.get("name")), "verdict": str(b.get("verdict") or ""), "message": clean(b.get("message"))}
+                   for b in (raw.get("builds") or []) if isinstance(b, dict)],
+    }
+
+
+def no_verdicts():
+    return {"state": "none", "evaluation": "", "evaluation_status": "", "message": "no verdicts recorded by the run",
+            "counts": {k: 0 for k in COUNTS}, "builds": []}
 
 
 def git(root, *args):
@@ -89,8 +133,10 @@ def main():
     shards = read_locks(root)
     with open(os.path.join(root, "shards", "index.json")) as f:
         index = json.load(f)
-    board, logs, runs = read_results(args.results)
-    print(f"{len(shards)} shards, {len(board)} built in run {args.run or '?'}, {len(logs)} logs ({time.time() - t0:.1f}s)")
+    scrub_words = os.environ.get("SCRUB_WORDS", "").split()
+    board, logs, runs, repro = read_results(args.results, scrub_words)
+    print(f"{len(shards)} shards, {len(board)} built in run {args.run or '?'}, {len(logs)} logs, "
+          f"{len(repro)} reproducibility verdicts ({time.time() - t0:.1f}s)")
 
     # canonical shard per crate version: the index, else the first shard whose lock has it
     canonical = {}
@@ -142,6 +188,7 @@ def main():
             "failures": parsed["failures"], "notes": parsed["notes"], "header": parsed["header"],
             "infra": parsed["infra"],
             "log": log,
+            "determinism": repro.get(shard) or no_verdicts(),
         }
 
     # per crate version status in its canonical shard
@@ -180,25 +227,41 @@ def main():
     shard_counts = {"pass": 0, "fail": 0, "unbuilt": 0}
     for d in details.values():
         shard_counts[d["status"] if d["status"] in shard_counts else "unbuilt"] += 1
+    # reproducibility: shards per state, shards with a non-reproducible build, and distinct
+    # checked derivations per verdict (a derivation sits in many shards' closures; count it once)
+    repro_totals = {s: 0 for s in REPRO_RANK}
+    repro_totals["shards_non_reproducible"] = 0
+    verdict_names = {"reproducible": set(), "non_reproducible": set(), "inconclusive": set()}
+    verdict_key = {"Reproducible": "reproducible", "NonReproducible": "non_reproducible", "Inconclusive": "inconclusive"}
+    for d in details.values():
+        r = d["determinism"]
+        repro_totals[r["state"]] += 1
+        repro_totals["shards_non_reproducible"] += int(r["counts"]["non_reproducible"] > 0)
+        for b in r["builds"]:
+            if b["verdict"] in verdict_key:
+                verdict_names[verdict_key[b["verdict"]]].add(b["name"])
+    repro_totals.update({k: len(v) for k, v in verdict_names.items()})
     summary = {
         "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "commit": args.commit or git(root, "rev-parse", "HEAD"),
         "run": args.run,
         "run_date": args.run_date if board else "",
         "totals": {"shards": shard_counts, "crates": crate_counts, "crate_names": len(by_name),
-                   "crate_versions": sum(len(v) for v in by_name.values()), "errors": len(errors)},
+                   "crate_versions": sum(len(v) for v in by_name.values()), "errors": len(errors),
+                   "determinism": repro_totals},
         "shards": {
             s: [d["status"], d["run"], d["date"], len(d["crates"]),
                 d["failures"][0]["drv"] if d["failures"] else "",
                 d["failures"][0]["summary"] if d["failures"] else (d["notes"][-1][:200] if d["notes"] and d["status"] == "fail" else ""),
-                int(d["logged"])]
+                int(d["logged"]),
+                [d["determinism"]["state"]] + [d["determinism"]["counts"][k] for k in COUNTS]]
             for s, d in details.items()
         },
     }
     with open(os.path.join(data, "summary.json"), "w") as f:
         json.dump(summary, f, separators=(",", ":"))
     print(f"wrote {out}: shards {shard_counts}, crate versions {crate_counts}, "
-          f"{len(errors)} failures ({time.time() - t0:.1f}s)")
+          f"{len(errors)} failures, reproducibility {repro_totals} ({time.time() - t0:.1f}s)")
 
 
 if __name__ == "__main__":

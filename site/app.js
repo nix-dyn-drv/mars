@@ -4,6 +4,13 @@
 
 const REPO = 'https://github.com/nix-dyn-drv/mars';
 const STATUS = { p: 'pass', f: 'failed', n: 'not built', u: 'unbuilt' };
+// reproducibility of a shard's closure, from the build service that checks every derivation it
+// builds (a second build on the same machine, compared byte for byte); summary.json row index 7
+const REPRO_STATE = {
+  checked: 'checked', pending: 'the build service has not built this commit yet',
+  none: 'no verdict: the build service does not cover this shard', error: 'the build service could not be asked',
+};
+const VERDICT = { Reproducible: 'p', NonReproducible: 'f', Inconclusive: 'n' };
 const MAX_ROWS = 400;
 
 const state = { summary: null, crates: [], errors: [], byName: new Map(), shardCache: new Map(), filter: '', q: '' };
@@ -110,6 +117,15 @@ const shardLink = (s) => h('a', { href: `#shard=${s}` }, `#${s}`);
 const crateLink = (name) => h('a', { href: `#crate=${encodeURIComponent(name)}` }, name);
 const runLink = (run) => run ? h('a', { href: `${REPO}/actions/runs/${run}` }, run) : '';
 
+// `R / N / U` (reproducible / non-reproducible / unchecked) for a checked shard, red when any
+// derivation differed; the other states in grey (error in yellow)
+function reproBadge(d) {
+  const [state, r, n, i, u] = d || ['none', 0, 0, 0, 0];
+  if (state !== 'checked') return h('span', { class: `st ${state === 'error' ? 'st-n' : 'st-u'}`, title: REPRO_STATE[state] || state }, state === 'none' ? '—' : state);
+  const title = `${r} reproducible / ${n} non-reproducible / ${u} unchecked` + (i ? ` / ${i} inconclusive` : '');
+  return h('span', { class: `st repro ${n ? 'st-f' : r ? 'st-p' : 'st-u'}`, title }, `${r} / ${n} / ${u}`);
+}
+
 function setHash(params) {
   const p = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) if (v) p.set(k, v);
@@ -131,20 +147,24 @@ function renderHeader() {
     tile('shards', [[t.shards.pass, 'pass'], [t.shards.fail, 'fail'], [t.shards.unbuilt, 'unbuilt']]),
     tile('crate versions', [[t.crates.p, 'pass'], [t.crates.f, 'failed'], [t.crates.n, 'not built'], [t.crates.u, 'unbuilt']]),
     tile('crates', [[t.crate_names, 'names'], [t.crate_versions, 'versions']]),
-    tile('failures recorded', [[t.errors, '']]));
+    tile('failures recorded', [[t.errors, '']]),
+    t.determinism ? tile('reproducibility', [[t.determinism.checked, 'shards checked'], [t.determinism.shards_non_reproducible, 'with a difference'],
+      [t.determinism.non_reproducible, 'derivations differ'], [t.determinism.pending, 'pending']]) : null);
 }
 
 function shardTable(entries) {
   const rows = entries.map(([s, e]) => h('tr', { class: 'row', onclick: () => (location.hash = `shard=${s}`) },
     h('td', { class: 'num' }, shardLink(s)),
     h('td', null, h('span', { class: `st st-${e[0]}` }, e[0])),
+    h('td', { class: 'num' }, reproBadge(e[7])),
     h('td', { class: 'num' }, e[3]),
     h('td', { class: 'mono' }, e[4]),
     h('td', { class: 'summary', title: e[5] }, e[5]),
     h('td', { class: 'meta' }, e[2])));
   return h('table', null,
-    h('thead', null, h('tr', null, h('th', { class: 'num' }, 'shard'), h('th', null, 'status'), h('th', { class: 'num' }, 'crates'),
-      h('th', null, 'failed derivation'), h('th', null, 'error'), h('th', null, 'built'))),
+    h('thead', null, h('tr', null, h('th', { class: 'num' }, 'shard'), h('th', null, 'status'),
+      h('th', { class: 'num', title: 'reproducible / non-reproducible / unchecked derivations in the closure' }, 'reproducible'),
+      h('th', { class: 'num' }, 'crates'), h('th', null, 'failed derivation'), h('th', null, 'error'), h('th', null, 'built'))),
     h('tbody', null, rows));
 }
 
@@ -231,8 +251,10 @@ async function renderShard(n) {
       h('dt', null, 'build'), h('dd', null, d.run ? [runLink(d.run), ' on ', d.date] : 'not built in this run'),
       h('dt', null, 'crates'), h('dd', null, `${d.crates.length} in its lock file`),
       h('dt', null, 'command'), h('dd', { class: 'mono' }, `nix build .#${n}`),
-      h('dt', null, 'log'), h('dd', null, d.logged ? 'captured by this run' : 'none')),
+      h('dt', null, 'log'), h('dd', null, d.logged ? 'captured by this run' : 'none'),
+      h('dt', null, 'reproducible'), h('dd', null, reproDetail(d.determinism))),
   ];
+  if (d.determinism && d.determinism.builds.length) parts.push(reproTable(d.determinism.builds));
   for (const f of d.failures) {
     parts.push(h('h3', null, f.kind === 'crate' ? ['crate ', h('span', { class: 'mono' }, f.drv), ' failed'] : ['shard-level derivation ', h('span', { class: 'mono' }, f.drv), ' failed']),
       h('p', null, f.reason || f.message || ''),
@@ -256,6 +278,26 @@ async function renderShard(n) {
   }
   parts.push(list);
   out.replaceChildren(...parts);
+}
+
+// the kv line: counts for a checked shard, the state and its reason otherwise
+function reproDetail(r) {
+  if (!r) return 'no verdicts recorded by the run';
+  const c = r.counts;
+  if (r.state !== 'checked') return [h('span', { class: `st ${r.state === 'error' ? 'st-n' : 'st-u'}` }, r.state), ' ', r.message || REPRO_STATE[r.state] || ''];
+  return [reproBadge([r.state, c.reproducible, c.non_reproducible, c.inconclusive, c.unchecked]),
+    ` ${c.reproducible} reproducible, ${c.non_reproducible} non-reproducible, ${c.inconclusive} inconclusive, ${c.unchecked} unchecked`,
+    ' (a second build on the same machine, compared byte for byte; the cached and failed derivations are unchecked)'];
+}
+
+// the checked derivations of the closure, the ones that differed first
+function reproTable(builds) {
+  const order = { NonReproducible: 0, Inconclusive: 1, Reproducible: 2 };
+  const rows = builds.slice().sort((a, b) => (order[a.verdict] ?? 3) - (order[b.verdict] ?? 3) || (a.name < b.name ? -1 : 1))
+    .map((b) => h('tr', null, h('td', { class: 'mono' }, b.name), h('td', null, h('span', { class: `st st-${VERDICT[b.verdict] || 'u'}` }, b.verdict)),
+      h('td', { class: 'summary', title: b.message }, b.message)));
+  return h('details', { class: 'repro-list' }, h('summary', null, `${builds.length} checked derivations`),
+    h('table', null, h('thead', null, h('tr', null, h('th', null, 'derivation'), h('th', null, 'verdict'), h('th', null, 'what the check found'))), h('tbody', null, rows)));
 }
 
 function renderCrate(name) {
