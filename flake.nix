@@ -128,6 +128,13 @@
               PKG_CONFIG_PATH = "${lib.concatMapStringsSep ":" pcClosure ps}:${pcDirs}";
             };
           };
+          # starWith libsodium plus the switch that makes the libsodium-sys crates take the
+          # library pkg-config finds instead of configuring their vendored copy
+          sodiumPc =
+            let
+              s = starWith [ pkgs.libsodium ];
+            in
+            s // { env = s.env // { SODIUM_USE_PKG_CONFIG = "1"; }; };
           # build scripts that drive autotools or plain make (jemalloc, vendored Lua)
           # invoke sh and coreutils from their Makefiles; star.path has neither.
           shellScripts = {
@@ -322,6 +329,13 @@
           "hyperscan-sys" = starWith [ pkgs.vectorscan ]; # libhs: vectorscan keeps hyperscan's .pc names
           "virt-sys" = pcWith pkgs.libvirt; # libvirt, libvirt-qemu
           "geos-sys" = pcWith pkgs.geos; # geos.pc
+          # libsodium-sys, libsodium-sys-stable and rust_sodium-sys configure and compile their
+          # vendored libsodium by default and fail in the sandbox ("Unable to compile or find
+          # libsodium", "Failed to configure libsodium"); with *_USE_PKG_CONFIG set they link the
+          # libsodium pkg-config finds
+          "libsodium-sys" = sodiumPc;
+          "libsodium-sys-stable" = sodiumPc;
+          "rust_sodium-sys" = sodiumPc // { env = sodiumPc.env // { RUST_SODIUM_USE_PKG_CONFIG = "1"; }; };
         };
 
       eachDefaultSystem =
