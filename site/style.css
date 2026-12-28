@@ -43,6 +43,8 @@ tr.row:hover { background: var(--panel); }
 .st-n { background: var(--n-bg); color: var(--n); }
 .st-u, .st-untracked { background: var(--u-bg); color: var(--u); }
 .counts span { margin-right: 6px; }
+.repro { font-variant-numeric: tabular-nums; }
+.repro-list table { margin-bottom: 8px; }
 .summary { color: var(--muted); max-width: 70ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 pre { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px; overflow: auto; max-height: 60vh; white-space: pre-wrap; word-break: break-all; }
 pre.excerpt { max-height: 40vh; }

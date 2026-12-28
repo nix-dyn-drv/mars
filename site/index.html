@@ -37,7 +37,11 @@
   shard that provides it built, <b>failed</b> when its own derivation failed there, <b>not built</b> when that shard
   failed on another derivation (the build stops at the first failure), <b>unbuilt</b> when the run did not get to the
   shard (its chunk reached the 6 h ceiling or died). A crate version appears in many shards' lock files; the page
-  follows the shard <code>shards/index.json</code> names and lists the other shards it failed in.</p>
+  follows the shard <code>shards/index.json</code> names and lists the other shards it failed in.
+  The <b>reproducible</b> column (<code>R / N / U</code>: reproducible / non-reproducible / unchecked derivations in
+  the shard's closure) comes from the build service that evaluates this repository beside the CI: it builds each
+  derivation a second time on the same machine and compares the outputs byte for byte; <i>pending</i> means it has
+  not built this commit yet, a dash that no verdict exists for the shard.</p>
 </footer>
 <script src="app.js"></script>
 </body>
