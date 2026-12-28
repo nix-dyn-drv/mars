@@ -143,6 +143,12 @@
               CMAKE_POLICY_VERSION_MINIMUM = "3.5";
             };
           };
+          # the "*" tool set with an interpreter old enough for every pyo3 on crates.io
+          pyo3Python = star // {
+            env = star.env // {
+              PYO3_PYTHON = "${pkgs.python312}/bin/python3";
+            };
+          };
           # build scripts that drive autotools or plain make (jemalloc, vendored Lua)
           # invoke sh and coreutils from their Makefiles; star.path has neither.
           shellScripts = {
@@ -370,6 +376,10 @@
           "sha3-asm" = star // {
             path = star.path ++ [ "${lib.getBin pkgs.buildPackages.perl}/bin" ];
           };
+          # pyo3 up to 0.22 refuses the pin's python3 (3.14, "newer than PyO3's maximum supported
+          # version"); its build scripts probe the interpreter PYO3_PYTHON names instead
+          "pyo3-build-config" = pyo3Python;
+          "pyo3-ffi" = pyo3Python;
           # libsodium-sys, libsodium-sys-stable and rust_sodium-sys configure and compile their
           # vendored libsodium by default and fail in the sandbox ("Unable to compile or find
           # libsodium", "Failed to configure libsodium"); with *_USE_PKG_CONFIG set they link the
