@@ -337,6 +337,11 @@
           "sn_service_management" = sn-rustfmt;
           "sn_testnet" = sn-rustfmt;
           "gemachain-storage-proto" = sn-rustfmt;
+          # p256k1 formats its bindgen output through rustfmt-wrapper, which only looks at RUSTFMT or a
+          # rustup toolchain directory
+          "p256k1" = sn-rustfmt // {
+            env = sn-rustfmt.env // { RUSTFMT = "${lib.getBin pkgs.rustfmt}/bin/rustfmt"; };
+          };
           # c2rust-ast-exporter compiles a C++ libclang exporter with cmake; its build.rs
           # wants llvm-config and the LLVM/Clang cmake packages + dev headers. nixpkgs'
           # default LLVM (21) is the newest supported by c2rust-build-paths (shard 339).
