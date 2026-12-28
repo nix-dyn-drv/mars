@@ -272,6 +272,14 @@
           # 1.1.32 builds the vendored zlib-ng through cmake when a shard enables that feature, so it
           # needs the tool set, not just pkg-config
           "libz-sys" = star;
+          # the bundled-sqlcipher feature compiles sqlite against OpenSSL (build.rs honours the split
+          # lib/include dirs) and 0.34.0 regenerates its bindings with bindgen, hence the tool set
+          "libsqlite3-sys" = star // {
+            env = star.env // {
+              OPENSSL_LIB_DIR = "${lib.getLib pkgs.openssl}/lib";
+              OPENSSL_INCLUDE_DIR = "${lib.getDev pkgs.openssl}/include";
+            };
+          };
           "*" = star;
           "jemalloc-sys" = shellScripts;
           "tikv-jemalloc-sys" = shellScripts;
