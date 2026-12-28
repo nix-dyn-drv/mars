@@ -554,6 +554,9 @@
               path = s.path ++ [ "${pkgs.xmlsec.dev}/bin" "${pkgs.xmlsec}/bin" ];
               env = s.env // { BINDGEN_EXTRA_CLANG_ARGS = "-I${lib.getDev pkgs.libxml2}/include/libxml2 -I${lib.getDev pkgs.libxslt}/include"; };
             };
+          # libgssapi-sys probes pkg-config for mit-krb5-gssapi (then heimdal-gssapi) and runs bindgen
+          # over the headers it reports
+          "libgssapi-sys" = starWith [ pkgs.krb5 ];
           # libbpf-sys builds the vendored libbpf with make and links libelf and zlib statically; the
           # vendored-libelf feature additionally needs autoreconf, autopoint, flex, bison and gawk
           "libbpf-sys" =
