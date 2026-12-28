@@ -356,6 +356,13 @@
           "hyperscan-sys" = starWith [ pkgs.vectorscan ]; # libhs: vectorscan keeps hyperscan's .pc names
           "virt-sys" = pcWith pkgs.libvirt; # libvirt, libvirt-qemu
           "geos-sys" = pcWith pkgs.geos; # geos.pc
+          # hidapi compiles its bundled linux/hid.c against libudev; pkg-config finds the library but
+          # cc-rs gets no include path from it, so the header goes on CFLAGS
+          "hidapi" = star // {
+            env = star.env // {
+              CFLAGS = "-I${lib.getDev pkgs.udev}/include";
+            };
+          };
           # libsodium-sys, libsodium-sys-stable and rust_sodium-sys configure and compile their
           # vendored libsodium by default and fail in the sandbox ("Unable to compile or find
           # libsodium", "Failed to configure libsodium"); with *_USE_PKG_CONFIG set they link the
