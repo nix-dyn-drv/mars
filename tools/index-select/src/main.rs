@@ -11,6 +11,9 @@
 //! resolved as a whole with those versions locked in, the way a Cargo.lock
 //! would; a crate cargo still objects to moves on to the next shard it fits.
 //!
+//! `<out>/constraints.txt` holds the hand-made decisions that must survive a regeneration (see
+//! `Constraints`): crates that are never made a member, and versions a resolution must carry.
+//!
 //! The resolutions are appended to `<out>/resolved.tsv` as they are found and
 //! reused by later runs; delete the file after updating the index.
 
@@ -53,6 +56,57 @@ path = \"/dev/null\"
 [dependencies]
 ";
 
+/// Decisions kept across regenerations, read from `<out>/constraints.txt`, one per line:
+///
+/// ```text
+/// # a comment
+/// exclude <crate>                 never a member of a shard (still built when another member needs it)
+/// pin <trigger> <crate>=<version> a resolution that contains <trigger> also holds <crate> at exactly
+///                                 <version>; <trigger> is `name` or `name=version`
+/// ```
+///
+/// A crate whose resolution cannot hold its pins is left out, as one cargo cannot resolve.
+#[derive(Default)]
+struct Constraints {
+    exclude: HashSet<String>,
+    pins: Vec<(String, Option<String>, String, String)>,
+}
+
+impl Constraints {
+    fn load(path: &Path) -> anyhow::Result<Constraints> {
+        let mut c = Constraints::default();
+        let Ok(text) = std::fs::read_to_string(path) else { return Ok(c) };
+        for line in text.lines().map(|l| l.split('#').next().unwrap_or("").trim()).filter(|l| !l.is_empty()) {
+            let words: Vec<&str> = line.split_whitespace().collect();
+            match words[..] {
+                ["exclude", name] => {
+                    c.exclude.insert(name.to_lowercase());
+                }
+                ["pin", trigger, target] => {
+                    let (tname, tver) = trigger.split_once('=').map_or((trigger, None), |(n, v)| (n, Some(v.to_string())));
+                    let (name, version) = target.split_once('=').ok_or_else(|| anyhow::anyhow!("constraints: `{line}` needs <crate>=<version>"))?;
+                    c.pins.push((tname.to_string(), tver, name.to_string(), version.to_string()));
+                }
+                _ => anyhow::bail!("constraints: cannot read `{line}`"),
+            }
+        }
+        Ok(c)
+    }
+
+    /// The `<crate> = "=<version>"` lines a resolution containing these packages must also carry.
+    fn pins_for(&self, resolve: &Resolve) -> String {
+        let mut lines: Vec<String> = self
+            .pins
+            .iter()
+            .filter(|(t, v, _, _)| resolve.iter().any(|p| &*p.name() == t.as_str() && v.as_ref().is_none_or(|v| p.version().to_string() == *v)))
+            .map(|(_, _, name, version)| format!("{name} = \"={version}\"\n"))
+            .collect();
+        lines.sort();
+        lines.dedup();
+        lines.concat()
+    }
+}
+
 /// What cargo found when resolving one crate on its own.
 struct Member {
     id: PackageId,
@@ -63,14 +117,14 @@ struct Member {
 }
 
 impl Member {
-    fn new(root: PackageId, resolve: &Resolve) -> Member {
+    fn new(root: PackageId, resolve: &Resolve, name: InternedString) -> Member {
         let packages: Vec<PackageId> = resolve.iter().filter(|&p| p != root).collect();
         let mut edges: Vec<(PackageId, PackageId)> =
             packages.iter().flat_map(|&p| resolve.transitive_deps_not_replaced(p).map(move |(d, _)| (p, d))).collect();
         // Sorted by source package and then dependency name, so `Shard::fits` walks a name at a time.
         edges.sort();
         Member {
-            id: resolve.deps(root).next().map(|(id, _)| id).expect("the root depends on the crate"),
+            id: resolve.deps(root).map(|(id, _)| id).find(|id| id.name() == name).expect("the root depends on the crate"),
             edges,
             links: packages.iter().filter_map(|&p| resolve.summary(p).links().map(|l| (l, p))).collect(),
             packages,
@@ -208,6 +262,8 @@ fn main() -> anyhow::Result<()> {
     std::os::unix::fs::symlink(&index, registry.path().join("index"))?;
     let gctx = context(registry.path())?;
 
+    let constraints = Constraints::load(&out.join("constraints.txt"))?;
+    eprintln!("index-select: {} excluded crates, {} pins", constraints.exclude.len(), constraints.pins.len());
     let cache = out.join("resolved.tsv");
     let members: Vec<Member> = match std::fs::read_to_string(&cache) {
         Ok(text) => text.lines().map(|l| Member::load(l, SourceId::crates_io(&gctx)?)).collect::<anyhow::Result<_>>()?,
@@ -218,7 +274,7 @@ fn main() -> anyhow::Result<()> {
     for entry in walkdir::WalkDir::new(&index).sort_by_file_name().into_iter().filter_entry(|e| e.file_name() != ".git") {
         let entry = entry?;
         // Index file names are the lowercased crate names.
-        if entry.depth() >= 2 && entry.file_type().is_file() && !cached.contains(&*entry.file_name().to_string_lossy()) {
+        if entry.depth() >= 2 && entry.file_type().is_file() && !cached.contains(&*entry.file_name().to_string_lossy()) && !constraints.exclude.contains(&*entry.file_name().to_string_lossy()) {
             names.push(entry.file_name().to_string_lossy().into_owned());
         }
     }
@@ -231,14 +287,14 @@ fn main() -> anyhow::Result<()> {
     std::thread::scope(|scope| {
         let workers: Vec<_> = (0..threads)
             .map(|_| {
-                let (names, members, writer, next, done, registry) = (&names, &members, &writer, &next, &done, registry.path());
+                let (names, members, writer, next, done, registry, constraints) = (&names, &members, &writer, &next, &done, registry.path(), &constraints);
                 scope.spawn(move || -> anyhow::Result<()> {
                     let gctx = context(registry)?;
                     let dir = tempfile::tempdir()?;
                     let mut packages = package_registry(&gctx)?;
                     let mut count = 0;
                     while let Some(name) = names.get(next.fetch_add(1, Ordering::Relaxed)) {
-                        if let Some(m) = confirm(name, dir.path(), &gctx, &packages)? {
+                        if let Some(m) = confirm(name, dir.path(), &gctx, &packages, constraints)? {
                             m.save(&mut *writer.lock().unwrap())?;
                             members.lock().unwrap().push(m);
                         }
@@ -262,6 +318,8 @@ fn main() -> anyhow::Result<()> {
     // SAFETY: glibc's malloc_trim only releases free heap pages.
     unsafe { malloc_trim(0) };
     let mut members = members.into_inner().unwrap();
+    // A resolution cached before a crate was excluded still carries it.
+    members.retain(|m| !constraints.exclude.contains(&m.id.name().to_lowercase()));
     members.sort_by_key(|m| m.id.name());
     eprintln!("index-select: {} crates resolved by cargo", members.len());
 
@@ -340,7 +398,7 @@ fn package_registry(gctx: &GlobalContext) -> anyhow::Result<PackageRegistry<'_>>
 }
 
 /// Resolves the crate behind an index file, or returns `None` when cargo cannot.
-fn confirm<'g>(file: &str, dir: &Path, gctx: &'g GlobalContext, packages: &PackageRegistry<'g>) -> anyhow::Result<Option<Member>> {
+fn confirm<'g>(file: &str, dir: &Path, gctx: &'g GlobalContext, packages: &PackageRegistry<'g>, constraints: &Constraints) -> anyhow::Result<Option<Member>> {
     // `Normalized` matches the lowercased file name regardless of the crate's case.
     let dep = Dependency::parse(file, None, SourceId::crates_io(gctx)?)?;
     let versions: Vec<_> = block_on(packages.query_vec(&dep, QueryKind::Normalized))?
@@ -354,8 +412,20 @@ fn confirm<'g>(file: &str, dir: &Path, gctx: &'g GlobalContext, packages: &Packa
     // `*` lets cargo fall back to older versions but excludes pre-releases, which the newest version covers.
     let resolved = [format!("{} = \"*\"\n", newest.name()), format!("{} = \"{}\"\n", newest.name(), newest.version())]
         .iter()
-        .find_map(|deps| resolve(dir, deps, gctx, packages, false).ok());
-    Ok(resolved.map(|(root, resolve)| Member::new(root, &resolve)))
+        .find_map(|deps| resolve(dir, deps, gctx, packages, false).ok().map(|(root, r)| (deps.clone(), root, r)));
+    let Some((deps, mut root, mut resolve)) = resolved else { return Ok(None) };
+    // A resolution that holds a pinned trigger is resolved again with the pins as requirements.
+    let pins = constraints.pins_for(&resolve);
+    if !pins.is_empty() {
+        match self::resolve(dir, &format!("{deps}{pins}"), gctx, packages, false) {
+            Ok((r, res)) => (root, resolve) = (r, res),
+            Err(_) => {
+                eprintln!("index-select: {file} left out: it cannot hold its pins");
+                return Ok(None);
+            }
+        }
+    }
+    Ok(Some(Member::new(root, &resolve, newest.name())))
 }
 
 /// Resolves a manifest of `HEADER` plus `deps` in `dir`, writing its Cargo.lock when `lock` is set.

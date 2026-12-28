@@ -1,16 +1,21 @@
-# Daily bump of the crates.io index the repository tracks.
+# Daily bump of the crates.io index the repository tracks, with a relock.
 #
-# A bump here is cheap and deterministic: advance the `crates.io-index` submodule to the upstream
-# tip, then rerun tools/gen-index.py, which rewrites shards/index.json and shards/latest.json (the
-# newest stable, non-yanked version behind each bare `<crate>` attribute reads the yank flags of
-# the checked-out index). The shards' manifests and locks are NOT regenerated: `gen-crates`
-# (tools/index-select) re-resolves and reshuffles every shard, drops per-shard fixes and makes every
-# shard rebuild, so it stays a deliberate, reviewed change.
+# A bump advances the `crates.io-index` submodule to the upstream tip and regenerates every shard
+# from it: `gen-crates` (tools/index-select) resolves every crate of the index and buckets them into
+# shards, then tools/gen-index.py rewrites shards/index.json and shards/latest.json. The decisions
+# that must outlive a relock (crates never made a member, versions a resolution must hold) live in
+# shards/constraints.txt; the per-crate build fixes live in flake.nix. Shard numbers are not stable
+# across a relock, so nothing may be keyed by one.
 #
-# The bump lands on main with a direct push. A push made with GITHUB_TOKEN does not start the
-# `push` run of build.yml; the nightly sweep (05:23 UTC, two and a half hours after this job) builds
-# the new main head. `build: true` on a manual run dispatches build.yml for every shard right away
-# (it queues behind a running build in the `build-cluster` group, like any other run).
+# Landing: one commit "index: bump to <date> (<sha>) + relock", pushed straight to main, then
+# build.yml is dispatched for every shard (a push made with GITHUB_TOKEN does not start build.yml's
+# own push run). The job runs at 03:00 UTC so it is done before the 05:23 UTC nightly sweep.
+#
+# `dry_run` (workflow_dispatch) does everything except the commit, the push and the dispatch, and
+# uploads the numbers (runtime, memory, diff size) as an artifact. It can be run on any branch.
+#
+# The resolutions are a pure function of the index, so they are cached per index commit: a run that
+# hits the 6 h ceiling can be started again and resumes from the saved resolved.tsv.
 name: index-bump
 
 on:
@@ -18,8 +23,8 @@ on:
     - cron: '0 3 * * *'
   workflow_dispatch:
     inputs:
-      build:
-        description: 'also dispatch build.yml for every shard after landing the bump'
+      dry_run:
+        description: 'relock but commit, push and dispatch nothing; upload the diff statistics'
         type: boolean
         default: false
 
@@ -35,40 +40,121 @@ permissions:
 jobs:
   bump:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 355
     env:
       GH_TOKEN: ${{ github.token }}
+      DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Only main may land a bump
+        run: |
+          if [ "$DRY_RUN" != true ] && [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "a real bump runs on main only (this is $GITHUB_REF); use dry_run" >&2
+            exit 1
+          fi
+
+      - uses: actions/checkout@v5
         with:
-          ref: main
           submodules: false
 
-      - name: Advance the crates.io-index submodule to upstream
+      # the index checkout is ~9 GB of small files and the Nix store needs room next to it
+      - name: Free disk space
         run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h / | tail -1
+          nproc; free -m | sed -n 2p
+
+      - name: Advance the crates.io-index submodule to upstream
+        id: index
+        run: |
+          set -euo pipefail
+          date +%s > /tmp/t0
           git submodule update --init --depth 1 --remote crates.io-index
-          git -C crates.io-index log -1 --format='%H %cs'
+          echo "sha=$(git -C crates.io-index rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "short=$(git -C crates.io-index rev-parse --short=8 HEAD)" >> "$GITHUB_OUTPUT"
+          echo "checkout took $(( $(date +%s) - $(cat /tmp/t0) )) s"
           df -h / | tail -1
 
+      - uses: DeterminateSystems/nix-installer-action@v16
+        with:
+          determinate: true
+      - uses: DeterminateSystems/flakehub-cache-action@v2
+        continue-on-error: true
+
+      # resolutions already made against this exact index (an earlier, cut run)
+      - name: Restore the resolutions of this index
+        uses: actions/cache/restore@v4
+        with:
+          path: shards/resolved.tsv
+          key: relock-resolved-${{ steps.index.outputs.sha }}
+
+      - name: Build index-select
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          nix develop --command true
+          echo "build index-select: $(( $(date +%s) - start )) s" | tee -a /tmp/timings
+
+      - name: Relock the shards
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          if [ -f shards/resolved.tsv ]; then echo "resuming from a saved resolved.tsv: $(wc -l < shards/resolved.tsv) crates"; fi
+          (while sleep 60; do echo "$(date +%s) $(free -m | awk 'NR==2{print $3}') $(df -m / | awk 'NR==2{print $4}')"; done) > /tmp/mem.log &
+          /usr/bin/time -v -o /tmp/gen-crates.time nix develop --command gen-crates > /tmp/gen-crates.log 2>&1 || { tail -n 60 /tmp/gen-crates.log; exit 1; }
+          grep -v "shard [0-9]* resolved with" /tmp/gen-crates.log | tail -n 30
+          echo "gen-crates: $(( $(date +%s) - start )) s" | tee -a /tmp/timings
+          awk '{if($2>m)m=$2} END{print "peak used memory (MiB, sampled each minute): " m}' /tmp/mem.log | tee -a /tmp/timings
+          grep -E "Maximum resident|Elapsed" /tmp/gen-crates.time | tee -a /tmp/timings
+
+      - name: Save the resolutions of this index
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: shards/resolved.tsv
+          key: relock-resolved-${{ steps.index.outputs.sha }}
+
       - name: Regenerate shards/index.json and shards/latest.json
-        run: python3 tools/gen-index.py
+        run: python3 tools/gen-index.py 2>&1 | tee -a /tmp/gen-index.log
+
+      - name: Statistics
+        id: stats
+        run: |
+          set -euo pipefail
+          rm -f shards/resolved.tsv
+          mkdir -p /tmp/out
+          git add -A shards crates.io-index
+          git diff --cached --quiet && echo "changed=false" >> "$GITHUB_OUTPUT" || echo "changed=true" >> "$GITHUB_OUTPUT"
+          {
+            echo "index ${{ steps.index.outputs.sha }}"
+            echo "shards before: $(git ls-tree --name-only HEAD shards/ | grep -c '/[0-9]*$')  after: $(ls -d shards/[0-9]* | wc -l)"
+            git diff --cached --shortstat
+            echo "files changed: $(git diff --cached --name-only | wc -l)"
+            echo "lock files changed: $(git diff --cached --name-only | grep -c 'Cargo.lock$' || true)"
+            echo "index.json bytes: $(stat -c %s shards/index.json)  latest.json bytes: $(stat -c %s shards/latest.json)"
+            cat /tmp/timings
+            tail -3 /tmp/gen-index.log
+          } | tee /tmp/out/stats.txt
+          git diff --cached --numstat -- shards | sort -k1 -n -r | head -40 > /tmp/out/biggest-shard-diffs.txt
+          grep -E "left out|moved|excluded" /tmp/gen-crates.log | tail -200 > /tmp/out/relock-notes.txt || true
+          cp /tmp/mem.log /tmp/out/mem.log
+          tail -n 200 /tmp/gen-crates.log > /tmp/out/gen-crates.tail.log
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: index-bump-stats
+          path: /tmp/out
+          if-no-files-found: ignore
 
       - name: Commit and push to main
         id: land
+        if: env.DRY_RUN != 'true' && steps.stats.outputs.changed == 'true'
         run: |
           set -euo pipefail
-          git add crates.io-index shards/index.json shards/latest.json
-          if git diff --cached --quiet; then
-            echo "index already current"
-            echo "landed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          sha=$(git -C crates.io-index rev-parse --short=8 HEAD)
           day=$(date -u +%Y-%m-%d)
-          git diff --cached --stat | tail -5
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -q -m "index: bump to $day ($sha)"
+          git commit -q -m "index: bump to $day (${{ steps.index.outputs.short }}) + relock"
           # main may have moved while the job ran: rebase the one commit and retry
           for _ in 1 2 3 4 5; do
             if git push origin HEAD:main; then
@@ -82,5 +168,5 @@ jobs:
           exit 1
 
       - name: Dispatch a full build
-        if: steps.land.outputs.landed == 'true' && inputs.build
+        if: steps.land.outputs.landed == 'true'
         run: gh workflow run build.yml --ref main -f shards=all
