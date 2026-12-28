@@ -228,6 +228,14 @@
           "tikv-jemalloc-sys" = shellScripts;
           # vendored Lua 5.4 built by plain make; its Makefile calls sh (shard 1422)
           "suricata-lua-sys" = shellScripts;
+          # more autotools build scripts ("`sh` is required to run `configure`"): libffi-sys also
+          # runs makeinfo from libffi's Makefile, protobuf-src drives protobuf's configure, mp3lame-sys
+          # the vendored lame's
+          "libffi-sys" = shellScripts // {
+            path = shellScripts.path ++ [ "${lib.getBin pkgs.buildPackages.texinfo}/bin" ];
+          };
+          "protobuf-src" = shellScripts;
+          "mp3lame-sys" = shellScripts;
           # probes smbclient via pkg-config; samba is too heavy for the global pcDirs
           "pavao-sys" = pcWith pkgs.samba;
           # nixpkgs pcsclite ships no .pc; pcsc-sys build.rs honours PCSC_LIB_DIR instead
