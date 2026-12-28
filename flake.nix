@@ -493,6 +493,11 @@
             env = star.env // { LIGHTGBM_LIB_DIR = "${lib.getLib pkgs.lightgbm}/lib"; };
             linkSearch = [ "${lib.getLib pkgs.lightgbm}/lib" ];
           };
+          # rusty_mujoco probes libmujoco and takes its directory from MUJOCO_LIB
+          "rusty_mujoco" = star // {
+            env = star.env // { MUJOCO_LIB = "${lib.getLib pkgs.mujoco}/lib"; };
+            linkSearch = [ "${lib.getLib pkgs.mujoco}/lib" ];
+          };
           "registry+https://github.com/rust-lang/crates.io-index#utoipa-swagger-ui@9.0.2" = star // {
             env = star.env // {
               SWAGGER_UI_DOWNLOAD_URL = "file://${swaggerUi "5.17.14" "1p6cf4zf3jrswqa9b7wwgxhp3ca2v5qrzxzfp8gv35r0h78484j8"}";
