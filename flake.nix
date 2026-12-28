@@ -318,6 +318,31 @@
           # libjpeg-turbo's CMakeLists reads the CPU from `uname -m`; without coreutils on the path
           # CMAKE_SYSTEM_PROCESSOR is empty and its string(TOLOWER) call has no output variable
           "turbojpeg-sys" = shellScripts;
+          # mpi-sys probes MPI through mpicc; proofman-common's build script does the same
+          "mpi-sys" =
+            let
+              s = starWith [ pkgs.mpi ];
+            in
+            s // {
+              path = s.path ++ [ "${pkgs.mpi}/bin" ];
+              env = s.env // { MPICC = "${pkgs.mpi}/bin/mpicc"; };
+            };
+          "proofman-common" =
+            let
+              s = starWith [ pkgs.mpi ];
+            in
+            s // { path = s.path ++ [ "${pkgs.mpi}/bin" ]; };
+          # proofman-starks-lib-c runs the pil2-stark Makefile (sh, make, find), which assigns its
+          # own CPPFLAGS/CXXFLAGS, so the gmp, nlohmann_json, libsodium, openssl and MPI headers go
+          # through CPATH and the libraries through LIBRARY_PATH / the unit's link search path
+          "proofman-starks-lib-c" = shellScripts // {
+            path = shellScripts.path ++ [ "${pkgs.mpi}/bin" ];
+            env = shellScripts.env // {
+              CPATH = "${lib.getDev pkgs.gmp}/include:${pkgs.nlohmann_json}/include:${lib.getDev pkgs.libsodium}/include:${lib.getDev pkgs.openssl}/include:${lib.getDev pkgs.mpi}/include";
+              LIBRARY_PATH = "${lib.getLib pkgs.gmp}/lib:${lib.getLib pkgs.libsodium}/lib:${lib.getLib pkgs.openssl}/lib:${lib.getLib pkgs.mpi}/lib";
+            };
+            linkSearch = [ "${lib.getLib pkgs.gmp}/lib" "${lib.getLib pkgs.libsodium}/lib" "${lib.getLib pkgs.openssl}/lib" "${lib.getLib pkgs.mpi}/lib" ];
+          };
           # cmake projects older than CMake 4 accepts (see cmakeLegacy); audiopus_sys 0.1.8 stays red,
           # it copies opus into its output path before that exists
           "audiopus_sys" = cmakeLegacy;
