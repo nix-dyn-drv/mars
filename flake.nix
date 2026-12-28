@@ -444,6 +444,14 @@
           "hyperscan-sys" = starWith [ pkgs.vectorscan ]; # libhs: vectorscan keeps hyperscan's .pc names
           "virt-sys" = pcWith pkgs.libvirt; # libvirt, libvirt-qemu
           "geos-sys" = pcWith pkgs.geos; # geos.pc
+          # liteparse-pdfium-sys downloads a pdfium release unless PDFIUM_LIB_PATH / PDFIUM_INCLUDE_PATH
+          # name existing directories; on linux it only records the library dir (loaded at runtime)
+          "liteparse-pdfium-sys" = star // {
+            env = star.env // {
+              PDFIUM_LIB_PATH = "${pkgs.pdfium}/lib";
+              PDFIUM_INCLUDE_PATH = "${pkgs.emptyDirectory}";
+            };
+          };
           # hidapi compiles its bundled linux/hid.c against libudev; pkg-config finds the library but
           # cc-rs gets no include path from it, so the header goes on CFLAGS
           "hidapi" = star // {
