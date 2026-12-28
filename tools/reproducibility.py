@@ -3,8 +3,11 @@
 that evaluates this repository beside the CI and checks every derivation it builds for
 reproducibility: a second build on the same machine, compared with the first byte for byte).
 
-    MARS_GRADIENT_URL=https://... MARS_GRADIENT_API_KEY=... \\
+    MARS_GRADIENT_URL=https://... [MARS_GRADIENT_API_KEY=...] \\
       python3 -I tools/reproducibility.py --commit <sha> --out . <shard>...
+
+The key is optional: a public project answers anonymous reads (the CI reads through a port
+forward into the cluster, see the workflow).
 
 For each shard the newest evaluation of the commit whose wildcard covers
 `packages.x86_64-linux.<shard>` is found across the project's tasks; the shard's root build (its
@@ -82,8 +85,10 @@ class Api:
         if self.remaining() <= 0:
             raise BudgetExhausted()
         query = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None})
-        req = urllib.request.Request(self.base + path + (f"?{query}" if query else ""),
-                                     headers={"Authorization": f"Bearer {self.key}", "Accept": "application/json"})
+        headers = {"Accept": "application/json"}
+        if self.key:
+            headers["Authorization"] = f"Bearer {self.key}"
+        req = urllib.request.Request(self.base + path + (f"?{query}" if query else ""), headers=headers)
         with self.lock:
             self.requests += 1
         for attempt in (1, 2):
@@ -355,9 +360,9 @@ def main():
     workers = int(os.environ.get("MARS_DETERMINISM_WORKERS", "") or 8)
     t0 = time.monotonic()
     requests = 0
-    if not url or not key:
+    if not url:
         results = {s: result(s, "none", "no build service configured") for s in shards}
-        print("reproducibility: no build service configured (MARS_GRADIENT_URL / MARS_GRADIENT_API_KEY), every shard none")
+        print("reproducibility: no build service configured (MARS_GRADIENT_URL), every shard none")
     else:
         api = Api(url, key, deadline=t0 + budget)
         try:

@@ -229,6 +229,9 @@
             git init -q -b mars
             git add -A
             git commit -qm tinycbor
+            # the index records inode numbers and ctimes of the checkout, different in every
+            # sandbox; a clone needs only objects and refs
+            rm -f .git/index
           '';
           tinycborCache = pkgs.writeText "c2rust-tinycbor-cache.cmake" ''
             set(TINYCBOR_REPO "${tinycborGit}" CACHE STRING "" FORCE)
@@ -318,6 +321,31 @@
           # libjpeg-turbo's CMakeLists reads the CPU from `uname -m`; without coreutils on the path
           # CMAKE_SYSTEM_PROCESSOR is empty and its string(TOLOWER) call has no output variable
           "turbojpeg-sys" = shellScripts;
+          # mpi-sys probes MPI through mpicc; proofman-common's build script does the same
+          "mpi-sys" =
+            let
+              s = starWith [ pkgs.mpi ];
+            in
+            s // {
+              path = s.path ++ [ "${pkgs.mpi}/bin" ];
+              env = s.env // { MPICC = "${pkgs.mpi}/bin/mpicc"; };
+            };
+          "proofman-common" =
+            let
+              s = starWith [ pkgs.mpi ];
+            in
+            s // { path = s.path ++ [ "${pkgs.mpi}/bin" ]; };
+          # proofman-starks-lib-c runs the pil2-stark Makefile (sh, make, find), which assigns its
+          # own CPPFLAGS/CXXFLAGS, so the gmp, nlohmann_json, libsodium, openssl and MPI headers go
+          # through CPATH and the libraries through LIBRARY_PATH / the unit's link search path
+          "proofman-starks-lib-c" = shellScripts // {
+            path = shellScripts.path ++ [ "${pkgs.mpi}/bin" ];
+            env = shellScripts.env // {
+              CPATH = "${lib.getDev pkgs.gmp}/include:${pkgs.nlohmann_json}/include:${lib.getDev pkgs.libsodium}/include:${lib.getDev pkgs.openssl}/include:${lib.getDev pkgs.mpi}/include";
+              LIBRARY_PATH = "${lib.getLib pkgs.gmp}/lib:${lib.getLib pkgs.libsodium}/lib:${lib.getLib pkgs.openssl}/lib:${lib.getLib pkgs.mpi}/lib";
+            };
+            linkSearch = [ "${lib.getLib pkgs.gmp}/lib" "${lib.getLib pkgs.libsodium}/lib" "${lib.getLib pkgs.openssl}/lib" "${lib.getLib pkgs.mpi}/lib" ];
+          };
           # cmake projects older than CMake 4 accepts (see cmakeLegacy); audiopus_sys 0.1.8 stays red,
           # it copies opus into its output path before that exists
           "audiopus_sys" = cmakeLegacy;
@@ -325,6 +353,8 @@
           "olm-sys" = cmakeLegacy;
           # milagro-crypto drives its vendored build with sh and make before cmake
           "milagro-crypto" = cmakeLegacy // { path = shellScripts.path; };
+          # px8_plugin_lua builds its vendored lua with make before compiling the glue
+          "px8_plugin_lua" = shellScripts;
           # 0.8.3 probes libzmq through pkg-config, 0.11.0 builds the vendored one through cmake
           "zmq-sys" =
             let
@@ -358,6 +388,8 @@
           "p256k1" = sn-rustfmt // {
             env = sn-rustfmt.env // { RUSTFMT = "${lib.getBin pkgs.rustfmt}/bin/rustfmt"; };
           };
+          # hamelin_lib generates its parsers with the ANTLR jar it ships, through java
+          "hamelin_lib" = star // { path = star.path ++ [ "${lib.getBin pkgs.jre_headless}/bin" ]; };
           # c2rust-ast-exporter compiles a C++ libclang exporter with cmake; its build.rs
           # wants llvm-config and the LLVM/Clang cmake packages + dev headers. nixpkgs'
           # default LLVM (21) is the newest supported by c2rust-build-paths (shard 339).
@@ -444,6 +476,14 @@
           "hyperscan-sys" = starWith [ pkgs.vectorscan ]; # libhs: vectorscan keeps hyperscan's .pc names
           "virt-sys" = pcWith pkgs.libvirt; # libvirt, libvirt-qemu
           "geos-sys" = pcWith pkgs.geos; # geos.pc
+          # liteparse-pdfium-sys downloads a pdfium release unless PDFIUM_LIB_PATH / PDFIUM_INCLUDE_PATH
+          # name existing directories; on linux it only records the library dir (loaded at runtime)
+          "liteparse-pdfium-sys" = star // {
+            env = star.env // {
+              PDFIUM_LIB_PATH = "${pkgs.pdfium}/lib";
+              PDFIUM_INCLUDE_PATH = "${pkgs.emptyDirectory}";
+            };
+          };
           # hidapi compiles its bundled linux/hid.c against libudev; pkg-config finds the library but
           # cc-rs gets no include path from it, so the header goes on CFLAGS
           "hidapi" = star // {
@@ -542,6 +582,9 @@
             env = star.env // { CFLAGS = "-I${lib.getDev pkgs.bzip2}/include -I${lib.getDev pkgs.xz}/include"; };
             linkSearch = [ "${lib.getLib pkgs.bzip2}/lib" "${lib.getLib pkgs.xz}/lib" ];
           };
+          # tree-sitter-ggsql ships src/parser.c; without GGSQL_SKIP_GENERATE its build script wants
+          # tree-sitter-cli to regenerate it into the (read-only) source tree
+          "tree-sitter-ggsql" = star // { env = star.env // { GGSQL_SKIP_GENERATE = "1"; }; };
           # idntkown compiles its Cap'n Proto schema with the capnp binary (capnpc)
           "idntkown" = star // { path = star.path ++ [ "${lib.getBin pkgs.buildPackages.capnproto}/bin" ]; };
           # samael's xmlsec bindings run xmlsec1-config and bindgen over the xmlsec, libxml2 and
@@ -554,6 +597,9 @@
               path = s.path ++ [ "${pkgs.xmlsec.dev}/bin" "${pkgs.xmlsec}/bin" ];
               env = s.env // { BINDGEN_EXTRA_CLANG_ARGS = "-I${lib.getDev pkgs.libxml2}/include/libxml2 -I${lib.getDev pkgs.libxslt}/include"; };
             };
+          # libgssapi-sys probes pkg-config for mit-krb5-gssapi (then heimdal-gssapi) and runs bindgen
+          # over the headers it reports
+          "libgssapi-sys" = starWith [ pkgs.krb5 ];
           # libbpf-sys builds the vendored libbpf with make and links libelf and zlib statically; the
           # vendored-libelf feature additionally needs autoreconf, autopoint, flex, bison and gawk
           "libbpf-sys" =

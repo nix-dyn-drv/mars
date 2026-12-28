@@ -461,7 +461,7 @@ jobs:
       COMMIT: ${{ inputs.commit || github.sha }}
       GH_TOKEN: ${{ github.token }}
       # names the published logs and verdicts must never carry (the page is public): the cluster endpoints
-      SCRUB_WORDS: ${{ secrets.MARS_SLURM_API_HOST || vars.MARS_SLURM_API_HOST }} ${{ vars.MARS_NIKS3_URL }} ${{ secrets.MARS_GRADIENT_URL }}
+      SCRUB_WORDS: ${{ secrets.MARS_SLURM_API_HOST || vars.MARS_SLURM_API_HOST }} ${{ vars.MARS_NIKS3_URL }} ${{ secrets.MARS_GRADIENT_URL }} ${{ secrets.MARS_GRADIENT_HOP }}
     steps:
       - uses: actions/checkout@v5
         with:
