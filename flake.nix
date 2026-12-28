@@ -544,6 +544,16 @@
           };
           # idntkown compiles its Cap'n Proto schema with the capnp binary (capnpc)
           "idntkown" = star // { path = star.path ++ [ "${lib.getBin pkgs.buildPackages.capnproto}/bin" ]; };
+          # samael's xmlsec bindings run xmlsec1-config and bindgen over the xmlsec, libxml2 and
+          # libxslt headers
+          "samael" =
+            let
+              s = starWith [ pkgs.xmlsec pkgs.libxml2 ];
+            in
+            s // {
+              path = s.path ++ [ "${pkgs.xmlsec.dev}/bin" "${pkgs.xmlsec}/bin" ];
+              env = s.env // { BINDGEN_EXTRA_CLANG_ARGS = "-I${lib.getDev pkgs.libxml2}/include/libxml2 -I${lib.getDev pkgs.libxslt}/include"; };
+            };
           # libbpf-sys builds the vendored libbpf with make and links libelf and zlib statically; the
           # vendored-libelf feature additionally needs autoreconf, autopoint, flex, bison and gawk
           "libbpf-sys" =
