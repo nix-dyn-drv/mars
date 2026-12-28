@@ -293,6 +293,9 @@
           };
           "protobuf-src" = shellScripts;
           "mp3lame-sys" = shellScripts;
+          # libjpeg-turbo's CMakeLists reads the CPU from `uname -m`; without coreutils on the path
+          # CMAKE_SYSTEM_PROCESSOR is empty and its string(TOLOWER) call has no output variable
+          "turbojpeg-sys" = shellScripts;
           # cmake projects older than CMake 4 accepts (see cmakeLegacy); audiopus_sys 0.1.8 stays red,
           # it copies opus into its output path before that exists
           "audiopus_sys" = cmakeLegacy;
