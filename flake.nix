@@ -143,6 +143,14 @@
               CMAKE_POLICY_VERSION_MINIMUM = "3.5";
             };
           };
+          # cc-rs and cmake-rs read the target-suffixed compiler variables before HOST_CXX, which the
+          # build environment sets to g++; vendored C++ that only builds with clang gets it this way
+          withClang = e: e // {
+            env = e.env // {
+              "CC_${pkgs.stdenv.hostPlatform.rust.rustcTarget}" = "${pkgs.clang}/bin/clang";
+              "CXX_${pkgs.stdenv.hostPlatform.rust.rustcTarget}" = "${pkgs.clang}/bin/clang++";
+            };
+          };
           # the "*" tool set with an interpreter old enough for every pyo3 on crates.io
           pyo3Python = star // {
             env = star.env // {
@@ -432,6 +440,14 @@
           "gmp-mpfr-sys" = shellScripts // {
             path = shellScripts.path ++ [ "${lib.getBin pkgs.buildPackages.m4}/bin" ];
           };
+          # leveldb hard-codes clang warning flags (-Wthread-safety) that g++ rejects; rocksdb 8.x does
+          # not compile with gcc 16 and also lacks the <cstdint> include newer libstdc++ demands
+          "leveldb-sys" = withClang cmakeLegacy;
+          "librocksdb-sys" =
+            let
+              s = withClang star;
+            in
+            s // { env = s.env // { CXXFLAGS = "-include cstdint"; }; };
           "ort-sys" = star // {
             env = star.env // {
               ORT_STRATEGY = "system";
