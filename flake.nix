@@ -461,6 +461,11 @@
           "gmp-mpfr-sys" = shellScripts // {
             path = shellScripts.path ++ [ "${lib.getBin pkgs.buildPackages.m4}/bin" ];
           };
+          # m4ri-sys runs autoreconf on the vendored m4ri: a shell, m4 and libtool's m4 macros
+          "m4ri-sys" = shellScripts // {
+            path = shellScripts.path ++ [ "${lib.getBin pkgs.buildPackages.m4}/bin" ];
+            env = shellScripts.env // { ACLOCAL_PATH = "${pkgs.buildPackages.libtool}/share/aclocal"; };
+          };
           # leveldb hard-codes clang warning flags (-Wthread-safety) that g++ rejects; rocksdb 8.x does
           # not compile with gcc 16 and also lacks the <cstdint> include newer libstdc++ demands
           "leveldb-sys" = withClang cmakeLegacy;
