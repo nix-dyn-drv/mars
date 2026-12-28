@@ -542,6 +542,9 @@
             env = star.env // { CFLAGS = "-I${lib.getDev pkgs.bzip2}/include -I${lib.getDev pkgs.xz}/include"; };
             linkSearch = [ "${lib.getLib pkgs.bzip2}/lib" "${lib.getLib pkgs.xz}/lib" ];
           };
+          # tree-sitter-ggsql ships src/parser.c; without GGSQL_SKIP_GENERATE its build script wants
+          # tree-sitter-cli to regenerate it into the (read-only) source tree
+          "tree-sitter-ggsql" = star // { env = star.env // { GGSQL_SKIP_GENERATE = "1"; }; };
           # idntkown compiles its Cap'n Proto schema with the capnp binary (capnpc)
           "idntkown" = star // { path = star.path ++ [ "${lib.getBin pkgs.buildPackages.capnproto}/bin" ]; };
           # samael's xmlsec bindings run xmlsec1-config and bindgen over the xmlsec, libxml2 and
