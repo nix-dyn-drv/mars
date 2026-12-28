@@ -135,6 +135,14 @@
               s = starWith [ pkgs.libsodium ];
             in
             s // { env = s.env // { SODIUM_USE_PKG_CONFIG = "1"; }; };
+          # vendored C/C++ built through the cmake crate whose CMakeLists ask for a cmake version
+          # CMake 4 no longer accepts ("Compatibility with CMake < 3.5 has been removed"):
+          # CMAKE_POLICY_VERSION_MINIMUM lets them configure
+          cmakeLegacy = star // {
+            env = star.env // {
+              CMAKE_POLICY_VERSION_MINIMUM = "3.5";
+            };
+          };
           # build scripts that drive autotools or plain make (jemalloc, vendored Lua)
           # invoke sh and coreutils from their Makefiles; star.path has neither.
           shellScripts = {
@@ -236,6 +244,17 @@
           };
           "protobuf-src" = shellScripts;
           "mp3lame-sys" = shellScripts;
+          # cmake projects older than CMake 4 accepts (see cmakeLegacy); audiopus_sys 0.1.8 stays red,
+          # it copies opus into its output path before that exists
+          "audiopus_sys" = cmakeLegacy;
+          "shaderc-sys" = cmakeLegacy;
+          "olm-sys" = cmakeLegacy;
+          # 0.8.3 probes libzmq through pkg-config, 0.11.0 builds the vendored one through cmake
+          "zmq-sys" =
+            let
+              s = starWith [ pkgs.zeromq ];
+            in
+            s // { env = s.env // { CMAKE_POLICY_VERSION_MINIMUM = "3.5"; }; };
           # probes smbclient via pkg-config; samba is too heavy for the global pcDirs
           "pavao-sys" = pcWith pkgs.samba;
           # nixpkgs pcsclite ships no .pc; pcsc-sys build.rs honours PCSC_LIB_DIR instead
