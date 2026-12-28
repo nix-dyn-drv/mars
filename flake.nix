@@ -518,6 +518,21 @@
           };
           # idntkown compiles its Cap'n Proto schema with the capnp binary (capnpc)
           "idntkown" = star // { path = star.path ++ [ "${lib.getBin pkgs.buildPackages.capnproto}/bin" ]; };
+          # libbpf-sys builds the vendored libbpf with make and links libelf and zlib statically; the
+          # vendored-libelf feature additionally needs autoreconf, autopoint, flex, bison and gawk
+          "libbpf-sys" =
+            let
+              s = starWith [ pkgs.elfutils pkgs.zlib ];
+            in
+            s // {
+              path = shellScripts.path ++ [
+                "${lib.getBin pkgs.buildPackages.flex}/bin"
+                "${lib.getBin pkgs.buildPackages.bison}/bin"
+                "${lib.getBin pkgs.buildPackages.gettext}/bin"
+                "${lib.getBin pkgs.buildPackages.m4}/bin"
+              ];
+              linkSearch = [ "${lib.getLib pkgs.elfutils}/lib" "${pkgs.zlib.static}/lib" ];
+            };
           "registry+https://github.com/rust-lang/crates.io-index#utoipa-swagger-ui@9.0.2" = star // {
             env = star.env // {
               SWAGGER_UI_DOWNLOAD_URL = "file://${swaggerUi "5.17.14" "1p6cf4zf3jrswqa9b7wwgxhp3ca2v5qrzxzfp8gv35r0h78484j8"}";
