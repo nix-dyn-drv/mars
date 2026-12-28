@@ -114,9 +114,18 @@
             lib.concatMapStringsSep ":" dirs (builtins.attrValues (go { } [ p ]));
           # like `pc` but with one extra package's .pc closure searched first, for deps
           # too heavy to put in the global pcDirs (which every build script sees)
-          pcWith = p: pc // {
+          pcWith = p: pcWithAll [ p ];
+          # the same for several packages (the x11 crate probes one .pc per X extension)
+          pcWithAll = ps: pc // {
             env = pc.env // {
-              PKG_CONFIG_PATH = "${pcClosure p}:${pcDirs}";
+              PKG_CONFIG_PATH = "${lib.concatMapStringsSep ":" pcClosure ps}:${pcDirs}";
+            };
+          };
+          # star (every build-script tool, libclang for bindgen) plus extra .pc closures searched
+          # first: -sys crates that both probe a library absent from pcDirs and generate bindings
+          starWith = ps: star // {
+            env = star.env // {
+              PKG_CONFIG_PATH = "${lib.concatMapStringsSep ":" pcClosure ps}:${pcDirs}";
             };
           };
           # build scripts that drive autotools or plain make (jemalloc, vendored Lua)
@@ -268,6 +277,51 @@
             inputs = [ "${pkgs.xdotool}" ];
             linkSearch = [ "${pkgs.xdotool}/lib" ];
           };
+          # -sys crates whose build scripts probe a library that is not in the global pcDirs: each
+          # entry puts that package's .pc closure on the crate's own PKG_CONFIG_PATH (pcWith) or, when
+          # the crate also runs bindgen or cmake, on top of the "*" tool set (starWith).
+          "gdkx11-sys" = pcWith pkgs.gtk3; # gdk-x11-3.0.pc ships with gtk3
+          "wayland-sys" = pcWith pkgs.wayland; # wayland-client/-server/-cursor/-egl
+          # the x11 crate probes one .pc per enabled extension (x11, xcursor, xext, xft, xi, ...)
+          "x11" = pcWithAll (
+            with pkgs;
+            [
+              libx11
+              libxcursor
+              libxext
+              libxfixes
+              libxft
+              libxi
+              libxinerama
+              libxmu
+              libxrandr
+              libxrender
+              libxpresent
+              libxscrnsaver
+              libxt
+              libxtst
+              libxxf86vm
+              libxcb
+              libglvnd
+            ]
+          );
+          "sasl2-sys" = pcWith pkgs.cyrus_sasl; # libsasl2
+          "nettle-sys" = starWith [ pkgs.nettle pkgs.gmp ]; # nettle + hogweed + gmp, then bindgen
+          "libspa-sys" = starWith [ pkgs.pipewire ]; # libspa-0.2 (system-deps), bindgen
+          "pipewire-sys" = starWith [ pkgs.pipewire ]; # libpipewire-0.3 (system-deps), bindgen
+          "smithay-client-toolkit" = pcWith pkgs.libxkbcommon; # xkbcommon
+          "fuser" = pcWithAll [ pkgs.fuse pkgs.fuse3 ]; # fuse, then fuse3
+          "tss-esapi-sys" = starWith [ pkgs.tpm2-tss ]; # tss2-esys/-sys/-mu/-tctildr, bindgen
+          "ffmpeg-sys-next" = starWith [ pkgs.ffmpeg ]; # libavcodec/libavutil/..., bindgen
+          "libheif-sys" = starWith [ pkgs.libheif ]; # libheif (system-deps), bindgen
+          "alpm-sys" = starWith [ pkgs.pacman ]; # libalpm
+          "pangocairo-sys" = pcWith pkgs.pango; # pangocairo.pc ships with pango
+          "tectonic_bridge_icu" = pcWith pkgs.icu; # icu-uc
+          "fitsio-sys" = starWith [ pkgs.cfitsio ]; # cfitsio, bindgen behind a feature
+          "libnftables1-sys" = starWith [ pkgs.nftables ]; # libnftables, bindgen
+          "hyperscan-sys" = starWith [ pkgs.vectorscan ]; # libhs: vectorscan keeps hyperscan's .pc names
+          "virt-sys" = pcWith pkgs.libvirt; # libvirt, libvirt-qemu
+          "geos-sys" = pcWith pkgs.geos; # geos.pc
         };
 
       eachDefaultSystem =
