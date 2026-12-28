@@ -11,10 +11,13 @@
 #                     chunk N always uses peer N and the pool caps the parallelism at 8
 #   MARS_NSH_JWT      a Slurm JWT for slurmrestd (scontrol token username=<user> lifespan=...)
 #   MARS_NSH_SSH_KEY  the private key nsh uses to reach the workers' sshd (port 2222)
-#   MARS_GRADIENT_URL the Gradient server (the build service that evaluates this repository beside
-#                     the CI and checks every derivation it builds for reproducibility), inside the
-#                     tunnel; MARS_GRADIENT_API_KEY a read-only API key for it. Both unset = the
-#                     status page shows no reproducibility verdicts
+#   MARS_GRADIENT_HOP the Gradient server (the build service that evaluates this repository beside
+#                     the CI and checks every derivation it builds for reproducibility) as host:port
+#                     the way the workers see it: it has no address outside the cluster, so the
+#                     verdicts step forwards a local port to it through a worker's port-2222 login
+#                     (the nsh key above); the project is public, so the reads need no key.
+#                     MARS_GRADIENT_URL + MARS_GRADIENT_API_KEY instead name a server the runner
+#                     reaches directly. Neither set = the status page shows no verdicts
 # Repository variables:
 #   MARS_SLURM_API_HOST  the restapi load balancer's DNS name (internal, inside the tunnel); the
 #                        secret of the same name wins when set, so the name stays out of logs
@@ -447,11 +450,33 @@ jobs:
           COMMIT: ${{ inputs.commit || github.sha }}
           MARS_GRADIENT_URL: ${{ secrets.MARS_GRADIENT_URL }}
           MARS_GRADIENT_API_KEY: ${{ secrets.MARS_GRADIENT_API_KEY }}
+          GRADIENT_HOP: ${{ secrets.MARS_GRADIENT_HOP }}
+          NSH_JWT: ${{ secrets.MARS_NSH_JWT }}
+          NSH_SSH_USER: ${{ vars.MARS_NSH_SSH_USER || 'nsh' }}
         run: |
           # The Gradient server's verdicts for this chunk's shards (see the header): determinism.tsv
           # and determinism/<shard>.json next to status.tsv. Soft: unset secrets write "none", an
           # unreachable server "error", and nothing here fails the chunk.
+          # The server lives inside the cluster with no address of its own outside it: forward a
+          # local port to it through the port-2222 login of a worker (the key the nsh client step
+          # installed, the node list from slurmrestd; the first node that answers is used).
+          if [ -z "$MARS_GRADIENT_URL" ] && [ -n "$GRADIENT_HOP" ] && sudo test -s /root/.ssh/id_ed25519; then
+            nodes=$(curl -fsS --max-time 30 -H "X-SLURM-USER-TOKEN: $NSH_JWT" \
+              "http://$SLURM_API_HOST:6820/slurm/v0.0.43/nodes" \
+              | jq -r '.nodes[] | select(((.state // []) | index("DOWN")) == null) | .address // .hostname' || true)
+            for node in $nodes; do
+              if sudo ssh -i /root/.ssh/id_ed25519 -p 2222 -o BatchMode=yes -o ConnectTimeout=15 \
+                   -o StrictHostKeyChecking=accept-new -o ExitOnForwardFailure=yes -f -N \
+                   -L "127.0.0.1:3300:$GRADIENT_HOP" "$NSH_SSH_USER@$node" 2>/dev/null; then
+                export MARS_GRADIENT_URL=http://127.0.0.1:3300
+                echo "verdicts read through a worker's port forward"
+                break
+              fi
+            done
+            [ -n "$MARS_GRADIENT_URL" ] || echo "::warning::no worker answered for the verdicts forward; every shard error"
+          fi
           python3 -I tools/reproducibility.py --commit "$COMMIT" --out . $SHARDS | tee -a "$GITHUB_STEP_SUMMARY" || true
+          sudo pkill -f -- '-L 127.0.0.1:3300:' || true
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -617,7 +642,7 @@ jobs:
       COMMIT: ${{ inputs.commit || github.sha }}
       GH_TOKEN: ${{ github.token }}
       # names the published logs and verdicts must never carry (the page is public): the cluster endpoints
-      SCRUB_WORDS: ${{ secrets.MARS_SLURM_API_HOST || vars.MARS_SLURM_API_HOST }} ${{ vars.MARS_NIKS3_URL }} ${{ secrets.MARS_GRADIENT_URL }}
+      SCRUB_WORDS: ${{ secrets.MARS_SLURM_API_HOST || vars.MARS_SLURM_API_HOST }} ${{ vars.MARS_NIKS3_URL }} ${{ secrets.MARS_GRADIENT_URL }} ${{ secrets.MARS_GRADIENT_HOP }}
     steps:
       - uses: actions/checkout@v5
         with:
