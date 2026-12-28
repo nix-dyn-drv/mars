@@ -1,0 +1,86 @@
+# Daily bump of the crates.io index the repository tracks.
+#
+# A bump here is cheap and deterministic: advance the `crates.io-index` submodule to the upstream
+# tip, then rerun tools/gen-index.py, which rewrites shards/index.json and shards/latest.json (the
+# newest stable, non-yanked version behind each bare `<crate>` attribute reads the yank flags of
+# the checked-out index). The shards' manifests and locks are NOT regenerated: `gen-crates`
+# (tools/index-select) re-resolves and reshuffles every shard, drops per-shard fixes and makes every
+# shard rebuild, so it stays a deliberate, reviewed change.
+#
+# The bump lands on main with a direct push. A push made with GITHUB_TOKEN does not start the
+# `push` run of build.yml; the nightly sweep (05:23 UTC, two and a half hours after this job) builds
+# the new main head. `build: true` on a manual run dispatches build.yml for every shard right away
+# (it queues behind a running build in the `build-cluster` group, like any other run).
+name: index-bump
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      build:
+        description: 'also dispatch build.yml for every shard after landing the bump'
+        type: boolean
+        default: false
+
+# one bump at a time, never cancelled half way through a push
+concurrency:
+  group: index-bump
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          submodules: false
+
+      - name: Advance the crates.io-index submodule to upstream
+        run: |
+          git submodule update --init --depth 1 --remote crates.io-index
+          git -C crates.io-index log -1 --format='%H %cs'
+          df -h / | tail -1
+
+      - name: Regenerate shards/index.json and shards/latest.json
+        run: python3 tools/gen-index.py
+
+      - name: Commit and push to main
+        id: land
+        run: |
+          set -euo pipefail
+          git add crates.io-index shards/index.json shards/latest.json
+          if git diff --cached --quiet; then
+            echo "index already current"
+            echo "landed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          sha=$(git -C crates.io-index rev-parse --short=8 HEAD)
+          day=$(date -u +%Y-%m-%d)
+          git diff --cached --stat | tail -5
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "index: bump to $day ($sha)"
+          # main may have moved while the job ran: rebase the one commit and retry
+          for _ in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "landed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git fetch -q origin main
+            git rebase origin/main
+          done
+          echo "could not push after 5 attempts" >&2
+          exit 1
+
+      - name: Dispatch a full build
+        if: steps.land.outputs.landed == 'true' && inputs.build
+        run: gh workflow run build.yml --ref main -f shards=all
