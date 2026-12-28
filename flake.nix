@@ -181,6 +181,12 @@
               };
               linkSearch = [ "${unpacked}" ];
             };
+          # utoipa-swagger-ui's build script downloads the swagger-ui release zip it was pinned to;
+          # a fixed-output fetch of the same archive is handed over through a file:// URL
+          swaggerUi = version: sha256: pkgs.fetchurl {
+            url = "https://github.com/swagger-api/swagger-ui/archive/refs/tags/v${version}.zip";
+            inherit sha256;
+          };
           # build scripts that drive autotools or plain make (jemalloc, vendored Lua)
           # invoke sh and coreutils from their Makefiles; star.path has neither.
           shellScripts = {
@@ -480,6 +486,16 @@
               ORT_PREFER_DYNAMIC_LINK = "1";
             };
             linkSearch = [ "${lib.getLib pkgs.onnxruntime}/lib" ];
+          };
+          "registry+https://github.com/rust-lang/crates.io-index#utoipa-swagger-ui@9.0.2" = star // {
+            env = star.env // {
+              SWAGGER_UI_DOWNLOAD_URL = "file://${swaggerUi "5.17.14" "1p6cf4zf3jrswqa9b7wwgxhp3ca2v5qrzxzfp8gv35r0h78484j8"}";
+            };
+          };
+          "registry+https://github.com/rust-lang/crates.io-index#utoipa-swagger-ui@10.0.2" = star // {
+            env = star.env // {
+              SWAGGER_UI_DOWNLOAD_URL = "file://${swaggerUi "5.32.6" "151km8lb7vziw99zkwg3jrpqkwhqzjqpwm367y1rmdar2l4pxh5k"}";
+            };
           };
         }
         // lib.optionalAttrs pkgs.stdenv.hostPlatform.isx86_64 {
