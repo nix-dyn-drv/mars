@@ -286,6 +286,8 @@
               OPENSSL_INCLUDE_DIR = "${lib.getDev pkgs.openssl}/include";
             };
           };
+          # libxml 0.3 regenerates its bindings with bindgen, so it needs the tool set (libclang)
+          "libxml" = starWith [ pkgs.libxml2 ]; # libxml-2.0, bindgen
           "*" = star;
           "jemalloc-sys" = shellScripts;
           "tikv-jemalloc-sys" = shellScripts;
