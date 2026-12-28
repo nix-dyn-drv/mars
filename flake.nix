@@ -498,6 +498,13 @@
             env = star.env // { MUJOCO_LIB = "${lib.getLib pkgs.mujoco}/lib"; };
             linkSearch = [ "${lib.getLib pkgs.mujoco}/lib" ];
           };
+          # libtor-src runs tor's and libevent's autogen/configure from build.rs: a shell, m4 and
+          # pkg-config entries for openssl, libevent and zlib
+          "libtor-src" =
+            let
+              s = starWith [ pkgs.openssl pkgs.libevent pkgs.zlib ];
+            in
+            s // { path = shellScripts.path ++ [ "${lib.getBin pkgs.buildPackages.m4}/bin" ]; };
           "registry+https://github.com/rust-lang/crates.io-index#utoipa-swagger-ui@9.0.2" = star // {
             env = star.env // {
               SWAGGER_UI_DOWNLOAD_URL = "file://${swaggerUi "5.17.14" "1p6cf4zf3jrswqa9b7wwgxhp3ca2v5qrzxzfp8gv35r0h78484j8"}";
