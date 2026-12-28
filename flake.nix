@@ -231,6 +231,9 @@
               OPENSSL_NO_VENDOR = "1";
             };
           };
+          # 1.1.32 builds the vendored zlib-ng through cmake when a shard enables that feature, so it
+          # needs the tool set, not just pkg-config
+          "libz-sys" = star;
           "*" = star;
           "jemalloc-sys" = shellScripts;
           "tikv-jemalloc-sys" = shellScripts;
