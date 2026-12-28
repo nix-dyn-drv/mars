@@ -459,6 +459,20 @@
               s = withClang star;
             in
             s // { env = s.env // { CXXFLAGS = "-include cstdint"; }; };
+          # PROJ's CMakeLists wants the sqlite3 binary on the path and finds its libraries by path
+          "proj-sys" = star // {
+            path = star.path ++ [ "${pkgs.buildPackages.sqlite.bin}/bin" ];
+            env = star.env // {
+              CMAKE_PREFIX_PATH = lib.concatStringsSep ":" [
+                "${lib.getDev pkgs.sqlite}"
+                "${lib.getLib pkgs.sqlite}"
+                "${lib.getDev pkgs.libtiff}"
+                "${lib.getLib pkgs.libtiff}"
+                "${lib.getDev pkgs.curl}"
+                "${lib.getLib pkgs.curl}"
+              ];
+            };
+          };
           "ort-sys" = star // {
             env = star.env // {
               ORT_STRATEGY = "system";
