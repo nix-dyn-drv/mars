@@ -1048,16 +1048,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "console"
-version = "0.16.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e96a4956774c13c126a8b5af4daa79384f4d826534c95a02d76afb39e2ab64e3"
-dependencies = [
- "encode_unicode 1.0.0",
- "windows-sys 0.61.2",
-]
-
-[[package]]
 name = "console_error_panic_hook"
 version = "0.1.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1543,7 +1533,7 @@ version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c9dd058f8b65922819fabb4a41e7d1964e56344042c26efbccd465202c23fa0c"
 dependencies = [
- "console 0.14.1",
+ "console",
  "lazy_static 1.5.1",
  "tempfile",
  "zeroize",
@@ -2112,7 +2102,7 @@ dependencies = [
  "base64 0.13.1",
  "chrono",
  "clap 2.34.0",
- "console 0.14.1",
+ "console",
  "gemachain-account-decoder",
  "gemachain-clap-utils",
  "gemachain-client",
@@ -2399,7 +2389,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "43b10c0019eff4ba14cf943b964392e696b541fdf4dd6c584b1462832328024f"
 dependencies = [
  "base32",
- "console 0.14.1",
+ "console",
  "dialoguer",
  "gemachain-sdk",
  "hidapi",
@@ -2744,7 +2734,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "30a6aeb5ceeb2824b427d651af8df207b4ef0bc7fe80cea94ca577f700105ee3"
 dependencies = [
  "clap 2.34.0",
- "console 0.14.1",
+ "console",
  "gemachain-account-decoder",
  "gemachain-clap-utils",
  "gemachain-cli-config",
@@ -3380,7 +3370,7 @@ version = "0.16.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2d207dc617c7a380ab07ff572a6e52fa202a2a8f355860ac9c38e23f8196be1b"
 dependencies = [
- "console 0.16.6",
+ "console",
  "lazy_static 1.5.1",
  "number_prefix",
  "regex 1.13.1",
