@@ -451,7 +451,6 @@ dependencies = [
  "hubble-sync-axum",
  "hubble-sync-fjall",
  "hydra-gateway",
- "hygiea-component-db-pg-seaorm",
  "hyperapp_macro",
  "hyperdb-api-salesforce",
  "hyperfuel-client",
@@ -722,7 +721,6 @@ dependencies = [
  "moloch-index",
  "moloch-net",
  "moloch-storage",
- "moltendb-auth",
  "monochange_github",
  "moxen",
  "mozilla-oci-artifacts",
@@ -953,7 +951,6 @@ dependencies = [
  "quartz-tm-prover",
  "queueflow",
  "queueflow-api",
- "quicktok",
  "qurox-pq",
  "r2e-data-sqlx",
  "r53-ddns",
@@ -60239,63 +60236,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "hygiea-component-db-pg-seaorm"
-version = "0.1.1-alpha.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c88bbefcb01043077b4457f4048ff508560c8a26fef0a136f5070522ceb57b3b"
-dependencies = [
- "anyhow",
- "hygiea-core",
- "log 0.4.35",
- "sea-orm",
- "serde 1.0.229",
- "tokio 1.54.1",
- "tracing",
-]
-
-[[package]]
-name = "hygiea-core"
-version = "0.1.1-alpha.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "24a4c162eb16292611e22ffcf33d5a4970ffa381f3190ced60468f04c3569770"
-dependencies = [
- "anyhow",
- "async-trait",
- "clap 4.6.7",
- "config 0.15.27",
- "ctor 1.0.13",
- "dashmap 6.2.1",
- "hygiea-macros",
- "linkme",
- "minijinja 2.24.0",
- "parking_lot 0.12.5",
- "regex",
- "serde 1.0.229",
- "serde_json",
- "time 0.3.55",
- "time-tz",
- "tokio 1.54.1",
- "tracing",
- "tracing-appender",
- "tracing-log 0.2.0",
- "tracing-subscriber 0.3.23",
-]
-
-[[package]]
-name = "hygiea-macros"
-version = "0.1.1-alpha.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8fdd8b4b37b0ab1fae1a66b2d0508a72443dcdcf1d40f1f7d0eabd533678233f"
-dependencies = [
- "minijinja 3.1.0",
- "proc-macro-crate 3.5.0",
- "proc-macro2 1.0.107",
- "quote 1.0.47",
- "syn 3.0.9",
- "toml 1.2.1+spec-1.1.0",
-]
-
-[[package]]
 name = "hyper"
 version = "0.13.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -83567,25 +83507,6 @@ dependencies = [
  "tempfile",
  "thiserror 2.0.21",
  "tracing",
-]
-
-[[package]]
-name = "moltendb-auth"
-version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "12b1da8aff919f01b7d4fc4fe2e88d024c091fe3f2c8ebe8d598874f07394151"
-dependencies = [
- "axum 0.8.9",
- "bcrypt",
- "dashmap 6.2.1",
- "hex",
- "hmac 0.12.1",
- "jsonwebtoken 10.4.0",
- "serde 1.0.229",
- "serde_json",
- "sha2 0.10.9",
- "tokio 1.54.1",
- "uuid 1.29.1",
 ]
 
 [[package]]
@@ -108993,19 +108914,6 @@ dependencies = [
  "equivalent",
  "hashbrown 0.16.1",
  "parking_lot 0.12.5",
-]
-
-[[package]]
-name = "quicktok"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b9b789ec8015f4e20f74911f595682a0be3ee3aebc7f10377e465bf6ae802da6"
-dependencies = [
- "indexmap 2.14.2",
- "pyo3",
- "rayon",
- "regex",
- "tempfile",
 ]
 
 [[package]]

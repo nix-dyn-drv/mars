@@ -143,7 +143,6 @@ dependencies = [
  "ntlmssp",
  "oci-zero",
  "oncer",
- "ownrs",
  "oxiarc-archive",
  "panorama-proto-common",
  "pliego-css-watch",
@@ -1124,15 +1123,6 @@ checksum = "ea9d0bbab1235017a09226b079ed733bca4bf9ecb6b6102bd01aac79ea082dca"
 dependencies = [
  "brotli-sys",
  "libc",
-]
-
-[[package]]
-name = "bstr"
-version = "0.2.15"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a40b47ad93e1a5404e6c18dec46b628214fee441c70f4ab5d6942142cc268a3d"
-dependencies = [
- "memchr 2.3.4",
 ]
 
 [[package]]
@@ -3870,19 +3860,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "globset"
-version = "0.4.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0a1e17342619edbc21a964c2afbeb6c820c6a2560032872f397bb97ea127bd0a"
-dependencies = [
- "aho-corasick 0.7.15",
- "bstr",
- "fnv",
- "log 0.4.35",
- "regex 1.4.6",
-]
-
-[[package]]
 name = "gmp-mpfr-sys"
 version = "1.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6281,16 +6258,6 @@ name = "os_str_bytes"
 version = "6.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e2355d85b9a3786f481747ced0e0ff2ba35213a1f9bd406ed906554d7af805a1"
-
-[[package]]
-name = "ownrs"
-version = "0.3.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "efdeabf61963898423a71445e8a29087bc8ed5bdb15b1811d32d187665e1946a"
-dependencies = [
- "globset",
- "nom 6.2.2",
-]
 
 [[package]]
 name = "oxiarc-archive"

@@ -277,7 +277,6 @@ dependencies = [
  "mindtape-cli",
  "mldsa-kit",
  "mollusk-helper",
- "motion-rs",
  "motosan-solana-wallet-cli",
  "motosan-solana-wallet-core",
  "mq-bench",
@@ -348,7 +347,6 @@ dependencies = [
  "oxynth",
  "ozon-cli",
  "ozon-oracle-sdk",
- "p0-ide",
  "paat-cli",
  "pack02",
  "packset-embed",
@@ -30834,30 +30832,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cosmic-text"
-version = "0.19.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "be17b688510d934ce13f48a2beba700e11583e281e0fda99c22bb256a14eda73"
-dependencies = [
- "bitflags 2.13.2",
- "fontdb 0.23.0",
- "harfrust 0.5.2",
- "linebender_resource_handle",
- "log 0.4.35",
- "rangemap",
- "rustc-hash 2.1.3",
- "self_cell 1.3.0",
- "skrifa 0.40.0",
- "smol_str 0.3.7",
- "swash 0.2.10",
- "sys-locale",
- "unicode-bidi",
- "unicode-linebreak",
- "unicode-script",
- "unicode-segmentation",
-]
-
-[[package]]
 name = "cosmos-sdk-proto"
 version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -44169,15 +44143,6 @@ dependencies = [
  "proc-macro2 1.0.107",
  "quote 1.0.47",
  "syn 2.0.119",
-]
-
-[[package]]
-name = "egui-phosphor"
-version = "0.9.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "171d57331491e92f0a7c73fad1088716e3200984309f4f8684731b750cee1378"
-dependencies = [
- "egui 0.31.1",
 ]
 
 [[package]]
@@ -87831,164 +87796,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1fafa6961cabd9c63bcd77a45d7e3b7f3b552b70417831fb0f56db717e72407e"
 
 [[package]]
-name = "motion-content"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9df5a9af38acf1302e7a09f073f04d037e45bd128b0cf72de79b1de577673ef2"
-dependencies = [
- "bytemuck",
- "cosmic-text 0.19.0",
- "fontdb 0.24.0",
- "gif 0.14.2",
- "half 2.7.1",
- "image 0.25.10",
- "kurbo 0.13.1",
- "libm",
- "motion-core",
- "skrifa 0.44.0",
- "svgtypes 0.16.2",
- "ttf-parser 0.25.1",
- "unicode-linebreak",
- "unicode-segmentation",
- "usvg 0.49.0",
-]
-
-[[package]]
-name = "motion-core"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "41a9d2eba1851d08422722ce47de8b37e5728f4fe9fef1c2ce2feae08b7279ed"
-dependencies = [
- "kurbo 0.13.1",
- "libm",
- "svgtypes 0.16.2",
-]
-
-[[package]]
-name = "motion-encode"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cd6cdaa470c46cb2289f7a6115152d2a77c2fa37cf69446125667808e3f9d237"
-dependencies = [
- "color_quant",
- "gif 0.14.2",
- "libm",
- "motion-core",
- "motion-ffmpeg",
- "motion-render",
- "mp4parse",
- "rayon",
- "rubato 0.16.2",
- "rustfft",
- "rustix 1.1.6",
- "serde_json",
- "symphonia 0.5.5",
- "tempfile",
-]
-
-[[package]]
-name = "motion-ffmpeg"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "44f8a38b72376610a40daa1c97f0b2b6d1d7204309823d563b0cc92409123650"
-dependencies = [
- "bindgen 0.72.1",
-]
-
-[[package]]
-name = "motion-formula"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "80132afc3c5df88cdb8270cd2bb1d6ccc3e893976d2a600fc44a8b92164f8e69"
-dependencies = [
- "fontdb 0.24.0",
- "kurbo 0.13.1",
- "libm",
- "motion-content",
- "motion-core",
- "rustybuzz 0.20.1",
- "typst 0.15.1",
- "typst-assets 0.15.1",
- "typst-layout 0.15.1",
- "typst-svg 0.15.1",
- "unicode-normalization",
-]
-
-[[package]]
-name = "motion-render"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f5eb6a031d5fb714a25843ae1d83aa0f119593697a176bde792415b7c3414331"
-dependencies = [
- "bytemuck",
- "half 2.7.1",
- "image 0.25.10",
- "kurbo 0.13.1",
- "libm",
- "motion-core",
- "pollster 0.4.0",
- "rayon",
- "tempfile",
- "wgpu 24.0.5",
-]
-
-[[package]]
-name = "motion-rs"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f59b684fcf98e19b8267101b42edb52425f36d9e57baf00c0a996f35e384462b"
-dependencies = [
- "clap 4.6.7",
- "motion-content",
- "motion-core",
- "motion-encode",
- "motion-ffmpeg",
- "motion-formula",
- "motion-render",
- "motion-scene",
- "motion-studio",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "motion-scene"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fc155d6e4753987dae5c3fc312da3a4ed6b9c787ce6994584e2a44b6571d4552"
-dependencies = [
- "motion-content",
- "motion-core",
- "motion-encode",
- "motion-render",
- "schemars 1.2.3",
- "serde",
- "serde_json",
- "serde_path_to_error",
-]
-
-[[package]]
-name = "motion-studio"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3f6fb32a5537199b40091943509cba773867b612daaa5f70baa91c87efd6dffa"
-dependencies = [
- "cpal 0.16.0",
- "eframe 0.31.1",
- "egui-phosphor 0.9.0",
- "motion-core",
- "motion-encode",
- "motion-ffmpeg",
- "motion-render",
- "rfd 0.15.4",
- "rtrb",
- "serde",
- "serde_json",
- "tempfile",
- "wgpu 24.0.5",
-]
-
-[[package]]
 name = "motosan-solana-envelope"
 version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -101448,44 +101255,6 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "solana-sdk 2.3.1",
-]
-
-[[package]]
-name = "p0-ide"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c1832d63b2eacd896d61791f4d42279cabedb9b586bbdcacbf0391e4124bf90"
-dependencies = [
- "anyhow",
- "arboard",
- "crossterm 0.29.0",
- "dirs 7.0.0",
- "futures 0.3.34",
- "ignore",
- "notify 8.2.2",
- "nucleo",
- "ratatui 0.30.2",
- "ropey 1.6.1",
- "serde",
- "serde_json",
- "similar 3.2.1",
- "thiserror 2.0.21",
- "tokio 1.54.1",
- "tokio-util 0.7.20",
- "toml 1.2.1+spec-1.1.0",
- "tracing",
- "tracing-subscriber 0.3.23",
- "tree-sitter",
- "tree-sitter-css",
- "tree-sitter-html",
- "tree-sitter-javascript 0.25.0",
- "tree-sitter-json",
- "tree-sitter-typescript",
- "tree-sitter-yaml",
- "unicode-segmentation",
- "unicode-width 0.2.3",
- "uuid 1.29.1",
- "which 8.0.6",
 ]
 
 [[package]]
@@ -117766,7 +117535,7 @@ dependencies = [
  "directories 6.0.0",
  "eframe 0.31.1",
  "eframe 0.33.3",
- "egui-phosphor 0.11.0",
+ "egui-phosphor",
  "egui-winit 0.31.1",
  "enumn",
  "env_logger 0.11.11",
@@ -119142,18 +118911,6 @@ name = "rubato"
 version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b5d18b486e7d29a408ef3f825bc1327d8f87af091c987ca2f5b734625940e234"
-dependencies = [
- "num-complex 0.4.6",
- "num-integer",
- "num-traits 0.2.19",
- "realfft",
-]
-
-[[package]]
-name = "rubato"
-version = "0.16.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5258099699851cfd0082aeb645feb9c084d9a5e1f1b8d5372086b989fc5e56a1"
 dependencies = [
  "num-complex 0.4.6",
  "num-integer",
@@ -128299,16 +128056,6 @@ checksum = "9c9eb0b904a04d09bd68c65d946617b8ff733009999050f3b851c32fb3cfb60e"
 dependencies = [
  "bytemuck",
  "read-fonts 0.36.0",
-]
-
-[[package]]
-name = "skrifa"
-version = "0.40.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7fbdfe3d2475fbd7ddd1f3e5cf8288a30eb3e5f95832829570cd88115a7434ac"
-dependencies = [
- "bytemuck",
- "read-fonts 0.37.0",
 ]
 
 [[package]]

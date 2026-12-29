@@ -16,7 +16,6 @@ dependencies = [
 name = "MARS"
 version = "0.0.0"
 dependencies = [
- "aphrody-agent-runtime",
  "aphrody-agent-tools",
  "aphrody-code-graph",
  "aphrody-diagnostics",
@@ -84,8 +83,6 @@ dependencies = [
  "equanetwork-cli",
  "experiments",
  "feldera-adapterlib",
- "fno",
- "fno-agents",
  "ghr-cli",
  "gpui-box-linux",
  "gpui-box-platform",
@@ -1941,31 +1938,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "alacritty_terminal"
-version = "0.26.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bda177466b9524d59f1b12f0dd30b68696788e9992a7e959021c4a0ed96fcf59"
-dependencies = [
- "base64 0.22.1",
- "bitflags 2.13.2",
- "home",
- "libc",
- "log",
- "miow",
- "parking_lot 0.12.5",
- "piper",
- "polling 3.11.0",
- "regex-automata",
- "rustix 1.1.6",
- "rustix-openpty",
- "serde",
- "signal-hook 0.4.6",
- "unicode-width 0.2.3",
- "vte 0.15.0",
- "windows-sys 0.59.0",
-]
-
-[[package]]
 name = "aliasable"
 version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2560,35 +2532,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "aphrody-agent-runtime"
-version = "1.4.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e1d5910727cbe048337fd77fa5a3499c916438a0504ee04a838b086930f614c7"
-dependencies = [
- "aphrody-agent-proto",
- "aphrody-agent-tools",
- "aphrody-antigravity",
- "aphrody-config",
- "aphrody-engine",
- "aphrody-llama-server",
- "aphrody-mcp-client",
- "aphrody-model-antigravity",
- "aphrody-model-client",
- "aphrody-models",
- "aphrody-rollout",
- "aphrody-toolcall",
- "aphrody-toolcall-repair",
- "async-trait",
- "futures 0.3.34",
- "rustls 0.23.46",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "which 8.0.6",
-]
-
-[[package]]
 name = "aphrody-agent-tools"
 version = "1.4.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2720,28 +2663,6 @@ dependencies = [
  "serde_json",
  "tokio",
  "which 8.0.6",
-]
-
-[[package]]
-name = "aphrody-engine"
-version = "1.4.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "774869c08b74239035fccdaaebc2832186b2561d817dba543cf810c9d70a19c6"
-dependencies = [
- "aphrody-agent-home",
- "aphrody-agent-proto",
- "aphrody-model-client",
- "aphrody-rollout",
- "aphrody-toolcall",
- "async-trait",
- "base64 0.23.1",
- "futures 0.3.34",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tokio-stream",
- "tracing",
 ]
 
 [[package]]
@@ -2965,24 +2886,6 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "aphrody-model-antigravity"
-version = "1.4.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d3484417afedc6e98ecd9df72674a0f3633cb3d1c8bebf2b7e1762a685e3a1c"
-dependencies = [
- "aphrody-antigravity",
- "aphrody-model-client",
- "aphrody-toolcall",
- "async-trait",
- "futures 0.3.34",
- "reqwest 0.13.5",
- "serde",
- "serde_json",
  "tokio",
  "tracing",
 ]
@@ -3594,20 +3497,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "aphrody-rollout"
-version = "1.4.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "90f575087f0e6590338efd2bfacfe664097a1cc29065f95eea2cde77c95eff70"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "uuid 1.29.1",
-]
-
-[[package]]
 name = "aphrody-secrets"
 version = "1.4.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3747,18 +3636,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b8dfb68522e194a432c868c60bf363e2597d787f1fb5ad232fc95d9737d8bf63"
 dependencies = [
  "async-trait",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "aphrody-toolcall-repair"
-version = "1.4.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f2cb050485644c23f32e84a4ad6670ab6be3e05ade8241159ae2e63c28db15c7"
-dependencies = [
- "regex",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
@@ -6611,23 +6488,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.9",
-]
-
-[[package]]
-name = "async-tungstenite"
-version = "0.29.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ef0f7efedeac57d9b26170f72965ecfd31473ca52ca7a64e925b0b6f5f079886"
-dependencies = [
- "async-std",
- "atomic-waker",
- "futures-core",
- "futures-io",
- "futures-task",
- "futures-util",
- "log",
- "pin-project-lite",
- "tungstenite 0.26.2",
 ]
 
 [[package]]
@@ -14783,16 +14643,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "bytecodec"
-version = "0.4.15"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "adf4c9d0bbf32eea58d7c0f812058138ee8edaf0f2802b6d03561b504729a325"
-dependencies = [
- "byteorder",
- "trackable 0.2.24",
-]
-
-[[package]]
 name = "bytecount"
 version = "0.6.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -16857,7 +16707,7 @@ dependencies = [
  "backtrace",
  "rand 0.8.8",
  "tokio",
- "trackable 1.3.0",
+ "trackable",
 ]
 
 [[package]]
@@ -16873,7 +16723,7 @@ dependencies = [
  "rand 0.9.5",
  "thrift_codec",
  "tokio",
- "trackable 1.3.0",
+ "trackable",
 ]
 
 [[package]]
@@ -26357,7 +26207,7 @@ dependencies = [
  "enumset",
  "hashbrown 0.16.1",
  "log",
- "md5 0.8.1",
+ "md5",
  "serde",
  "serde_json",
  "spin 0.10.1",
@@ -33818,84 +33668,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "fno"
-version = "0.4.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f14ea99eb9eaac176b2f78a249f5c92c245c9eaf4e4a7f74de2ecf837635ce62"
-dependencies = [
- "alacritty_terminal",
- "axum 0.8.9",
- "blake3",
- "chrono",
- "clap 4.6.7",
- "clap_complete",
- "crossterm 0.29.0",
- "futures-util",
- "hayro",
- "image",
- "libc",
- "magic-wormhole",
- "portable-pty 0.9.0",
- "ratatui-core",
- "ratatui-image 11.1.0",
- "ratatui-widgets",
- "regex",
- "rusqlite",
- "serde",
- "serde_json",
- "serde_yaml_ng",
- "sha2 0.10.9",
- "shlex 2.0.1",
- "strsim 0.11.1",
- "tempfile",
- "thiserror 2.0.21",
- "throbber-widgets-tui",
- "tokio",
- "toml 0.8.23",
- "toml_edit 0.22.27",
- "unicode-width 0.2.3",
-]
-
-[[package]]
-name = "fno-agents"
-version = "0.4.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "419acf47b2ac62fa893590b8bd4112433afb01f9f74bcb9b95329e80176505df"
-dependencies = [
- "alacritty_terminal",
- "base64 0.22.1",
- "blake3",
- "chrono",
- "chrono-tz 0.10.4",
- "clap 4.6.7",
- "crossterm 0.29.0",
- "futures-util",
- "getrandom 0.3.4",
- "libc",
- "md-5 0.10.6",
- "png 0.18.1",
- "portable-pty 0.9.0",
- "regex",
- "ring 0.17.14",
- "rusqlite",
- "rustls 0.23.46",
- "rustls-native-certs",
- "serde",
- "serde_json",
- "serde_yaml_ng",
- "sha1 0.10.7",
- "sha2 0.10.9",
- "shlex 2.0.1",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tokio-tungstenite 0.29.0",
- "toml 0.8.23",
- "toml_edit 0.22.27",
- "tracing",
-]
-
-[[package]]
 name = "fnv"
 version = "1.0.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -35798,7 +35570,7 @@ dependencies = [
  "dirs 6.0.0",
  "futures 0.3.34",
  "http 1.5.0",
- "md5 0.8.1",
+ "md5",
  "octocrab",
  "open 5.4.5",
  "pulldown-cmark 0.13.6",
@@ -43045,55 +42817,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "hayro"
-version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4675ff5acd7ca41c0c34ccd2a3a154f5c86d8b5ec92bef0a114bfb194969e2af"
-dependencies = [
- "bytemuck",
- "fearless_simd 1.2.0",
- "hayro-interpret",
- "image",
- "kurbo 0.13.1",
- "pic-scale",
- "rustc-hash 2.1.3",
- "vello_cpu 0.3.0",
-]
-
-[[package]]
 name = "hayro-ccitt"
 version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2866f0d976e76497480b853d5e258dab6e4b89ecfe991124e08f15dfa8fd03ad"
-
-[[package]]
-name = "hayro-cmap"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a14afde3344be69225fec4f6f44f6a219a3a492f9d8301eb25ef608fe4b7014c"
-dependencies = [
- "brotli 8.0.4",
- "hayro-postscript",
-]
-
-[[package]]
-name = "hayro-interpret"
-version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ac9df074ff163a63864cec9b0bf640ccbff8abf4e44481df7369ce0ac172ffbe"
-dependencies = [
- "bitflags 2.13.2",
- "hayro-cmap",
- "hayro-syntax",
- "kurbo 0.13.1",
- "moxcms 0.8.1",
- "phf 0.13.1",
- "rustc-hash 2.1.3",
- "siphasher 1.0.4",
- "skrifa 0.46.2",
- "smallvec",
- "yoke",
-]
 
 [[package]]
 name = "hayro-jbig2"
@@ -43112,37 +42839,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c75ab947623ef4ccaa7acf0579edf7cbb5a73838e3839a7be73335e522f433a1"
 dependencies = [
  "fearless_simd 0.4.1",
-]
-
-[[package]]
-name = "hayro-jpeg2000"
-version = "0.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "122c5f834c37a2260b9c851bb8be685cf539b2a8b94b704a931ef7d2525d5835"
-dependencies = [
- "fearless_simd 1.2.0",
-]
-
-[[package]]
-name = "hayro-postscript"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bc2d80da85f31c3fdc0366431f44cfd645a9da1e242ed1f4a61f213d9765660f"
-
-[[package]]
-name = "hayro-syntax"
-version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6cdc818d8d265dcb42081d488f7599df4f73fb79e9d347ecedcd3c23809d2026"
-dependencies = [
- "flate2",
- "hayro-ccitt",
- "hayro-jbig2",
- "hayro-jpeg2000 0.4.1",
- "memchr",
- "rustc-hash 2.1.3",
- "smallvec",
- "zune-jpeg 0.5.15",
 ]
 
 [[package]]
@@ -46216,16 +45912,6 @@ name = "ieee754"
 version = "0.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9007da9cacbd3e6343da136e98b0d2df013f553d35bdec8b518f07bea768e19c"
-
-[[package]]
-name = "if-addrs"
-version = "0.13.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "69b2eeee38fef3aa9b4cc5f1beea8a2444fc00e7377cafae396de3f5c2065e24"
-dependencies = [
- "libc",
- "windows-sys 0.59.0",
-]
 
 [[package]]
 name = "if_chain"
@@ -50233,7 +49919,7 @@ dependencies = [
  "flate2",
  "getrandom 0.4.3",
  "hayro-jbig2",
- "hayro-jpeg2000 0.3.5",
+ "hayro-jpeg2000",
  "hex",
  "hf-hub 1.0.0",
  "html-to-markdown-rs",
@@ -54897,47 +54583,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6451c40cc04176eeb8856304574672b238b5594fb0a433bb8c3b36e3b0d3c215"
 
 [[package]]
-name = "magic-wormhole"
-version = "0.7.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fb0b6842fbd89d5a92f6a9e64ef5c61fd08c136e88cf175da0de4e850991d750"
-dependencies = [
- "async-io 2.6.0",
- "async-std",
- "async-trait",
- "async-tungstenite",
- "base64 0.22.1",
- "bytecodec",
- "crypto_secretbox",
- "derive_more 1.0.0",
- "futures 0.3.34",
- "getrandom 0.2.17",
- "hex",
- "hkdf 0.12.4",
- "if-addrs",
- "libc",
- "noise-protocol",
- "noise-rust-crypto",
- "percent-encoding 2.3.2",
- "rand 0.8.8",
- "rmp-serde",
- "serde",
- "serde_derive",
- "serde_json",
- "sha-1 0.10.1",
- "sha2 0.10.9",
- "socket2 0.5.10",
- "spake2",
- "stun_codec",
- "tar",
- "thiserror 1.0.69",
- "time",
- "tracing",
- "url 2.5.8",
- "ws_stream_wasm",
-]
-
-[[package]]
 name = "mail-parser"
 version = "0.11.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -55377,12 +55022,6 @@ dependencies = [
  "cfg-if 1.0.5",
  "digest 0.11.3",
 ]
-
-[[package]]
-name = "md5"
-version = "0.7.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "490cc448043f947bae3cbee9c203358d62dbee0db12107a74be5c30ccfd09771"
 
 [[package]]
 name = "md5"
@@ -58237,30 +57876,6 @@ name = "nohash-hasher"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2bf50223579dc7cdcfb3bfcacf7069ff68243f8c363f62ffa99cf000a6b9c451"
-
-[[package]]
-name = "noise-protocol"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0f226274a278d3d465c891db37e9a300e754f5344a33a62a2a8cd1cdadffb93a"
-dependencies = [
- "arrayvec",
-]
-
-[[package]]
-name = "noise-rust-crypto"
-version = "0.6.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b4c6159f60beb3bbbcdc266bc789bfc6c37fdad7d7ca7152d3e049ef5af633f0"
-dependencies = [
- "aes-gcm 0.10.3",
- "blake2 0.10.6",
- "chacha20poly1305 0.10.1",
- "noise-protocol",
- "sha2 0.10.9",
- "x25519-dalek 2.0.1",
- "zeroize",
-]
 
 [[package]]
 name = "nom"
@@ -61555,7 +61170,7 @@ dependencies = [
  "hostname",
  "indicatif 0.18.6",
  "inferno",
- "md5 0.8.1",
+ "md5",
  "once_cell",
  "oxiarc-deflate",
  "oxicrypto-aead 0.1.3",
@@ -61609,7 +61224,7 @@ dependencies = [
  "chrono",
  "dashmap 6.2.1",
  "hex",
- "md5 0.8.1",
+ "md5",
  "oxiarc-deflate",
  "oxiarc-lz4 0.3.6",
  "oxiarc-zstd 0.3.6",
@@ -61646,7 +61261,7 @@ dependencies = [
  "chrono",
  "dashmap 6.2.1",
  "hex",
- "md5 0.8.1",
+ "md5",
  "oxiarc-deflate",
  "oxiarc-lz4 0.3.6",
  "oxiarc-zstd 0.3.6",
@@ -61698,7 +61313,7 @@ dependencies = [
  "json-event-parser",
  "libc",
  "lru 0.18.5",
- "md5 0.8.1",
+ "md5",
  "memmap2 0.9.12",
  "once_cell",
  "oxiarc-lz4 0.3.6",
@@ -61764,7 +61379,7 @@ dependencies = [
  "json-event-parser",
  "libc",
  "lru 0.18.5",
- "md5 0.8.1",
+ "md5",
  "memmap2 0.9.12",
  "once_cell",
  "oxiarc-lz4 0.3.6",
@@ -61834,7 +61449,7 @@ dependencies = [
  "httpdate",
  "jsonwebtoken 10.4.0",
  "lru 0.18.5",
- "md5 0.8.1",
+ "md5",
  "metrics",
  "moka",
  "oxiarc-brotli",
@@ -61909,7 +61524,7 @@ dependencies = [
  "httpdate",
  "jsonwebtoken 10.4.0",
  "lru 0.18.5",
- "md5 0.8.1",
+ "md5",
  "metrics",
  "moka",
  "oxiarc-brotli",
@@ -64191,16 +63806,6 @@ dependencies = [
  "win32job",
  "winapi-util",
  "xxhash-rust",
-]
-
-[[package]]
-name = "pic-scale"
-version = "0.7.12"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6edb0ff645d35accaec252de081d55984a0d6c952cb1e5dc2b9afa7c78f07288"
-dependencies = [
- "num-traits",
- "pxfm",
 ]
 
 [[package]]
@@ -69347,7 +68952,7 @@ dependencies = [
  "lazy_static",
  "libflate 2.3.2",
  "log",
- "md5 0.8.1",
+ "md5",
  "memmap2 0.9.12",
  "multiversion",
  "num 0.4.3",
@@ -69617,17 +69222,6 @@ name = "read-fonts"
 version = "0.41.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "046a7d674daf459825b32f5062056d6882db0d2f5a479fbd76ccfc870ac18709"
-dependencies = [
- "bytemuck",
- "font-types 0.12.7",
- "once_cell",
-]
-
-[[package]]
-name = "read-fonts"
-version = "0.43.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "005c8acf251756c478b0bf402885bfd88a1476020c4c7e6060edc1aa68da38ea"
 dependencies = [
  "bytemuck",
  "font-types 0.12.7",
@@ -72530,7 +72124,7 @@ dependencies = [
  "internal-russh-num-bigint",
  "keccak 0.2.2",
  "log",
- "md5 0.8.1",
+ "md5",
  "ml-kem",
  "module-lattice",
  "num-bigint 0.4.8",
@@ -72602,7 +72196,7 @@ dependencies = [
  "inout 0.2.6",
  "keccak 0.2.2",
  "log",
- "md5 0.8.1",
+ "md5",
  "ml-kem",
  "module-lattice",
  "num-bigint 0.5.1",
@@ -72674,7 +72268,7 @@ dependencies = [
  "inout 0.2.6",
  "keccak 0.2.2",
  "log",
- "md5 0.8.1",
+ "md5",
  "ml-kem",
  "module-lattice",
  "num-bigint 0.5.1",
@@ -72746,7 +72340,7 @@ dependencies = [
  "inout 0.2.6",
  "keccak 0.2.2",
  "log",
- "md5 0.8.1",
+ "md5",
  "ml-kem",
  "module-lattice",
  "num-bigint 0.5.1",
@@ -75832,17 +75426,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "sha-1"
-version = "0.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f5058ada175748e33390e40e872bd0fe59a19f265d0158daa551c5a88a76009c"
-dependencies = [
- "cfg-if 1.0.5",
- "cpufeatures 0.2.17",
- "digest 0.10.7",
-]
-
-[[package]]
 name = "sha1"
 version = "0.10.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -76597,16 +76180,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "skrifa"
-version = "0.46.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d4febebda507fb889c545a37a135517769d1391941013561292897961d1887d6"
-dependencies = [
- "bytemuck",
- "read-fonts 0.43.3",
-]
-
-[[package]]
 name = "slab"
 version = "0.4.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -77095,7 +76668,7 @@ dependencies = [
  "httparse",
  "log",
  "rand 0.8.8",
- "sha-1 0.9.8",
+ "sha-1",
 ]
 
 [[package]]
@@ -81185,18 +80758,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "spake2"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c5482afe85a0b6ce956c945401598dbc527593c77ba51d0a87a586938b1b893a"
-dependencies = [
- "curve25519-dalek 4.1.3",
- "hkdf 0.12.4",
- "rand_core 0.6.4",
- "sha2 0.10.9",
-]
-
-[[package]]
 name = "sparesults"
 version = "0.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -83583,21 +83144,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
-]
-
-[[package]]
-name = "stun_codec"
-version = "0.3.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "feed9dafe0bda84f2b6ca3ce726b0a1f1ac2e8b63c6ecfb89b08b32313247b5b"
-dependencies = [
- "bytecodec",
- "byteorder",
- "crc 3.4.0",
- "hmac 0.12.1",
- "md5 0.7.0",
- "sha1 0.10.7",
- "trackable 1.3.0",
 ]
 
 [[package]]
@@ -86383,16 +85929,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "83d957f535b242b91aa9f47bde08080f9a6fef276477e55b0079979d002759d5"
 dependencies = [
  "byteorder",
- "trackable 1.3.0",
-]
-
-[[package]]
-name = "throbber-widgets-tui"
-version = "0.11.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b0452e418faaa263a742d94e5c2f9f50c777a0ae5b3ec53ce754d917d568e36"
-dependencies = [
- "ratatui",
+ "trackable",
 ]
 
 [[package]]
@@ -89374,16 +88911,6 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "wasm-bindgen",
-]
-
-[[package]]
-name = "trackable"
-version = "0.2.24"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b98abb9e7300b9ac902cc04920945a874c1973e08c310627cc4458c04b70dd32"
-dependencies = [
- "trackable 1.3.0",
- "trackable_derive",
 ]
 
 [[package]]
@@ -99043,25 +98570,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 dependencies = [
  "either",
-]
-
-[[package]]
-name = "ws_stream_wasm"
-version = "0.7.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6c173014acad22e83f16403ee360115b38846fe754e735c5d9d3803fe70c6abc"
-dependencies = [
- "async_io_stream",
- "futures 0.3.34",
- "js-sys",
- "log",
- "pharos",
- "rustc_version 0.4.1",
- "send_wrapper",
- "thiserror 2.0.21",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
 ]
 
 [[package]]

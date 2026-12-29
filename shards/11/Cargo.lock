@@ -386,7 +386,6 @@ dependencies = [
  "daikoku",
  "dais",
  "dais-ui",
- "danube-connect-core",
  "dapper",
  "darkbio-ark",
  "data_generator",
@@ -1214,7 +1213,6 @@ dependencies = [
  "krypt-cli",
  "ksp",
  "kube-health-check-rocket",
- "kubeauth",
  "kubie",
  "kuiper-agent-lib",
  "kuiper-libvirt-agent",
@@ -1291,7 +1289,6 @@ dependencies = [
  "libayatana-appindicator-sys",
  "libbpf-cargo 0.27.2",
  "libcrux",
- "libfoksalaudio",
  "libimagdiary",
  "libimagentryview",
  "libimaglog",
@@ -1888,7 +1885,6 @@ dependencies = [
  "neo",
  "neo3",
  "neodock",
- "neoman",
  "neophyte",
  "nestcli",
  "net-deck",
@@ -2058,7 +2054,6 @@ dependencies = [
  "ochami-rs 0.14.0",
  "ocrgrab",
  "octant",
- "octarine-core",
  "octofhir-cql",
  "octofhir-fhirpath-analyzer",
  "octofhir-fhirpath-evaluator",
@@ -2470,7 +2465,6 @@ dependencies = [
  "plugy-runtime",
  "plumb-cli",
  "plumb-mcp",
- "plurimus_input",
  "plv",
  "plyphon-cli",
  "pmdaemon",
@@ -2908,7 +2902,7 @@ dependencies = [
  "robustack-dl",
  "roche-cli",
  "roche-daemon",
- "rocket 0.5.2",
+ "rocket",
  "rocket-accept-language",
  "rocket-analytics",
  "rocket-apitoken",
@@ -2957,7 +2951,7 @@ dependencies = [
  "rocket_auth",
  "rocket_authifier",
  "rocket_cc_file_server",
- "rocket_cors 0.6.0",
+ "rocket_cors",
  "rocket_csrf_guard",
  "rocket_db_pools 0.2.0",
  "rocket_dyn_templates",
@@ -4223,7 +4217,6 @@ dependencies = [
  "tyml_lsp",
  "tyml_mock",
  "typ2anki",
- "type-forge",
  "typed-store",
  "typefully",
  "typf-bench",
@@ -4428,7 +4421,6 @@ dependencies = [
  "veritas-python",
  "veritas-rust",
  "verses",
- "version-checker",
  "verusfmt",
  "veryl-cache",
  "vespetrel-crypto",
@@ -4997,7 +4989,6 @@ dependencies = [
  "zlayer-tunnel",
  "zlayer-types",
  "zlayer-wsl",
- "zlicenser",
  "znap",
  "znet",
  "zng",
@@ -30078,7 +30069,7 @@ dependencies = [
  "reqwest 0.11.27",
  "revolt_okapi",
  "revolt_rocket_okapi",
- "rocket 0.5.2",
+ "rocket",
  "rust-argon2 1.0.1",
  "schemars 0.8.22",
  "serde 1.0.229",
@@ -47216,7 +47207,7 @@ dependencies = [
  "subtle 2.6.1",
  "thiserror 2.0.21",
  "unsigned-varint 0.8.0",
- "vsss-rs 6.0.1",
+ "vsss-rs",
  "zeroize",
 ]
 
@@ -52348,7 +52339,7 @@ version = "5.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c719d56f7e96194cfc53460976d3ba51c85719747c9c62ed99981847b551152b"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "rust_decimal",
  "schemars 1.2.3",
  "serde 1.0.229",
@@ -64022,12 +64013,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cmdparser"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a85b4edfd25cc31a02a1680e0a7d6de924bee1014947026c2ba75dc79146db49"
-
-[[package]]
 name = "cmk"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -75579,23 +75564,6 @@ dependencies = [
 
 [[package]]
 name = "crates_io_api"
-version = "0.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "48fc34993d70c88226800d0f23bb51c96c7dfb285e6a1f96134b7a4d8b81d5a4"
-dependencies = [
- "chrono 0.4.45",
- "futures 0.3.34",
- "log 0.4.35",
- "reqwest 0.10.10",
- "serde 1.0.229",
- "serde_derive 1.0.229",
- "serde_json 1.0.154",
- "tokio 0.2.25",
- "url 2.5.8",
-]
-
-[[package]]
-name = "crates_io_api"
 version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "200ad30d24892baf2168f2df366939264d02f2fa0be0914f8e2da4bd3407c58c"
@@ -80805,71 +80773,6 @@ dependencies = [
  "tracing",
  "tracing-subscriber 0.3.23",
  "uuid 1.29.1",
-]
-
-[[package]]
-name = "danube-client"
-version = "0.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0898771fea2ab5317293320ecf4c71a48e8978ec5c5daedf4c8bd693c3aac787"
-dependencies = [
- "base64 0.22.1",
- "danube-core",
- "futures 0.3.34",
- "prost 0.14.4",
- "rand 0.9.5",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tokio 1.54.1",
- "tokio-stream",
- "tonic 0.14.9",
- "tonic-types",
- "tracing",
-]
-
-[[package]]
-name = "danube-connect-core"
-version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f406efdc6a6db340e3591f41767f5d5d8c971f8406b2cc1de9cf1116c2964632"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "danube-client",
- "danube-core",
- "metrics 0.24.6",
- "metrics-exporter-prometheus 0.17.2",
- "rand 0.9.5",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 1.0.69",
- "tokio 1.54.1",
- "toml 0.8.23",
- "tracing",
- "tracing-subscriber 0.3.23",
-]
-
-[[package]]
-name = "danube-core"
-version = "0.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "46ecb74ae695272bcc6fc73a11b697c7113a3dd7dfecde4b46e9e8da914c59b8"
-dependencies = [
- "async-trait",
- "bytes 1.12.1",
- "dashmap 5.5.3",
- "futures 0.3.34",
- "futures-core",
- "prost 0.14.4",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tokio 1.54.1",
- "tokio-stream",
- "tonic 0.14.9",
- "tonic-prost",
- "tonic-prost-build",
 ]
 
 [[package]]
@@ -90332,16 +90235,6 @@ dependencies = [
 
 [[package]]
 name = "devise"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dd716c4a507adc5a2aa7c2a372d06c7497727e0892b243d3036bc7478a13e526"
-dependencies = [
- "devise_codegen 0.2.1",
- "devise_core 0.2.1",
-]
-
-[[package]]
-name = "devise"
 version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f1d90b0c4c777a2cad215e3c7be59ac7c15adf45cf76317009b7d096d46f651d"
@@ -90362,16 +90255,6 @@ dependencies = [
 
 [[package]]
 name = "devise_codegen"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea7b8290d118127c08e3669da20b331bed56b09f20be5945b7da6c116d8fab53"
-dependencies = [
- "devise_core 0.2.1",
- "quote 0.6.13",
-]
-
-[[package]]
-name = "devise_codegen"
 version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "71b28680d8be17a570a2334922518be6adc3f58ecc880cbb404eaeb8624fd867"
@@ -90388,18 +90271,6 @@ checksum = "50b3187e4283046e01d16d724ed05326427aa9c1c3a376548ef31820e6eb9717"
 dependencies = [
  "devise_core 0.5.0",
  "quote 1.0.47",
-]
-
-[[package]]
-name = "devise_core"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d1053e9d5d5aade9bcedb5ab53b78df2b56ff9408a3138ce77eaaef87f932373"
-dependencies = [
- "bitflags 1.3.2",
- "proc-macro2 0.4.30",
- "quote 0.6.13",
- "syn 0.15.44",
 ]
 
 [[package]]
@@ -95246,7 +95117,7 @@ dependencies = [
  "rand 0.8.8",
  "rayon",
  "regex 1.13.1",
- "rocket 0.5.2",
+ "rocket",
  "static_assertions 1.1.0",
  "thiserror 1.0.69",
  "tinyvec",
@@ -121443,7 +121314,7 @@ dependencies = [
  "dotenvy",
  "env_logger 0.11.11",
  "log 0.4.35",
- "rocket 0.5.2",
+ "rocket",
  "rocket_dyn_templates",
  "thiserror 2.0.21",
  "time 0.3.55",
@@ -140165,7 +140036,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d5fbef66027055a4ed43df2e2e737059883ded86ffc958ded670aa515713cdb8"
 dependencies = [
  "gqlrs",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "tokio-util 0.7.20",
@@ -145982,7 +145853,7 @@ dependencies = [
  "futures 0.3.34",
  "hashira",
  "log 0.4.35",
- "rocket 0.5.2",
+ "rocket",
  "tokio-util 0.7.20",
 ]
 
@@ -148086,7 +147957,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d6ddeddda15d2a256701335bd123619141412cded25ada9070e1f6a80b22ccd3"
 dependencies = [
  "libphext",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -156101,7 +155972,7 @@ dependencies = [
  "eyre",
  "openssl",
  "reqwest 0.11.27",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "serde_with 1.14.0",
@@ -156189,7 +156060,7 @@ checksum = "e4b288e0091269559734f52976d9af2ba8b7497c77bdb1110bce92f73390bce6"
 dependencies = [
  "clap 4.6.7",
  "csv 1.4.0",
- "rocket 0.5.2",
+ "rocket",
  "serde_json 1.0.154",
  "tokio 1.54.1",
 ]
@@ -162328,7 +162199,7 @@ version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "45b9edb800058e6643dfd2264498ccdf5e63a1b6c4f23169b5caedb72a3d2e71"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "tracing",
@@ -167322,7 +167193,7 @@ dependencies = [
  "log 0.4.35",
  "parquet 50.0.0",
  "reqwest 0.11.27",
- "rocket 0.5.2",
+ "rocket",
  "thiserror 1.0.69",
  "tokio 1.54.1",
 ]
@@ -167341,7 +167212,7 @@ dependencies = [
  "log 0.4.35",
  "parquet 50.0.0",
  "reqwest 0.11.27",
- "rocket 0.5.2",
+ "rocket",
  "thiserror 1.0.69",
  "tokio 1.54.1",
 ]
@@ -170306,7 +170177,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "913ec73af0bf06fda29b57edcee6b253ad90c12675e969522091bcdbda4bd5a4"
 dependencies = [
  "pallete",
- "rocket 0.5.2",
+ "rocket",
  "serde_json 1.0.154",
 ]
 
@@ -170673,7 +170544,7 @@ checksum = "1f89fec7eede8f712ec16433b1bac74445e9815294c8150d19b3bd2b685ebe0d"
 dependencies = [
  "manifest-dir-macros",
  "regex 1.13.1",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
 ]
@@ -171404,7 +171275,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "25799bb2ae741f7f016771bf765643583364ad4a304fd80931a2d788316a2fc9"
 dependencies = [
  "quote 1.0.47",
- "rocket 0.5.2",
+ "rocket",
  "serde_json 1.0.154",
  "syn 1.0.109",
 ]
@@ -172977,7 +172848,7 @@ dependencies = [
  "inlinable_string",
  "juniper",
  "pear 0.2.9",
- "rocket 0.5.2",
+ "rocket",
  "serde_json 1.0.154",
  "tempfile 3.27.0",
 ]
@@ -174230,7 +174101,7 @@ dependencies = [
  "clap 4.6.7",
  "kanjidic_types",
  "kradical_static",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "thiserror 1.0.69",
@@ -176558,7 +176429,7 @@ dependencies = [
  "poem",
  "prost 0.14.4",
  "protoc-bin-vendored",
- "rocket 0.5.2",
+ "rocket",
  "rouille",
  "rust-embed 8.13.0",
  "serde 1.0.229",
@@ -177991,9 +177862,9 @@ dependencies = [
  "konarr",
  "libsql 0.9.30",
  "log 0.4.35",
- "rocket 0.5.2",
+ "rocket",
  "rocket-governor 0.2.0-rc.4",
- "rocket_cors 0.6.0",
+ "rocket_cors",
  "rocket_ws",
  "semver 1.0.28",
  "serde 1.0.229",
@@ -178186,7 +178057,7 @@ dependencies = [
  "cpal 0.18.2",
  "jni 0.21.1",
  "kopuz-config",
- "mpris-server 0.10.0",
+ "mpris-server",
  "ndk-context",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
@@ -180196,7 +180067,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "578dc36fc4ce795b535a00a68f829fcc58f4c6707960b6feb846800eabe4a29d"
 dependencies = [
  "kube-health-check",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -180362,21 +180233,6 @@ dependencies = [
  "tokio 1.54.1",
  "tokio-util 0.7.20",
  "tracing",
-]
-
-[[package]]
-name = "kubeauth"
-version = "0.1.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "683647e581f6d62472070d4e80034379bbe5499b4f5d96aa433cba9871a7c380"
-dependencies = [
- "argon2 0.5.3",
- "cmdparser",
- "ldap3 0.9.4",
- "rocket 0.5.2",
- "rocket_cors 0.5.2",
- "serde 1.0.229",
- "serde_json 1.0.154",
 ]
 
 [[package]]
@@ -181217,7 +181073,7 @@ dependencies = [
  "dotenvy",
  "jsonwebtoken 9.3.1",
  "nats",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
 ]
@@ -181585,7 +181441,7 @@ dependencies = [
  "serde 1.0.229",
  "subtle 2.6.1",
  "thiserror 2.0.21",
- "vsss-rs 6.0.1",
+ "vsss-rs",
  "zeroize",
 ]
 
@@ -185241,17 +185097,6 @@ dependencies = [
 
 [[package]]
 name = "lber"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8a99b520993b21a6faab32643cf4726573dc18ca4cf2d48cbeb24d248c86c930"
-dependencies = [
- "byteorder 1.5.0",
- "bytes 1.12.1",
- "nom 2.2.1",
-]
-
-[[package]]
-name = "lber"
 version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cbcf559624bfd9fe8d488329a8959766335a43a9b8b2cdd6a2c379fca02909a5"
@@ -185301,31 +185146,6 @@ dependencies = [
 
 [[package]]
 name = "ldap3"
-version = "0.9.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4683c23f989ee30a01a605ca2f01d3e24cf06d611558edc6f9f7a0467293f01c"
-dependencies = [
- "async-trait",
- "bytes 1.12.1",
- "futures 0.3.34",
- "futures-util",
- "lazy_static 1.5.1",
- "lber 0.3.0",
- "log 0.4.35",
- "maplit 1.0.2",
- "native-tls",
- "nom 2.2.1",
- "percent-encoding 2.3.2",
- "thiserror 1.0.69",
- "tokio 1.54.1",
- "tokio-native-tls",
- "tokio-stream",
- "tokio-util 0.6.10",
- "url 2.5.8",
-]
-
-[[package]]
-name = "ldap3"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "01fe89f5e7cfb7e4701e3a38ff9f00358e026a9aee940355d88ee9d81e5c7503"
@@ -185334,7 +185154,7 @@ dependencies = [
  "bytes 1.12.1",
  "futures 0.3.34",
  "futures-util",
- "lber 0.5.1",
+ "lber",
  "log 0.4.35",
  "nom 7.1.3",
  "percent-encoding 2.3.2",
@@ -189730,59 +189550,6 @@ dependencies = [
  "hashbrown 0.16.1",
  "no_std_io2 0.9.4",
  "rle-decode-fast",
-]
-
-[[package]]
-name = "libfoksalaudio"
-version = "1.2.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3a31e1a188ea3b5e81f99172017175df296896255414baaa723e6ecea83b4ce8"
-dependencies = [
- "anyhow",
- "audioadapter 2.0.1",
- "audioadapter-buffers 2.0.0",
- "cpal 0.17.3",
- "crossbeam-channel 0.5.17",
- "erased-serde 0.4.11",
- "futures-util",
- "libfoksalcommon",
- "mpris-server 0.9.0",
- "rand 0.10.3",
- "rkyv 0.8.18",
- "rubato 1.0.1",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tokio 1.54.1",
- "tokio-tungstenite 0.28.0",
- "tokio-util 0.7.20",
- "tracing",
- "tracing-subscriber 0.3.23",
-]
-
-[[package]]
-name = "libfoksalcommon"
-version = "1.2.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c9c496d9cc68939980d05cf908a1e5712c8c2f5f83ac6270653d09083ff11f77"
-dependencies = [
- "anyhow",
- "clap 4.6.7",
- "crossbeam-channel 0.5.17",
- "dirs 6.0.0",
- "erased-serde 0.4.11",
- "futures-util",
- "globset 0.4.21",
- "lazy_static 1.5.1",
- "rkyv 0.8.18",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tokio 1.54.1",
- "tokio-tungstenite 0.28.0",
- "tokio-util 0.7.20",
- "tracing",
- "tracing-subscriber 0.3.23",
 ]
 
 [[package]]
@@ -197124,7 +196891,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "329a69488ff66026b93bdd4764480ea2da52a2a1ba2438c3f76bb0c4e4d10299"
 dependencies = [
  "rand 0.8.8",
- "rocket 0.5.2",
+ "rocket",
  "rocket-basicauth 2.1.1",
 ]
 
@@ -200852,7 +200619,7 @@ version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c5772d59a6a6a840c51429dac6a9e5db0f221664842bdac957c918f1b7daf418"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -209647,7 +209414,7 @@ dependencies = [
  "postgres",
  "rand 0.8.8",
  "reqwest 0.11.27",
- "rocket 0.5.2",
+ "rocket",
  "rocket_db_pools 0.1.0",
  "serde 1.0.229",
  "serde_json 1.0.154",
@@ -210539,7 +210306,7 @@ dependencies = [
  "mcpkit-core",
  "mcpkit-server",
  "mcpkit-transport",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "thiserror 2.0.21",
@@ -215447,7 +215214,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a181aba3b22f3a297d71761a929fe0680bbb16c4b5ac96fdef402d19a9206579"
 dependencies = [
  "base64 0.22.1",
- "rocket 0.5.2",
+ "rocket",
  "serde_json 1.0.154",
  "uuid 1.29.1",
 ]
@@ -221794,8 +221561,8 @@ dependencies = [
  "minesweeper-common",
  "nanoid 0.4.0",
  "rand 0.9.5",
- "rocket 0.5.2",
- "rocket_cors 0.6.0",
+ "rocket",
+ "rocket_cors",
  "rocket_ws",
  "serde 1.0.229",
  "serde_json 1.0.154",
@@ -221814,7 +221581,7 @@ dependencies = [
  "petname 1.1.3",
  "rand 0.8.8",
  "rand_seeder 0.2.3",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -227698,7 +227465,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ea9a3590a498e90a87741e917dbe908b84b73e0bd36ae89d8805e2672f34f445"
 dependencies = [
  "reqwest 0.11.27",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "urlencoding 2.1.3",
 ]
@@ -228171,19 +227938,6 @@ dependencies = [
  "serde 1.0.229",
  "serde_json 1.0.154",
  "tempfile 3.27.0",
-]
-
-[[package]]
-name = "mpris-server"
-version = "0.9.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "392ce2be7224867869df37e473f28871ab0ff725c0014f1b196ba56a38aea9a8"
-dependencies = [
- "async-channel 2.5.0",
- "futures-channel",
- "serde 1.0.229",
- "trait-variant",
- "zbus 5.19.0",
 ]
 
 [[package]]
@@ -229071,7 +228825,7 @@ checksum = "35d2ef821bee313e141dfa29b811d42c0f1bc7ca22bcf57f1365061761d47c6c"
 dependencies = [
  "log 0.4.35",
  "mtls-core",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "thiserror 1.0.69",
  "tokio 1.54.1",
@@ -229653,7 +229407,7 @@ dependencies = [
  "thiserror 2.0.21",
  "typenum",
  "unsigned-varint 0.8.0",
- "vsss-rs 6.0.1",
+ "vsss-rs",
  "x25519-dalek 3.0.0",
  "xmss",
  "zeroize",
@@ -235351,27 +235105,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "neoman"
-version = "0.1.0-alpha.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6e423fb92124464d216fd9c0df62d2abf31fe4c4641587da25aba8c01e5772a7"
-dependencies = [
- "clap 4.6.7",
- "color-eyre",
- "console 0.15.11",
- "dialoguer 0.11.0",
- "dirs 5.0.1",
- "eyre",
- "flate2 1.1.11",
- "libc 0.2.191",
- "octocrab 0.43.0",
- "reqwest 0.12.28",
- "serde 1.0.229",
- "tar",
- "tokio 1.54.1",
-]
-
-[[package]]
 name = "neophyte"
 version = "0.3.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -235732,7 +235465,7 @@ dependencies = [
  "opentelemetry-otlp 0.33.1",
  "opentelemetry_sdk 0.33.1",
  "reqwest 0.13.5",
- "rocket 0.5.2",
+ "rocket",
  "serde_json 1.0.154",
  "tokio 1.54.1",
  "tracing",
@@ -236892,7 +236625,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cbe919ec425cb5da4adae62ea01c808a205900ebecc46416ffcef386fae0aa01"
 dependencies = [
  "dotenvy",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
 ]
@@ -239911,9 +239644,9 @@ dependencies = [
  "mime_guess 2.0.5",
  "qrcode-generator",
  "reqwest 0.12.28",
- "rocket 0.5.2",
+ "rocket",
  "rocket-multipart-form-data 0.10.7",
- "rocket_cors 0.6.0",
+ "rocket_cors",
  "rust-embed 8.13.0",
  "semver 1.0.28",
  "serde 1.0.229",
@@ -242633,7 +242366,7 @@ dependencies = [
  "env_logger 0.10.2",
  "log 0.4.35",
  "noted2xero_core",
- "rocket 0.5.2",
+ "rocket",
  "rocket-multipart-form-data 0.10.7",
  "serde 1.0.229",
  "uuid 1.29.1",
@@ -248146,7 +247879,7 @@ version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "12a59f068d260ed53711da9e857060a7c45c662eda75c7668b192d33c61f1e55"
 dependencies = [
- "ldap3 0.12.1",
+ "ldap3",
  "nu-plugin 0.112.2",
  "nu-protocol 0.112.2",
  "tokio 1.54.1",
@@ -249824,7 +249557,7 @@ dependencies = [
  "base64 0.22.1",
  "http 1.5.0",
  "reqwest 0.12.28",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "sha2 0.10.9",
@@ -252006,94 +251739,6 @@ dependencies = [
  "zarrs_object_store",
  "zarrs_plugin 0.4.1",
  "zstd 0.14.3",
-]
-
-[[package]]
-name = "octarine-core"
-version = "0.3.0-beta.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1aa21f2c8f38f755b0e5f2b72282629250e675a87a9c40efa0d14ea5f844dc1b"
-dependencies = [
- "addr",
- "aes-gcm 0.11.1",
- "aho-corasick 1.1.5",
- "argon2 0.6.0",
- "async-trait",
- "atomic-write-file 0.3.1",
- "base64 0.23.1",
- "bech32 0.12.0",
- "blake3 1.8.7",
- "bs58 0.5.1",
- "bytes 1.12.1",
- "chacha20poly1305 0.11.0",
- "chrono 0.4.45",
- "clap 4.6.7",
- "console 0.16.6",
- "fd-lock 4.0.4",
- "figment",
- "flate2 1.1.11",
- "getrandom 0.4.3",
- "governor 0.10.4",
- "hex 0.4.3",
- "hostname 0.4.2",
- "indicatif 0.18.6",
- "lazy_static 1.5.1",
- "libc 0.2.191",
- "linkify 0.11.0",
- "local-ip-address 0.6.13",
- "ml-kem",
- "nix 0.31.3",
- "octarine-derive",
- "octarine-problem",
- "once_cell",
- "parking_lot 0.12.5",
- "phonenumber",
- "rand 0.10.3",
- "rand_core 0.10.1",
- "rayon",
- "regex 1.13.1",
- "reqwest 0.13.5",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.11.1",
- "sha3 0.12.0",
- "tempfile 3.27.0",
- "thiserror 2.0.21",
- "tiny-keccak",
- "tokio 1.54.1",
- "tokio-util 0.7.20",
- "tracing",
- "tracing-subscriber 0.3.23",
- "unicode-normalization",
- "unicode-security",
- "url 2.5.8",
- "uuid 1.29.1",
- "x25519-dalek 3.0.0",
- "xshell",
- "zeroize",
-]
-
-[[package]]
-name = "octarine-derive"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8263935f44c3d9771088fe9af5ecc2d9654bd0a152c5fb1d925d713a8cc710c7"
-dependencies = [
- "darling 0.23.0",
- "proc-macro2 1.0.107",
- "quote 1.0.47",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "octarine-problem"
-version = "0.3.0-beta.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a4c3c4afb2d36ae817565b2e38a5d28d7fb03ebad44e720a05f8ba3f9d28b411"
-dependencies = [
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "xshell",
 ]
 
 [[package]]
@@ -263060,7 +262705,7 @@ dependencies = [
  "clap 4.6.7",
  "figment",
  "open 5.4.5",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "tempfile 3.27.0",
  "ureq 3.5.1",
@@ -270587,7 +270232,7 @@ checksum = "3f7d82af17e09e65a1654ca8db8dc41a6487464f60bfac08be8d07261d1d7703"
 dependencies = [
  "paginator-rs",
  "paginator-utils",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
 ]
@@ -278983,15 +278628,6 @@ checksum = "ccc90935a8dd139fdf341762773687a1e361d3f54b396a55d9dd1f7001e484bb"
 
 [[package]]
 name = "pear"
-version = "0.1.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "32dfa7458144c6af7f9ce6a137ef975466aa68ffa44d4d816ee5934018ba960a"
-dependencies = [
- "pear_codegen 0.1.5",
-]
-
-[[package]]
-name = "pear"
 version = "0.2.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bdeeaa00ce488657faba8ebf44ab9361f9365a97bd39ffb8a60663f57ff4b467"
@@ -279010,19 +278646,6 @@ dependencies = [
  "inlinable_string",
  "pear_codegen 0.3.0",
  "yansi 1.0.1",
-]
-
-[[package]]
-name = "pear_codegen"
-version = "0.1.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c0288ba5d581afbc93e2bbd931c1013584c15ecf46b1cdb927edc7abddbc8ca6"
-dependencies = [
- "proc-macro2 0.4.30",
- "quote 0.6.13",
- "syn 0.15.44",
- "version_check 0.9.5",
- "yansi 0.5.1",
 ]
 
 [[package]]
@@ -280253,7 +279876,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d98edcd33b41ff619e97b5bc7fdeeea41c5d7647f2cb32416576ec304b3e1edd"
 dependencies = [
  "perseus",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -286201,7 +285824,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2bcd544c1e7ee22aba07a0b306ccb40e224af9b422ef76805887157aba588787"
 dependencies = [
  "log 0.4.35",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -290897,7 +290520,7 @@ dependencies = [
  "lazy_static 1.5.1",
  "rand 0.10.3",
  "reqwest 0.13.5",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "serde_yml 0.0.13",
@@ -291536,31 +291159,6 @@ checksum = "35e4616e94b67b8b61846ea69d4bf041a62147d569d16f437689229e2677d38c"
 dependencies = [
  "lazy_static 1.5.1",
  "regex 1.13.1",
-]
-
-[[package]]
-name = "plurimus_core"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4bd7eb4bd67ecaa86a8a62eb086c4c2adb92cf45b688358e0d303c6afff06dd7"
-dependencies = [
- "bevy_app 0.19.1",
- "bevy_color 0.19.1",
- "bevy_ecs 0.19.1",
- "ratatui-core",
-]
-
-[[package]]
-name = "plurimus_input"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d2e329e98940f55874dacbf94dc924e785603f945f2098efa838fdcf01087120"
-dependencies = [
- "bevy_app 0.19.1",
- "bevy_ecs 0.19.1",
- "bevy_input 0.19.1",
- "bevy_time 0.19.1",
- "plurimus_core",
 ]
 
 [[package]]
@@ -299407,7 +299005,7 @@ dependencies = [
  "futures-core",
  "http 1.5.0",
  "poli-page",
- "rocket 0.5.2",
+ "rocket",
  "serde_json 1.0.154",
  "tracing",
 ]
@@ -310319,7 +309917,7 @@ dependencies = [
  "hashbrown 0.15.5",
  "hex 0.4.3",
  "orphanage",
- "rocket 0.5.2",
+ "rocket",
  "sha2 0.10.9",
  "validator 0.19.0",
 ]
@@ -310540,7 +310138,7 @@ dependencies = [
  "nix 0.29.0",
  "parking_lot 0.12.5",
  "registry",
- "rocket 0.5.2",
+ "rocket",
  "scopeguard 1.2.0",
  "sd-notify",
  "sidoc",
@@ -310795,7 +310393,7 @@ version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8c380671e6ced616a0e90154c464113154834276373b2c35db462527e5a8e31"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "tokio 1.54.1",
@@ -317290,7 +316888,7 @@ checksum = "1fd0b53af33d4297d6543b6224472e35e2d4269d73764437c29ac282432aec3d"
 dependencies = [
  "lazy_static 1.5.1",
  "rand 0.8.8",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
 ]
 
@@ -318273,28 +317871,6 @@ dependencies = [
 
 [[package]]
 name = "rasn"
-version = "0.22.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9c1d1ed06b066a36d0492d65daaa5f40b7101c24a1228e0af2709712ef1a86e1"
-dependencies = [
- "bitvec 1.1.1",
- "bitvec-nom2",
- "bytes 1.12.1",
- "chrono 0.4.45",
- "either",
- "hashbrown 0.14.5",
- "nom 7.1.3",
- "num-bigint 0.4.8",
- "num-integer",
- "num-traits 0.2.19",
- "once_cell",
- "rasn-derive 0.22.2",
- "serde_json 1.0.154",
- "snafu 0.8.9",
-]
-
-[[package]]
-name = "rasn"
 version = "0.26.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7863f4e3d3cbbe0d3a427aa48447c42b5a74a579cbfa7afa63735b0c10879c44"
@@ -318419,17 +317995,6 @@ dependencies = [
 
 [[package]]
 name = "rasn-derive"
-version = "0.22.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f35fecd68ee4d5850baa37ee4520456bbae761fdd42a7fcb95701c268500a93"
-dependencies = [
- "proc-macro2 1.0.107",
- "rasn-derive-impl 0.22.2",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "rasn-derive"
 version = "0.26.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7a16f695759320ec969864fe5e7aa8e2a9c5665469565b100b8c8c1a36cd5484"
@@ -318470,20 +318035,6 @@ dependencies = [
  "proc-macro2 1.0.107",
  "rasn-derive-impl 0.29.0",
  "syn 2.0.119",
-]
-
-[[package]]
-name = "rasn-derive-impl"
-version = "0.22.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "355eedbab62312d9474e1c2e7963ce5fad99bded7e9abd42ae4f040762a2c5f6"
-dependencies = [
- "either",
- "itertools 0.13.0",
- "proc-macro2 1.0.107",
- "quote 1.0.47",
- "syn 2.0.119",
- "uuid 1.29.1",
 ]
 
 [[package]]
@@ -318550,15 +318101,6 @@ checksum = "697f4559002d12bc2172f916a398dc7b5ae5e1fb653ab097c629d4cf8e5f3579"
 dependencies = [
  "rasn 0.28.15",
  "rasn-pkix 0.28.15",
-]
-
-[[package]]
-name = "rasn-pkix"
-version = "0.22.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2645f907b8c01fa266c9855d8effd38b63896574a66bbce3114682b30de5d6f1"
-dependencies = [
- "rasn 0.22.2",
 ]
 
 [[package]]
@@ -319056,7 +318598,7 @@ dependencies = [
  "if-addrs 0.13.4",
  "inner-mem-cache",
  "lazy_static 1.5.1",
- "ldap3 0.12.1",
+ "ldap3",
  "log 0.4.35",
  "mime 0.3.18",
  "mime_guess 2.0.5",
@@ -325615,7 +325157,7 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "203a0021b3766f450bd9a5564281f51f47e3cde7b992633fdc3d2fe265ea47f9"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "rocket_db_pools 0.2.0",
 ]
 
@@ -333326,7 +332868,7 @@ dependencies = [
  "revolt-config",
  "revolt-permissions",
  "revolt_optional_struct",
- "rocket 0.5.2",
+ "rocket",
  "schemars 0.8.22",
  "serde 1.0.229",
  "utoipa 4.2.3",
@@ -333412,7 +332954,7 @@ dependencies = [
  "log 0.4.35",
  "revolt_okapi",
  "revolt_rocket_okapi_codegen",
- "rocket 0.5.2",
+ "rocket",
  "schemars 0.8.22",
  "serde 1.0.229",
  "serde_json 1.0.154",
@@ -333427,7 +332969,7 @@ dependencies = [
  "darling 0.13.4",
  "proc-macro2 1.0.107",
  "quote 1.0.47",
- "rocket_http 0.5.2",
+ "rocket_http",
  "syn 1.0.109",
 ]
 
@@ -335358,7 +334900,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d5c8e643c756584a8c60a667aa89e9f58248d088dafa82dae5a1a1ad1f51964f"
 dependencies = [
  "rinja",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -336974,7 +336516,7 @@ dependencies = [
  "rivet-foundation",
  "rivet-http",
  "rivet-routing",
- "rocket 0.5.2",
+ "rocket",
  "thiserror 2.0.21",
  "tokio 1.54.1",
 ]
@@ -338420,7 +337962,7 @@ dependencies = [
  "lazy_static 1.5.1",
  "rand 0.8.8",
  "rcgen 0.12.1",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "toml 0.8.23",
 ]
@@ -338789,27 +338331,6 @@ dependencies = [
 
 [[package]]
 name = "rocket"
-version = "0.4.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "83b9d9dc08c5dcc1d8126a9dd615545e6a358f8c13c883c8dfed8c0376fa355e"
-dependencies = [
- "atty",
- "base64 0.13.1",
- "log 0.4.35",
- "memchr 2.8.3",
- "num_cpus",
- "pear 0.1.5",
- "rocket_codegen 0.4.11",
- "rocket_http 0.4.11",
- "state 0.4.2",
- "time 0.1.45",
- "toml 0.4.10",
- "version_check 0.9.5",
- "yansi 0.5.1",
-]
-
-[[package]]
-name = "rocket"
 version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c17431360eb641a861453b57107ee1b425a799f49ec1b0fe9b8a45fe437447ce"
@@ -338833,11 +338354,11 @@ dependencies = [
  "ref-cast",
  "ref-swap",
  "rmp-serde 1.3.1",
- "rocket_codegen 0.5.2",
- "rocket_http 0.5.2",
+ "rocket_codegen",
+ "rocket_http",
  "serde 1.0.229",
  "serde_json 1.0.154",
- "state 0.6.0",
+ "state",
  "tempfile 3.27.0",
  "time 0.3.55",
  "tokio 1.54.1",
@@ -338855,7 +338376,7 @@ version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c6a62a4f25658897cc147794a67e58dfa80cb2040dd8faaec3f37fcf3ed0f54b"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "unic-langid",
 ]
 
@@ -338867,7 +338388,7 @@ checksum = "7ae3674ea463a1e7d9ff9207fbb1555d5b0040b28bbdb178644e7e49bcb132e4"
 dependencies = [
  "chrono 0.4.45",
  "reqwest 0.11.27",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "tokio 1.54.1",
 ]
@@ -338878,7 +338399,7 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "028dba67dc2f02013a8fc743839a6b84b72f5f178d71635747d3945750a7d037"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -338888,7 +338409,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d664a6017fdc3d5dc6e8430bb4ac6910c1cb79361fece566e2536bf9bfe21690"
 dependencies = [
  "normpath 0.3.2",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -338898,7 +338419,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fa2fe821919cb7646b4b46f0896874c9fd51e04b266349aef9e8f8a1bec36368"
 dependencies = [
  "base64 0.21.7",
- "rocket 0.5.2",
+ "rocket",
  "thiserror 1.0.69",
 ]
 
@@ -338911,7 +338432,7 @@ dependencies = [
  "autodocu",
  "either",
  "log 0.4.35",
- "rocket 0.5.2",
+ "rocket",
  "rocket-autodocu-codegen",
  "schemars 0.8.22",
  "serde 1.0.229",
@@ -338927,7 +338448,7 @@ dependencies = [
  "darling 0.13.4",
  "proc-macro2 1.0.107",
  "quote 1.0.47",
- "rocket_http 0.5.2",
+ "rocket_http",
  "syn 1.0.109",
 ]
 
@@ -338939,7 +338460,7 @@ checksum = "79128c0f55b7bc6785c13816d71af4baee156bd615b09468800edaaa7da56a08"
 dependencies = [
  "base64 0.13.1",
  "log 0.4.35",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -338950,7 +338471,7 @@ checksum = "a28f37ecfc0824ebd4a4a9b9486770fb7a8bef5c703881f4e32dc7cc9ce8cd9f"
 dependencies = [
  "base64 0.13.1",
  "log 0.4.35",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -338959,7 +338480,7 @@ version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a1d2f08944fd6deb8c1e6eebf70bf1535f05a1713740e70b3060f4e8b3ece27a"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -338969,7 +338490,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a8d42bd35fe816b490b84424d1e22f4c3312aac1e621472277a9174a9d91a0ac"
 dependencies = [
  "bitfield 0.14.0",
- "rocket 0.5.2",
+ "rocket",
  "tokio 1.54.1",
 ]
 
@@ -338981,7 +338502,7 @@ checksum = "8f9fe1b061d5faea80d76306b222e7ff10b269aaf817888feb0706d2e280dda2"
 dependencies = [
  "cidr 0.3.2",
  "cidr-utils 0.7.1",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -338991,7 +338512,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ce3b112bfdb374b7863e49c8528c436e5d3062547a4dd183e86d91e09caabae5"
 dependencies = [
  "async-trait",
- "rocket 0.5.2",
+ "rocket",
  "rocket-dependency-injection-derive",
  "tokio 1.54.1",
 ]
@@ -339016,7 +338537,7 @@ dependencies = [
  "educe 0.8.2",
  "mime 0.3.18",
  "mime_guess 2.0.5",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339025,7 +338546,7 @@ version = "0.5.0-rc.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7c3663a3be605d4b9f0897e3a20000ef08984f9caa9d207d7420dab6bbc70d13"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_urlencoded 0.7.1",
 ]
@@ -339037,7 +338558,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d5ac1222b4578d545cc19d71a01cad41b43b383dc00c52737c2629c9c1affc0f"
 dependencies = [
  "anyhow",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339047,7 +338568,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "795b2cc12d054db62d60ddd9b827536c9aa1635490caac8060e405a183c031f0"
 dependencies = [
  "entity-tag",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339060,7 +338581,7 @@ dependencies = [
  "entity-tag",
  "mime 0.3.18",
  "mime_guess 2.0.5",
- "rocket 0.5.2",
+ "rocket",
  "rocket-etag-if-none-match",
 ]
 
@@ -339072,7 +338593,7 @@ checksum = "3a7603d1d66d1c4c41997f1f80fb624c16fd8a063a0f562d6e511e7eec4d26d2"
 dependencies = [
  "governor 0.3.2",
  "lazy_static 1.5.1",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339083,7 +338604,7 @@ checksum = "57cccf12e198100d5d49ce797ffcf0d7f064960624f42307851010521fe53611"
 dependencies = [
  "governor 0.6.3",
  "lazy_static 1.5.1",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339103,7 +338624,7 @@ checksum = "51f8e45e74d27e227047324aef4bb928ecc372f9d60fc336dcca44dc5ca8fbeb"
 dependencies = [
  "futures-core",
  "protect-endpoints-proc-macro",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339115,7 +338636,7 @@ dependencies = [
  "chrono 0.4.45",
  "guard-core-engine",
  "guard-core-rs",
- "rocket 0.5.2",
+ "rocket",
  "rocket_ws",
  "serde_json 1.0.154",
 ]
@@ -339127,7 +338648,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "22169b1c1ed86ec82ef36085408f558fa158097994d2768df693b076b8b00d76"
 dependencies = [
  "helmet-core",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339137,7 +338658,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6be430ce738be3053c0a27d9cf79286ab9a8e52ec4df5ab69412077ced73b255"
 dependencies = [
  "include_dir",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339152,7 +338673,7 @@ dependencies = [
  "html-minifier 6.0.1",
  "lru_time_cache",
  "manifest-dir-macros",
- "rocket 0.5.2",
+ "rocket",
  "rocket-etag-if-none-match",
  "serde 1.0.229",
 ]
@@ -339167,7 +338688,7 @@ dependencies = [
  "manifest-dir-macros",
  "mime 0.3.18",
  "mime_guess 2.0.5",
- "rocket 0.5.2",
+ "rocket",
  "rocket-etag-if-none-match",
 ]
 
@@ -339182,7 +338703,7 @@ dependencies = [
  "html-minifier 6.0.1",
  "lru_time_cache",
  "manifest-dir-macros",
- "rocket 0.5.2",
+ "rocket",
  "rocket-etag-if-none-match",
  "serde 1.0.229",
  "tera 2.4.0",
@@ -339196,7 +338717,7 @@ checksum = "9493b65817e11a27d8ae62e53ddca155d66425546b199360124ad331690096ad"
 dependencies = [
  "debug-helper",
  "json-gettext",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339207,7 +338728,7 @@ checksum = "2cb306196b9a0746150d0e3b61cebbeb903943d7f61eb26b82d5fb921988fc49"
 dependencies = [
  "memchr 2.8.3",
  "rand 0.8.8",
- "rocket 0.5.2",
+ "rocket",
  "thiserror 1.0.69",
  "tokio-util 0.7.20",
 ]
@@ -339220,7 +338741,7 @@ checksum = "f3c3cd05b4ff598b9490fbdfc8edcfdbab0ff3f546c0f58d5d3a7127addbc789"
 dependencies = [
  "mime 0.3.18",
  "multer 2.1.0",
- "rocket 0.5.2",
+ "rocket",
  "tokio-util 0.7.20",
 ]
 
@@ -339232,7 +338753,7 @@ checksum = "f77b340ada4851e48c8090e18461ded87e092a7437db0b73119388df5e76cbb3"
 dependencies = [
  "mime 0.3.18",
  "multer 3.1.0",
- "rocket 0.5.2",
+ "rocket",
  "tokio-util 0.7.20",
 ]
 
@@ -339242,7 +338763,7 @@ version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "673ff257326d9e2a9d8f7d14fadbd20d808fdddab7f7b68baa6e2c67a7ce9771"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339251,7 +338772,7 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3c58a0c87d8c5e88097455c15bf2b4df0f7358e5a397c16f1922d4fec9d96d56"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_derive 1.0.229",
  "serde_urlencoded 0.7.1",
@@ -339267,7 +338788,7 @@ dependencies = [
  "educe 0.8.2",
  "mime 0.3.18",
  "mime_guess 2.0.5",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339278,7 +338799,7 @@ checksum = "7e44c79fd564949e624b022cdb14e638053ecfc25702f95af2830afdb46ef25e"
 dependencies = [
  "chrono 0.4.45",
  "reqwest 0.13.5",
- "rocket 0.5.2",
+ "rocket",
  "rocket-client-addr",
  "serde 1.0.229",
  "validators",
@@ -339290,7 +338811,7 @@ version = "0.0.1-rc.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e49053d120ea34991585d4ea092d5887785f773c9a2dcf39e1fd853d7caeb3b9"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339299,7 +338820,7 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3dc4cade31d97fc5c20eba884ba0f263dc1b70c762df6f7f530a92002dbede0e"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339310,7 +338831,7 @@ checksum = "1a0f9f5fb563c21745d6ee771e92c4c1c3b192fd601cc367f8ab834a00f51344"
 dependencies = [
  "grass",
  "normpath 0.3.2",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339321,7 +338842,7 @@ checksum = "f330c11a96e4842c43c6b8773794173d773fd1edd97b1030841765e5837b9edc"
 dependencies = [
  "figment",
  "log 0.4.35",
- "rocket 0.5.2",
+ "rocket",
  "sentry 0.49.5",
  "serde 1.0.229",
 ]
@@ -339333,7 +338854,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0fec8901f53c6e4cc677c25771b8629a65f745869e2da77490f3580a0b09e1c5"
 dependencies = [
  "rand 0.9.5",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "thiserror 1.0.69",
@@ -339345,7 +338866,7 @@ version = "0.10.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9659b119444630ff925c5d32470a0e4c3dd9c3822a68fb092a8ac619d1055feb"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339354,7 +338875,7 @@ version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "17453cc17eb679880a5c1caeb541d89da5e946cfa8f852e43dc8d035b2ea2a65"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "slog",
 ]
 
@@ -339364,7 +338885,7 @@ version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7b0bd0f76c16ddcc84567f362bdf9c0075968e096288da9a42bf1da9a3e42e47"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "validator 0.16.1",
 ]
 
@@ -339374,7 +338895,7 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "49e053c79ba327ddfedf967dbe5b6518557256977845b6e75d1948b01ad82bf2"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "semver 1.0.28",
 ]
 
@@ -339386,7 +338907,7 @@ checksum = "82fa9b85d1c41d2933803ef76055d9f5a24da3f29e5e53d6c876db157746a982"
 dependencies = [
  "bon",
  "hex 0.4.3",
- "rocket 0.5.2",
+ "rocket",
  "subtle 2.6.1",
 ]
 
@@ -339397,7 +338918,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "522920c33d26109215d949ed5acefb631eb80d478c0b8ef4dc35558aa88d39c8"
 dependencies = [
  "log 0.4.35",
- "rocket 0.5.2",
+ "rocket",
  "yansi 1.0.1",
 ]
 
@@ -339408,7 +338929,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cafa1aba7189c3eb68b2a97f0965dada1d07aac4d0f69aaa6693db58f5375434"
 dependencies = [
  "anyhow",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339421,7 +338942,7 @@ dependencies = [
  "futures 0.3.34",
  "lazy_static 1.5.1",
  "log 0.4.35",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339434,7 +338955,7 @@ dependencies = [
  "futures 0.3.34",
  "lazy_static 1.5.1",
  "log 0.4.35",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339451,7 +338972,7 @@ dependencies = [
  "lazy_static 1.5.1",
  "rand 0.8.8",
  "regex 1.13.1",
- "rocket 0.5.2",
+ "rocket",
  "rust-argon2 0.8.3",
  "serde 1.0.229",
  "serde_json 1.0.154",
@@ -339470,7 +338991,7 @@ dependencies = [
  "iso8601-timestamp",
  "revolt_okapi",
  "revolt_rocket_okapi",
- "rocket 0.5.2",
+ "rocket",
  "rocket_empty",
  "schemars 0.8.22",
  "serde 1.0.229",
@@ -339482,22 +339003,7 @@ version = "0.1.0-beta.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2142306de7160aba126635aaebe0125c3a75ddadedf57ae5b42d9c532b67e65c"
 dependencies = [
- "rocket 0.5.2",
-]
-
-[[package]]
-name = "rocket_codegen"
-version = "0.4.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2810037b5820098af97bd4fdd309e76a8101ceb178147de775c835a2537284fe"
-dependencies = [
- "devise 0.2.1",
- "glob 0.3.4",
- "indexmap 1.9.3",
- "quote 0.6.13",
- "rocket_http 0.4.11",
- "version_check 0.9.5",
- "yansi 0.5.1",
+ "rocket",
 ]
 
 [[package]]
@@ -339512,26 +339018,10 @@ dependencies = [
  "proc-macro2 1.0.107",
  "proc-macro2-diagnostics 0.11.0",
  "quote 1.0.47",
- "rocket_http 0.5.2",
+ "rocket_http",
  "syn 3.0.9",
  "unicode-xid 0.2.6",
  "version_check 0.9.5",
-]
-
-[[package]]
-name = "rocket_cors"
-version = "0.5.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea20696dc46308d0ca06222905fe38e02b8e46c087af9c82ea85cdc386271076"
-dependencies = [
- "log 0.4.35",
- "regex 1.13.1",
- "rocket 0.4.11",
- "serde 1.0.229",
- "serde_derive 1.0.229",
- "unicase 2.10.0",
- "unicase_serde",
- "url 2.5.8",
 ]
 
 [[package]]
@@ -339543,7 +339033,7 @@ dependencies = [
  "http 0.2.12",
  "log 0.4.35",
  "regex 1.13.1",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_derive 1.0.229",
  "unicase 2.10.0",
@@ -339561,7 +339051,7 @@ dependencies = [
  "async-trait",
  "base64 0.13.1",
  "rand 0.8.8",
- "rocket 0.5.2",
+ "rocket",
  "rocket_csrf_guard_derive",
  "serde 1.0.229",
  "thiserror 1.0.69",
@@ -339586,7 +339076,7 @@ checksum = "f0ebde3e24cbe917062b862136fd532d1ace80e0377a2f5fed541fadd764f1e5"
 dependencies = [
  "deadpool 0.9.5",
  "deadpool-postgres 0.10.5",
- "rocket 0.5.2",
+ "rocket",
  "rocket_db_pools_codegen 0.1.0",
  "version_check 0.9.5",
 ]
@@ -339597,7 +339087,7 @@ version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c6578b2740ceee3e78bff63fe9299d964b7e68318446cdcb9af3b9cab46e1e9d"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "rocket_db_pools_codegen 0.2.0",
  "version_check 0.9.5",
 ]
@@ -339631,7 +339121,7 @@ dependencies = [
  "minijinja 2.24.0",
  "normpath 1.5.2",
  "notify 6.1.1",
- "rocket 0.5.2",
+ "rocket",
  "walkdir 2.5.0",
 ]
 
@@ -339643,7 +339133,7 @@ checksum = "97a55000e1ef5f4a9b20ae3d9de2a0bd22620c78ebd1aa568776ae12276125a6"
 dependencies = [
  "revolt_okapi",
  "revolt_rocket_okapi",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339653,7 +339143,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "de7f32ab407181bd5a6b21cc84b0b506b76ab6ff8e2bf442253b32ad0f886830"
 dependencies = [
  "error-stack 0.3.1",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339665,7 +339155,7 @@ dependencies = [
  "http 1.5.0",
  "itertools 0.14.0",
  "lasso 0.7.3",
- "rocket 0.5.2",
+ "rocket",
  "thiserror 2.0.21",
 ]
 
@@ -339678,7 +339168,7 @@ dependencies = [
  "dotenvy",
  "jsonwebtoken 9.3.1",
  "reqwest 0.11.27",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
 ]
@@ -339692,7 +339182,7 @@ dependencies = [
  "bon",
  "rand 0.9.5",
  "retainer 0.4.0",
- "rocket 0.5.2",
+ "rocket",
  "thiserror 2.0.21",
 ]
 
@@ -339703,7 +339193,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a814d947f705367981f70285a1123c56f8382d8bc5e44c092c6e6608a07c127"
 dependencies = [
  "derive_more 2.1.1",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
 ]
@@ -339714,7 +339204,7 @@ version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "77dee3f323c162f27762f56b36dafe8a101edc0f5c51f579459442060a975695"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
 ]
@@ -339725,24 +339215,7 @@ version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b2e7b6b0ab5d4eee469c7aada0651cd1eb00f68ab3e75c6d1a19ae569534d0c5"
 dependencies = [
- "rocket 0.5.2",
-]
-
-[[package]]
-name = "rocket_http"
-version = "0.4.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2bf9cbd128e1f321a2d0bebd2b7cf0aafd89ca43edf69e49b56a5c46e48eb19f"
-dependencies = [
- "cookie 0.11.5",
- "hyper 0.10.16",
- "indexmap 1.9.3",
- "pear 0.1.5",
- "percent-encoding 1.0.1",
- "smallvec 1.16.5",
- "state 0.4.2",
- "time 0.1.45",
- "unicode-xid 0.1.0",
+ "rocket",
 ]
 
 [[package]]
@@ -339770,7 +339243,7 @@ dependencies = [
  "serde 1.0.229",
  "smallvec 1.16.5",
  "stable-pattern",
- "state 0.6.0",
+ "state",
  "time 0.3.55",
  "tokio 1.54.1",
  "tokio-rustls 0.26.6",
@@ -339785,7 +339258,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "43e386f66deeeb8cc5a932c1ea8102a96b292ac19d95e89bdacb2ed251029630"
 dependencies = [
  "jsonwebtoken 9.3.1",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
 ]
 
@@ -339797,7 +339270,7 @@ checksum = "9c6efa3ade1bbcb7287224e9ab2735c684c1b2fa4e252263fa6e46c466a870e8"
 dependencies = [
  "once_cell",
  "regex 1.13.1",
- "rocket 0.5.2",
+ "rocket",
  "thiserror 1.0.69",
 ]
 
@@ -339808,7 +339281,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "12d03f2d197dbb68be6b863bc494abc8d2872f52a006f6abeba59ab07a41e3d7"
 dependencies = [
  "quote 1.0.47",
- "rocket 0.5.2",
+ "rocket",
  "syn 1.0.109",
 ]
 
@@ -339819,7 +339292,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2036f6c2a317b29f5ccae24f6243fd1019365d8e7a94aa074f873221b3663f0e"
 dependencies = [
  "reqwest 0.13.5",
- "rocket 0.5.2",
+ "rocket",
  "rocket_oauth2",
  "serde 1.0.229",
  "serde_json 1.0.154",
@@ -339839,7 +339312,7 @@ dependencies = [
  "hyper-rustls 0.24.2",
  "log 0.4.35",
  "rand 0.8.8",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "url 2.5.8",
@@ -339854,7 +339327,7 @@ dependencies = [
  "darling 0.13.4",
  "proc-macro2 1.0.107",
  "quote 1.0.47",
- "rocket_http 0.5.2",
+ "rocket_http",
  "syn 1.0.109",
 ]
 
@@ -339865,7 +339338,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "93aa57c04cdbf4cc7d0d350f83c7dfc9134d99719fb31b520a413bd019fd0846"
 dependencies = [
  "okapi_fork",
- "rocket 0.5.2",
+ "rocket",
  "rocket_okapi_codegen_fork",
  "schemars 0.8.22",
  "serde 1.0.229",
@@ -339879,7 +339352,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ab21038366eb74ba5df3fa6295aadea5176dfc6861bd2b8a16e75b27b901eddb"
 dependencies = [
  "prometheus 0.14.0",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339888,7 +339361,7 @@ version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cfc25d6aea3da87fb1d2bf7291420b3ab3e2a2033cc6a73cbb936aed3911ee"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "rocket_db_pools 0.2.0",
 ]
 
@@ -339898,7 +339371,7 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2463b2993b4d06650b25f02ba107e26e1f25aae74394379aba285fba1ee460d5"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
 ]
@@ -339909,7 +339382,7 @@ version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "66fdb8338906ee28bf23cded875b429d635986a462231e548f48ded48fba7c34"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339921,7 +339394,7 @@ dependencies = [
  "futures 0.3.34",
  "rand 0.8.8",
  "range_header",
- "rocket 0.5.2",
+ "rocket",
  "tree_magic_mini",
 ]
 
@@ -339933,7 +339406,7 @@ checksum = "0130b953a265505e3a240b8cfea3907719839d70eadc265cd501ae5b87287612"
 dependencies = [
  "parking_lot 0.12.5",
  "rand 0.9.5",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -339942,7 +339415,7 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "efe364700a9e40f466eafdeab84daaccf7f3b067f3ce936ef670112af47e2622"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "rocket_sunset_macro",
 ]
 
@@ -339955,7 +339428,7 @@ dependencies = [
  "chrono 0.4.45",
  "proc-macro2 1.0.107",
  "quote 1.0.47",
- "rocket 0.5.2",
+ "rocket",
  "syn 2.0.119",
 ]
 
@@ -339966,7 +339439,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d83f32721ed79509adac4328e97f817a8f55a47c4b64799f6fd6cc3adb6e42ff"
 dependencies = [
  "r2d2",
- "rocket 0.5.2",
+ "rocket",
  "rocket_sync_db_pools_codegen",
  "serde 1.0.229",
  "tokio 1.54.1",
@@ -339991,7 +339464,7 @@ checksum = "c17d2b157b9d3411a4f25f8f916a078fd470ee2d22df8582231635000af33dda"
 dependencies = [
  "normpath 1.5.2",
  "notify 8.2.2",
- "rocket 0.5.2",
+ "rocket",
  "tera 2.4.0",
 ]
 
@@ -340001,7 +339474,7 @@ version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "25f1877668c937b701177c349f21383c556cd3bb4ba8fa1d07fa96ccb3a8782e"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "tokio-tungstenite 0.21.0",
 ]
 
@@ -340012,7 +339485,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "784e114a94495344f154a566a0b2c7956fbf852e5d01466c49a0e9e8a3e74565"
 dependencies = [
  "anyhow",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "syn 2.0.119",
  "validator 0.20.0",
@@ -341525,7 +340998,7 @@ checksum = "0602ebe201a1ab77b3fb605297c8c894d756f3bcbc5c5741c35918a4bb38e80a"
 dependencies = [
  "clap 3.2.25",
  "regex 1.13.1",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "toml 0.4.10",
 ]
@@ -342957,7 +342430,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "69f556160dee514b5c89b5d1f8239c9b11eea4d019c721a6ce8687bf688490f6"
 dependencies = [
  "diesel 1.4.8",
- "rocket 0.5.2",
+ "rocket",
  "rp1-macros",
  "serde 1.0.229",
  "serde_json 1.0.154",
@@ -355324,7 +354797,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4d7cccb76bf9730edc95f47392e65f0ecddee7778125174c0b3e8c5a108fc209"
 dependencies = [
  "build_html",
- "rocket 0.5.2",
+ "rocket",
  "rustymines",
 ]
 
@@ -359226,7 +358699,7 @@ checksum = "d28e2ca5de41fca4b254204d186f0bc15cc09ecc00f807cf1af20c4f0209237d"
 dependencies = [
  "normpath 0.3.2",
  "notify 4.0.18",
- "rocket 0.5.2",
+ "rocket",
  "rsass 0.25.2",
  "walkdir 2.5.0",
 ]
@@ -360710,7 +360183,7 @@ dependencies = [
  "serde 1.0.229",
  "serde_json 1.0.154",
  "serfig",
- "state 0.6.0",
+ "state",
  "tokio 1.54.1",
  "toml 0.8.23",
 ]
@@ -361020,7 +360493,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "490fb50ad79ec228a12b02e8fee45e7d3b5d96c6e51bb977ef6e0c375b422e07"
 dependencies = [
  "queues",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -362358,7 +361831,7 @@ version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1e55a4641ead1856ab2e60cddee5650a8cd34ac3fc7e31ad7ccc548e294d6427"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "sea-orm-rocket-codegen",
 ]
 
@@ -365886,7 +365359,7 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "826cb7cf3d4dbeb09c05feac112418314deed75d385e839b224415ad23bfa82d"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "sentinel-core",
 ]
 
@@ -371558,7 +371031,7 @@ version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4d8c7faa029d36f01e0fcfc37ed7955200f9c9b34faf8a0cd443c19b989b5075"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "shaku",
 ]
 
@@ -372977,7 +372450,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fcad08a9b514f74a44f0e4e793ef40d78c0a455f1197f9365a5ee4296d9e72a8"
 dependencies = [
  "clap 4.6.7",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_yaml 0.9.34+deprecated",
 ]
@@ -373917,7 +373390,7 @@ version = "0.57.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "19c9dc3ae5debe60db76468e4533d2d493c89b1b40edb3adf84f8edc06645953"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "shuttle-runtime",
 ]
 
@@ -378296,7 +377769,7 @@ dependencies = [
  "json-patch-ext",
  "kube 2.0.1",
  "regex 1.13.1",
- "rocket 0.5.2",
+ "rocket",
  "serde_json 1.0.154",
  "sk-api",
  "sk-core",
@@ -378340,7 +377813,7 @@ dependencies = [
  "clap 4.6.7",
  "kube 2.0.1",
  "object_store 0.12.5",
- "rocket 0.5.2",
+ "rocket",
  "sk-api",
  "sk-core",
  "sk-store",
@@ -379206,7 +378679,7 @@ dependencies = [
  "infer 0.19.0",
  "reqwest 0.13.5",
  "ring 0.17.14",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "serde_qs 1.1.3",
@@ -381326,7 +380799,7 @@ version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4ce70e2e93d2de4302283db68bc837dd0100e1b9fd68ab454cddd7b76fd47c0d"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "serde_json 1.0.154",
  "sms-core",
  "sms-web-generic",
@@ -381587,7 +381060,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "201dee71c967dff5f2b2fe03d2125a9deaccbdddae72d92209cdb126b2cbf0d3"
 dependencies = [
  "libcamera",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -398564,7 +398037,7 @@ dependencies = [
  "futures 0.3.34",
  "ratatui 0.26.3",
  "reqwest 0.11.27",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "serde_urlencoded 0.7.1",
@@ -402175,12 +401648,6 @@ dependencies = [
 
 [[package]]
 name = "state"
-version = "0.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3015a7d0a5fd5105c91c3710d42f9ccf0abfb287d62206484dcc67f9569a6483"
-
-[[package]]
-name = "state"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2b8c4a4445d81357df8b1a650d0d0d6fbbbfe99d064aa5e02f3e4022061476d8"
@@ -402547,7 +402014,7 @@ checksum = "b2b7fdc902cc856e2b4b0318f218e2247613b4be0ac1136ca7f8d49762c5c358"
 dependencies = [
  "clap 4.6.7",
  "qsu",
- "rocket 0.5.2",
+ "rocket",
  "shellexpand 3.1.2",
  "tokio 1.54.1",
 ]
@@ -403989,7 +403456,7 @@ dependencies = [
  "scc",
  "serde 1.0.229",
  "serde_json 1.0.154",
- "state 0.6.0",
+ "state",
  "tokio 1.54.1",
  "tokio-tungstenite 0.27.0",
  "tungstenite 0.27.0",
@@ -412156,7 +411623,7 @@ dependencies = [
  "chrono 0.4.45",
  "jsonwebtoken 9.3.1",
  "reqwest 0.12.28",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "swarm-rs-macros",
@@ -418562,7 +418029,7 @@ version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b153b82cddca5af1fcccddebe5da91df2079f98381afbc6144e2dc38f2046eae"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -418611,7 +418078,7 @@ dependencies = [
  "blake3 1.8.7",
  "rand 0.8.8",
  "rand_chacha 0.3.1",
- "rocket 0.5.2",
+ "rocket",
  "serde_json 1.0.154",
  "tandem",
  "url 2.5.8",
@@ -421372,7 +420839,7 @@ dependencies = [
  "rand 0.8.8",
  "regex 1.13.1",
  "reqwest 0.11.27",
- "rocket 0.5.2",
+ "rocket",
  "rust-argon2 1.0.1",
  "schemars 0.8.22",
  "serde 1.0.229",
@@ -421404,7 +420871,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a44fd9a507d54d952f4f2af76b7ac9ce32919045d056b4e966c2c08ec0edc62c"
 dependencies = [
  "iso8601-timestamp",
- "rocket 0.5.2",
+ "rocket",
  "schemars 0.8.22",
  "serde 1.0.229",
  "tayvo_authifier",
@@ -421419,7 +420886,7 @@ version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "baa8c06c2e022c3324f952e48e025fe3c839e76af2eade622391505430633161"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "tayvo_okapi",
  "tayvo_rocket_okapi",
 ]
@@ -421432,7 +420899,7 @@ checksum = "65ffb297af0282a39aa8830624b04c309a01ca1424434b79610411d0e05633b0"
 dependencies = [
  "either",
  "log 0.4.35",
- "rocket 0.5.2",
+ "rocket",
  "schemars 0.8.22",
  "serde 1.0.229",
  "serde_json 1.0.154",
@@ -421449,7 +420916,7 @@ dependencies = [
  "darling 0.13.4",
  "proc-macro2 1.0.107",
  "quote 1.0.47",
- "rocket_http 0.5.2",
+ "rocket_http",
  "syn 1.0.109",
 ]
 
@@ -424426,7 +423893,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "895b77406dac7d3293c77b5485c9d7b8c0af9e2f785b6e9d456bed00c0cbf223"
 dependencies = [
  "reqwest 0.11.27",
- "rocket 0.5.2",
+ "rocket",
  "texc_v3_compiler_conf",
  "texcore",
  "texcreate_repo",
@@ -424777,7 +424244,7 @@ version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6248f3f9d396bc72f0c829fb01d11fc81007f04444baca16316de6b0826bdc35"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "serde_json 1.0.154",
  "tf-decide-client",
  "tokio 1.54.1",
@@ -425392,7 +424859,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4199de0b4c5c382c85f213a0913fdb7ced80259deb0f74f49340a7c117667b52"
 dependencies = [
  "reqwest 0.11.27",
- "rocket 0.5.2",
+ "rocket",
  "rocket_async_compression 0.5.1",
 ]
 
@@ -426441,26 +425908,6 @@ dependencies = [
  "proc-macro2 1.0.107",
  "quote 1.0.47",
  "syn 3.0.9",
-]
-
-[[package]]
-name = "thiserror-impl-no-std"
-version = "2.0.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "58e6318948b519ba6dc2b442a6d0b904ebfb8d411a3ad3e07843615a72249758"
-dependencies = [
- "proc-macro2 1.0.107",
- "quote 1.0.47",
- "syn 1.0.109",
-]
-
-[[package]]
-name = "thiserror-no-std"
-version = "2.0.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a3ad459d94dd517257cc96add8a43190ee620011bb6e6cdc82dafd97dfafafea"
-dependencies = [
- "thiserror-impl-no-std",
 ]
 
 [[package]]
@@ -427728,7 +427175,7 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4da49183e77e1203e8e1d378f14cbca13e04ef65ce6cc108a7bf433a947dbcd1"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
 ]
@@ -429577,7 +429024,7 @@ version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "437414af626bcb34caf6640f9dca7ef67b4df5862db3c389697633dad5319107"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "time 0.3.55",
@@ -433815,7 +433262,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5ca59c4d986bfa0076e5b13bb86ab9b3c87bebfe6f1c888de907041a3cc79a24"
 dependencies = [
  "actix-rt 2.15.0",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "xml-rs 0.8.29",
 ]
@@ -445513,22 +444960,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "type-forge"
-version = "0.1.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e11f919fea62276acc20fa0b8504c44d1cd53bdf0b982f32724f55656b2424b9"
-dependencies = [
- "clap 4.6.7",
- "java-properties",
- "json_typegen_shared",
- "quick-xml 0.40.1",
- "reqwest 0.13.5",
- "serde_json 1.0.154",
- "serde_yaml 0.9.34+deprecated",
- "toml 1.2.1+spec-1.1.0",
-]
-
-[[package]]
 name = "type-map"
 version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -449018,7 +448449,7 @@ dependencies = [
  "http 1.5.0",
  "http-body 1.1.0",
  "http-body-util",
- "rocket 0.5.2",
+ "rocket",
  "tokio 1.54.1",
  "tracing",
  "ulo",
@@ -451787,7 +451218,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ecbc421ea1aed73d3a5f9dd74aba08b845df7974f9919fceeb17b7586bca68bb"
 dependencies = [
  "reqwest 0.12.28",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "unirate-api",
@@ -452718,7 +452149,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "495100ea706c2c53cbd5dc1fb6ef9271cd46650e694763c8e4f7e20d6f586568"
 dependencies = [
  "async-trait",
- "rocket 0.5.2",
+ "rocket",
  "sqlx 0.5.13",
  "thiserror 1.0.69",
  "tokio 1.54.1",
@@ -452731,7 +452162,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "121fc8cc64c4dfef17cc7dde854c64a96e9eed3d3268fbf10d3eb9b634ae71a2"
 dependencies = [
  "async-trait",
- "rocket 0.5.2",
+ "rocket",
  "sqlx 0.5.13",
  "thiserror 1.0.69",
 ]
@@ -453400,7 +452831,7 @@ dependencies = [
  "clap 4.6.7",
  "once_cell",
  "regex 1.13.1",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "ureq 2.12.1",
@@ -455050,7 +454481,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3d8670a767fbd8ef9753f1e8eab7871ca0c92ba04776eaaba0e149e62e853abf"
 dependencies = [
  "reqwest 0.11.27",
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "tokio 1.54.1",
@@ -456291,7 +455722,7 @@ checksum = "b1740f378a9f6fc8b9449d1e81707ec8b7b277d2e3db0314bc43c6b8b35756be"
 dependencies = [
  "async-trait",
  "log 0.4.35",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -456585,7 +456016,7 @@ dependencies = [
  "data-encoding 2.11.1",
  "idna 1.1.0",
  "regex 1.13.1",
- "rocket 0.5.2",
+ "rocket",
  "semver 1.0.28",
  "serde 1.0.229",
  "serde_json 1.0.154",
@@ -458411,7 +457842,7 @@ version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "19466ba5b9b0b1cab04a50730b0659f0dae400e0115cd333a243d0671d397f5d"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "vconfig",
  "vconfig_codegen",
 ]
@@ -460074,7 +459505,7 @@ dependencies = [
  "mimalloc",
  "prometheus 0.13.4",
  "reqwest 0.12.28",
- "rocket 0.5.2",
+ "rocket",
  "sasl",
  "serde 1.0.229",
  "serde_json 1.0.154",
@@ -460614,21 +460045,6 @@ name = "version"
 version = "3.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a449064fee414fcc201356a3e6c1510f6c8829ed28bb06b91c54ebe208ce065"
-
-[[package]]
-name = "version-checker"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "477ae42b7ff635e12b4dad585b67c23e35e349f6c2e8d6d9a2876ada444c3d2b"
-dependencies = [
- "crates_io_api 0.6.1",
- "regex 1.13.1",
- "reqwest 0.11.27",
- "semver 0.11.0",
- "serde 1.0.229",
- "toml 0.5.11",
- "zip 0.5.13",
-]
 
 [[package]]
 name = "version-compare"
@@ -462637,7 +462053,7 @@ version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c0ae573660510ef440465ce84b8195d9e121633ede849315cb15c3a366454166"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "serde_json 1.0.154",
  "vld",
  "vld-http-common",
@@ -464697,22 +464113,6 @@ dependencies = [
  "serde_json 1.0.154",
  "tokio 1.54.1",
  "url 2.5.8",
-]
-
-[[package]]
-name = "vsss-rs"
-version = "4.3.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8fabeca519a296f0b39428cfe496b600c0179c9498687986449d61fa40e60806"
-dependencies = [
- "crypto-bigint 0.5.5",
- "elliptic-curve 0.13.8",
- "generic-array 1.4.5",
- "rand_core 0.6.4",
- "serde 1.0.229",
- "sha3 0.10.9",
- "subtle 2.6.1",
- "thiserror-no-std",
 ]
 
 [[package]]
@@ -469240,7 +468640,7 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "18d911146609223bd82eaac046052d201819df59d83358d89a89975bd2fe72dc"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
  "serde 1.0.229",
 ]
 
@@ -484002,7 +483402,7 @@ dependencies = [
  "jni 0.22.4",
  "js-sys",
  "lofty 0.24.0",
- "mpris-server 0.10.0",
+ "mpris-server",
  "ndk 0.9.0",
  "ndk-context",
  "ndk-sys 0.6.0+11769913",
@@ -484040,7 +483440,7 @@ dependencies = [
  "jni 0.22.4",
  "js-sys",
  "lofty 0.25.5",
- "mpris-server 0.10.0",
+ "mpris-server",
  "ndk 0.9.0",
  "ndk-context",
  "ndk-sys 0.6.0+11769913",
@@ -486603,8 +486003,8 @@ dependencies = [
  "clap 4.6.7",
  "dirs 6.0.0",
  "log 0.4.35",
- "rocket 0.5.2",
- "rocket_cors 0.6.0",
+ "rocket",
+ "rocket_cors",
  "serde 1.0.229",
  "simple_logger 5.2.0",
  "toml 0.8.23",
@@ -490001,7 +489401,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7e2aae875f4fe71fa023ae8f475d4a669fa5aca87d1ddd67c4cdc31fd541c00"
 dependencies = [
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -503513,7 +502913,7 @@ checksum = "c9f53242fb050f3d4ce4c24dbbd2cf91a78297ded68d4083a65701478be23e8c"
 dependencies = [
  "case_convert",
  "libtzfile",
- "rocket 0.5.2",
+ "rocket",
 ]
 
 [[package]]
@@ -510262,7 +509662,7 @@ dependencies = [
  "ical",
  "minidom 0.14.0",
  "reqwest 0.11.27",
- "rocket 0.5.2",
+ "rocket",
  "url 2.5.8",
 ]
 
@@ -511463,7 +510863,7 @@ dependencies = [
  "futures 0.3.34",
  "futures-core",
  "futures-util",
- "rocket 0.5.2",
+ "rocket",
  "rocket_ws",
  "yrs",
  "yrs-tokio",
@@ -518357,50 +517757,6 @@ name = "zlib-rs"
 version = "0.6.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b268e58e7c693d7c271f93ffc4ba3b380412554231c85bf61ca7af91042a4112"
-
-[[package]]
-name = "zlicenser"
-version = "0.1.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eddd9d4722809b9a4cc383b7cf5ebc90d7aa8c29a447c46a586d6838ab2b0ba7"
-dependencies = [
- "anyhow",
- "clap 4.6.7",
- "figment",
- "reqwest 0.12.28",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tokio 1.54.1",
- "tracing",
- "zlicenser-protocol",
-]
-
-[[package]]
-name = "zlicenser-protocol"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "43874efa873d3060e245e261acc1fdb3d075491ad0a46e36647b7031dd4ee034"
-dependencies = [
- "argon2 0.5.3",
- "blake3 1.8.7",
- "chacha20poly1305 0.10.1",
- "ciborium",
- "ed25519-dalek 2.2.0",
- "hkdf 0.12.4",
- "p256 0.13.2",
- "p384 0.13.1",
- "rand 0.8.8",
- "rasn 0.22.2",
- "rasn-pkix 0.22.2",
- "rsa 0.9.10",
- "serde 1.0.229",
- "sha2 0.10.9",
- "subtle 2.6.1",
- "thiserror 2.0.21",
- "vsss-rs 4.3.8",
- "zeroize",
-]
 
 [[package]]
 name = "zmij"

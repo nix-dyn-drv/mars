@@ -69,7 +69,6 @@ dependencies = [
  "c-closures",
  "cairn-import-wof",
  "canic",
- "canic-blob-service",
  "canic-control-plane",
  "canic-core",
  "caniuse",
@@ -8617,19 +8616,6 @@ dependencies = [
  "ic-wire",
  "serde 1.0.229",
  "toml 1.2.1+spec-1.1.0",
-]
-
-[[package]]
-name = "canic-blob-service"
-version = "0.115.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a852382cd69d4b53914d0097c90bff21f1e619d23d7d57a5058b69307dcd86e8"
-dependencies = [
- "canic",
- "ic-blob-storage",
- "ic-blob-storage-contracts",
- "ic-platform",
- "ic-storage",
 ]
 
 [[package]]
@@ -23049,35 +23035,6 @@ dependencies = [
  "ic-auth-protocol-types",
  "ic-wire",
  "serde 1.0.229",
-]
-
-[[package]]
-name = "ic-blob-storage"
-version = "0.71.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9ace5c057f995e6c67871d8459cf0db3311e598728886430fe97d036c0b77f6f"
-dependencies = [
- "ic-blob-storage-contracts",
- "ic-platform",
- "ic-storage",
- "ic-wire",
- "serde 1.0.229",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "ic-blob-storage-contracts"
-version = "0.71.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3fb02f3a26bf91e585d6d7a24e215b3d81ca20740d30b6025ff2d70a3ed114ed"
-dependencies = [
- "ic-platform",
- "ic-platform-types",
- "ic-wire",
- "percent-encoding 2.3.2",
- "serde 1.0.229",
- "sha2 0.11.1",
- "thiserror 2.0.21",
 ]
 
 [[package]]

@@ -14,7 +14,6 @@ path = "/dev/null"
 [workspace]
 
 [dependencies]
-Raf-rs = "=0.0.1"
 RustJava = "=0.4.1"
 aauth-rust-budgets = "=0.1.0-alpha.29"
 aauth-rust-core = "=0.1.0-alpha.29"

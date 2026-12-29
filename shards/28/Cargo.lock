@@ -695,7 +695,6 @@ dependencies = [
  "veilway-proto",
  "vending-factory",
  "vim-plugin-metadata",
- "vizier-tui",
  "voproof",
  "voxora-hf",
  "voxora-registry",
@@ -10390,20 +10389,6 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 1.0.69",
-]
-
-[[package]]
-name = "cargo_metadata"
-version = "0.19.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dd5eb614ed4c27c5d706420e4320fbe3216ab31fa1c33cd8246ac36dae4479ba"
-dependencies = [
- "camino",
- "cargo-platform",
- "semver 1.0.28",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -24668,15 +24653,6 @@ dependencies = [
  "pin-utils",
  "slab",
  "tokio-io",
-]
-
-[[package]]
-name = "fuzzy-matcher"
-version = "0.3.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "54614a3312934d066701a80f20f15fa3b56d67ac7722b39eea5b4c9dd1d66c94"
-dependencies = [
- "thread_local",
 ]
 
 [[package]]
@@ -67202,33 +67178,6 @@ dependencies = [
  "proc-macro2 1.0.107",
  "quote 1.0.47",
  "syn 2.0.119",
-]
-
-[[package]]
-name = "vizier-tui"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "df7596d53a59e76966f8142dce149569ee4acc349f2be26a8898fdbb02550956"
-dependencies = [
- "anyhow",
- "cargo_metadata 0.19.2",
- "crossterm 0.28.1",
- "dirs 6.0.0",
- "dotenvy",
- "fuzzy-matcher",
- "petgraph 0.8.3",
- "proc-macro2 1.0.107",
- "quote 1.0.47",
- "ratatui",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "serde_yaml 0.9.34+deprecated",
- "syn 2.0.119",
- "thiserror 2.0.21",
- "toml 0.8.23",
- "unicode-width 0.2.0",
- "webbrowser 0.8.15",
 ]
 
 [[package]]

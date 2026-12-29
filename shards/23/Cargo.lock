@@ -680,7 +680,6 @@ dependencies = [
  "tauri-plugin-desktop-integration",
  "tauri-plugin-desktop-underlay",
  "tauri-plugin-dev-invoke",
- "tauri-plugin-devdeck",
  "tauri-plugin-device",
  "tauri-plugin-device-ai-apis",
  "tauri-plugin-device-info",
@@ -124059,19 +124058,6 @@ dependencies = [
  "serde_json 1.0.154",
  "tauri",
  "tiny_http",
-]
-
-[[package]]
-name = "tauri-plugin-devdeck"
-version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a5788519cddb040e0678378581b5475d91d9e61b917ea56949e8d420ff0f583f"
-dependencies = [
- "serde_json 1.0.154",
- "sysinfo 0.38.4",
- "tauri",
- "tauri-plugin",
- "tokio 1.54.1",
 ]
 
 [[package]]

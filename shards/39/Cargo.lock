@@ -54,7 +54,6 @@ dependencies = [
  "foglet_game",
  "fontloader",
  "ftml",
- "ftml-language-tools",
  "git-meta-cli",
  "git-meta-lib",
  "gitoxide",
@@ -2579,17 +2578,6 @@ dependencies = [
  "dasp_sample",
  "hound",
  "lewton",
-]
-
-[[package]]
-name = "auto_impl"
-version = "1.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "683bf733a032aec4f8954e5c0ec9d5c2183c341c49d0939ad77acc0a19fa338a"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 3.0.9",
 ]
 
 [[package]]
@@ -10444,20 +10432,6 @@ dependencies = [
  "web-sys",
  "wikidot-normalize",
  "writeable",
-]
-
-[[package]]
-name = "ftml-language-tools"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4854a26ce6def7cf7b7c23d4c4b2511ceacf7383411d018a60b7b95cc6f6de67"
-dependencies = [
- "anyhow",
- "ftml",
- "serde",
- "serde_json",
- "tokio 1.54.1",
- "tower-lsp",
 ]
 
 [[package]]
@@ -20323,19 +20297,6 @@ dependencies = [
  "serde",
  "serde_derive",
  "serde_json",
-]
-
-[[package]]
-name = "lsp-types"
-version = "0.94.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c66bfd44a06ae10647fe3f8214762e9369fd4248df1350924b4ef9e770a85ea1"
-dependencies = [
- "bitflags 1.3.2",
- "serde",
- "serde_json",
- "serde_repr",
- "url",
 ]
 
 [[package]]
@@ -34891,7 +34852,7 @@ dependencies = [
  "glob",
  "libc",
  "lsp-server",
- "lsp-types 0.97.0",
+ "lsp-types",
  "memmap2 0.9.12",
  "mlua",
  "nix 0.29.0",
@@ -36004,40 +35965,6 @@ dependencies = [
  "pin-project-lite",
  "tokio 1.54.1",
  "tower 0.4.13",
-]
-
-[[package]]
-name = "tower-lsp"
-version = "0.20.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d4ba052b54a6627628d9b3c34c176e7eda8359b7da9acd497b9f20998d118508"
-dependencies = [
- "async-trait",
- "auto_impl",
- "bytes 1.12.1",
- "dashmap 5.5.3",
- "futures 0.3.34",
- "httparse",
- "lsp-types 0.94.1",
- "memchr",
- "serde",
- "serde_json",
- "tokio 1.54.1",
- "tokio-util",
- "tower 0.4.13",
- "tower-lsp-macros",
- "tracing",
-]
-
-[[package]]
-name = "tower-lsp-macros"
-version = "0.9.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "84fd902d4e0b9a4b27f2f440108dc034e1758628a9b702f8ec61ad66355422fa"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
 ]
 
 [[package]]

@@ -79,7 +79,6 @@ dependencies = [
  "dragoman",
  "drmanhattan",
  "drmanhattan-core",
- "duckling-converter",
  "ellipsis-client",
  "eoka-cli",
  "eoka-mcp",
@@ -19534,7 +19533,7 @@ dependencies = [
  "memchr",
  "miow 0.3.7",
  "num_cpus",
- "opener 0.4.1",
+ "opener",
  "rustc-workspace-hack",
  "rustfix",
  "same-file",
@@ -19593,7 +19592,7 @@ dependencies = [
  "memchr",
  "miow 0.3.7",
  "num_cpus",
- "opener 0.4.1",
+ "opener",
  "rustc-workspace-hack",
  "rustfix",
  "same-file",
@@ -32701,88 +32700,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "aeda16ab4059c5fd2a83f2b9c9e9c981327b18aa8e3b313f7e6563799d4f093e"
 
 [[package]]
-name = "djvu-bitmap"
-version = "0.33.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "490a6f7edf2e412bb5d9f90f61cffcfffe0dc466de14a111057f43060b4f270f"
-
-[[package]]
-name = "djvu-bzz"
-version = "0.33.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5ba9158628b5e6b144efb6579b1460bdeec347ce900e95a4c3537d49adf8bc4"
-dependencies = [
- "djvu-zp",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "djvu-iff"
-version = "0.33.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "101574269c373cefa66a23f94c18d6bd88d7c8e6b71aee34cb5a0a3b0d6cf48e"
-dependencies = [
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "djvu-iw44"
-version = "0.33.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ba95dcee392e777898032b73ee83f2cd6912b3cabacd6ccb2a0bfc8fef002d07"
-dependencies = [
- "djvu-pixmap",
- "djvu-zp",
- "thiserror 2.0.21",
- "wide 0.7.33",
-]
-
-[[package]]
-name = "djvu-jb2"
-version = "0.33.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "33925a276e3a08b20291a18b085a39d537d867c0587dfba037ec303d4c2bc3d0"
-dependencies = [
- "djvu-bitmap",
- "djvu-zp",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "djvu-pixmap"
-version = "0.33.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6f83b64061fa6aef97fd0a6d386da733c57644bbd2b15fd476f6bac9d0dffdc6"
-
-[[package]]
-name = "djvu-rs"
-version = "0.33.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "100254aacc7b7973aed023432681c9604e8ded7563391e4d8abb12bf8eebd303"
-dependencies = [
- "djvu-bitmap",
- "djvu-bzz",
- "djvu-iff",
- "djvu-iw44",
- "djvu-jb2",
- "djvu-pixmap",
- "djvu-zp",
- "png 0.17.16",
- "thiserror 2.0.21",
- "wide 0.7.33",
- "zune-jpeg 0.5.15",
-]
-
-[[package]]
-name = "djvu-zp"
-version = "0.33.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "da949c295a09b28f68d5facd2d00e53c181a58532b3a9b8b21f23fd84012f55c"
-dependencies = [
- "thiserror 2.0.21",
-]
-
-[[package]]
 name = "dlib"
 version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -32891,92 +32808,6 @@ dependencies = [
  "base64 0.22.1",
  "serde",
  "serde_json",
-]
-
-[[package]]
-name = "docling"
-version = "2.65.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "08e9e40b738584d727ec1600b8fb43b58aea751cd95750679e4a7c2dc251cd42"
-dependencies = [
- "aes 0.9.4",
- "base64 0.22.1",
- "calamine 0.37.0",
- "chardetng",
- "csv",
- "djvu-rs",
- "docling-core",
- "docling-pdf",
- "ego-tree 0.11.1",
- "encoding_rs",
- "flate2",
- "image 0.25.10",
- "kamadak-exif",
- "mail-parser 0.11.9",
- "md-5 0.11.0",
- "pulldown-cmark 0.13.6",
- "quick-xml 0.41.0",
- "rayon",
- "regex",
- "resvg 0.48.1",
- "roxmltree 0.20.0",
- "scraper 0.27.0",
- "serde",
- "serde_json",
- "sha1 0.11.0",
- "sha2 0.11.1",
- "snap",
- "unicode-normalization",
- "zip 9.4.2",
-]
-
-[[package]]
-name = "docling-core"
-version = "2.65.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "71a3c43802f66bfc2ccd4c051baa2cb975e5e103eea9756935ce64ca724ff998"
-dependencies = [
- "libc 0.2.191",
- "png 0.18.1",
- "regex",
- "serde",
- "serde_json",
- "sha2 0.10.9",
-]
-
-[[package]]
-name = "docling-onnx"
-version = "2.65.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d7a7cf55455781045588f69648aa4a1241a50140884a8ae3ab2477f1d3749f74"
-dependencies = [
- "docling-core",
- "ort",
-]
-
-[[package]]
-name = "docling-pdf"
-version = "2.65.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b45be4bf7027074fc206eddce3f6b712b006ddf7ba095ad92beee9e6e547e4fd"
-dependencies = [
- "docling-core",
- "docling-onnx",
- "fast_image_resize",
- "flate2",
- "hayro-jbig2",
- "hayro-jpeg2000",
- "image 0.25.10",
- "libloading 0.8.9",
- "lopdf 0.45.0",
- "ort",
- "read-fonts 0.46.0",
- "regex",
- "skrifa 0.49.0",
- "tar",
- "tiny-skia 0.12.0",
- "tokenizers 0.20.4",
- "weezl 0.2.1",
 ]
 
 [[package]]
@@ -33670,23 +33501,6 @@ dependencies = [
  "libduckdb-sys",
  "num-integer",
  "strum 0.27.2",
-]
-
-[[package]]
-name = "duckling-converter"
-version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "13d6cbf49bf96d93672fcb156d820a16aed334df8b26e2081c79c1ed1bca9f43"
-dependencies = [
- "docling",
- "eframe 0.36.2",
- "ico 0.5.0",
- "image 0.25.10",
- "opener 0.8.5",
- "potext",
- "rfd 0.17.2",
- "waddle-core",
- "zbus 5.19.0",
 ]
 
 [[package]]
@@ -37442,18 +37256,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "fast_image_resize"
-version = "5.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fbc7fe45cf92b43817ff62a3723e862b85bd1d06288f63007f7645d1d2f7a060"
-dependencies = [
- "cfg-if 1.0.5",
- "document-features",
- "num-traits",
- "thiserror 2.0.21",
-]
-
-[[package]]
 name = "fastant"
 version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -37843,12 +37645,6 @@ name = "fearless_simd"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b97b65636e5b9ef369943878ac74335ba1c55c1cb6adbf1e2c293c624248d693"
-
-[[package]]
-name = "fearless_simd"
-version = "1.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "629c9d6b6f30b5604089e0980f4d924a013aacb1654a6cdf5d3d852224f68651"
 
 [[package]]
 name = "feature-probe"
@@ -46127,31 +45923,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "hayro-ccitt"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2866f0d976e76497480b853d5e258dab6e4b89ecfe991124e08f15dfa8fd03ad"
-
-[[package]]
-name = "hayro-jbig2"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "000e025850f4592ddcaee85640db70704151f2bafd43b6f431aa5b6a2c6a35a9"
-dependencies = [
- "fearless_simd 1.2.0",
- "hayro-ccitt",
-]
-
-[[package]]
-name = "hayro-jpeg2000"
-version = "0.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "122c5f834c37a2260b9c851bb8be685cf539b2a8b94b704a931ef7d2525d5835"
-dependencies = [
- "fearless_simd 1.2.0",
-]
-
-[[package]]
 name = "hdf5-metno"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -49010,16 +48781,6 @@ name = "ico"
 version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e3804960be0bb5e4edb1e1ad67afd321a9ecfd875c3e65c099468fd2717d7cae"
-dependencies = [
- "byteorder",
- "png 0.17.16",
-]
-
-[[package]]
-name = "ico"
-version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3e795dff5605e0f04bff85ca41b51a96b83e80b281e96231bcaaf1ac35103371"
 dependencies = [
  "byteorder",
  "png 0.17.16",
@@ -71010,19 +70771,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "opener"
-version = "0.8.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b2b03ff07a220d0d0ec9a1f0f238951b7967a5a2e96aefcd21a117b1083415e9"
-dependencies = [
- "bstr",
- "normpath 1.5.2",
- "url 2.5.8",
- "windows-sys 0.61.2",
- "zbus 5.19.0",
-]
-
-[[package]]
 name = "openh264"
 version = "0.9.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -79308,16 +79056,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "potext"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f159e61eae8435457c058453dbabdd495fb552cc96391c15c6c2a9250e8a62bb"
-dependencies = [
- "objc2-foundation 0.3.2",
- "windows-registry 0.6.1",
-]
-
-[[package]]
 name = "powerfmt"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -84316,17 +84054,6 @@ dependencies = [
 
 [[package]]
 name = "rayon-cond"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "059f538b55efd2309c9794130bc149c6a553db90e9d99c2030785c82f0bd7df9"
-dependencies = [
- "either",
- "itertools 0.11.0",
- "rayon",
-]
-
-[[package]]
-name = "rayon-cond"
 version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2964d0cf57a3e7a06e8183d14a8b527195c706b7983549cd5462d5aa3747438f"
@@ -84726,20 +84453,6 @@ dependencies = [
  "bytemuck",
  "font-types 0.12.7",
  "once_cell",
-]
-
-[[package]]
-name = "read-fonts"
-version = "0.46.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bdaa4fffe9ff3ca2c353fa9729792805b9b3e324695ff5a081f860612e81b330"
-dependencies = [
- "bytemuck",
- "foldhash 0.2.0",
- "font-types 0.12.7",
- "once_cell",
- "smallvec 1.16.5",
- "yoke 0.8.4",
 ]
 
 [[package]]
@@ -95349,19 +95062,6 @@ checksum = "819ab7d62b1d3e72d9d9dea5650bac30424f9111364bb94928dbf5ecad1baa68"
 dependencies = [
  "bytemuck",
  "read-fonts 0.41.0",
-]
-
-[[package]]
-name = "skrifa"
-version = "0.49.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a7459fb60888ad9a5f367dd293fa2fb9df142cb451aa6bfd6cd66a7d6a9b739d"
-dependencies = [
- "bytemuck",
- "once_cell",
- "read-fonts 0.46.0",
- "smallvec 1.16.5",
- "yoke 0.8.4",
 ]
 
 [[package]]
@@ -113692,37 +113392,6 @@ dependencies = [
 
 [[package]]
 name = "tokenizers"
-version = "0.20.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3b08cc37428a476fc9e20ac850132a513a2e1ce32b6a31addf2b74fa7033b905"
-dependencies = [
- "aho-corasick",
- "derive_builder 0.20.2",
- "esaxx-rs",
- "getrandom 0.2.17",
- "itertools 0.12.1",
- "lazy_static",
- "log 0.4.35",
- "macro_rules_attribute",
- "monostate",
- "onig",
- "paste",
- "rand 0.8.8",
- "rayon",
- "rayon-cond 0.3.0",
- "regex",
- "regex-syntax 0.8.11",
- "serde",
- "serde_json",
- "spm_precompiled",
- "thiserror 1.0.69",
- "unicode-normalization-alignments",
- "unicode-segmentation",
- "unicode_categories",
-]
-
-[[package]]
-name = "tokenizers"
 version = "0.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a620b996116a59e184c2fa2dfd8251ea34a36d0a514758c6f966386bd2e03476"
@@ -113745,7 +113414,7 @@ dependencies = [
  "paste",
  "rand 0.9.5",
  "rayon",
- "rayon-cond 0.4.0",
+ "rayon-cond",
  "regex",
  "regex-syntax 0.8.11",
  "serde",
@@ -113778,7 +113447,7 @@ dependencies = [
  "paste",
  "rand 0.9.5",
  "rayon",
- "rayon-cond 0.4.0",
+ "rayon-cond",
  "regex",
  "regex-syntax 0.8.11",
  "serde",
@@ -113813,7 +113482,7 @@ dependencies = [
  "paste",
  "rand 0.9.5",
  "rayon",
- "rayon-cond 0.4.0",
+ "rayon-cond",
  "regex",
  "regex-syntax 0.8.11",
  "serde",
@@ -121382,16 +121051,6 @@ dependencies = [
  "rayon",
  "splintr",
  "symphonia 0.5.5",
-]
-
-[[package]]
-name = "waddle-core"
-version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9a2add97c30f5e2c6b02e0fc023f039b474b27af0296d98e9f321fbc7254e48b"
-dependencies = [
- "docling-core",
- "zip 9.4.2",
 ]
 
 [[package]]

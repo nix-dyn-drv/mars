@@ -327,7 +327,6 @@ dependencies = [
  "elicit_geo",
  "elicitation_verus",
  "ellipsoid",
- "embassy-piezo",
  "embassy-stm32-plus",
  "embassy_buddy",
  "embedded-spi",
@@ -411,7 +410,6 @@ dependencies = [
  "finalfusion-inspector",
  "finter",
  "fitnesstrax",
- "fluid-blends",
  "flutter-engine",
  "flutter-engine-sys",
  "flutter-plugins",
@@ -580,7 +578,6 @@ dependencies = [
  "hellcheck",
  "herdfold",
  "herdr",
- "herdr-tmux",
  "hermod",
  "hexdi",
  "hextui",
@@ -1542,7 +1539,6 @@ dependencies = [
  "rsget_lib",
  "rshooks-build",
  "rslph",
- "rsnip",
  "rspack_allocator",
  "rspack_style1",
  "rsqueue",
@@ -20416,17 +20412,6 @@ checksum = "03aa44e945c99ae4baf81896bcf934a678653bf73c4fad988338a8c54df4e19a"
 dependencies = [
  "bindgen 0.49.4",
  "cc",
-]
-
-[[package]]
-name = "blends-domain"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b1aa10e42c657f9fee82f32205697eaf6e2325526213e7cf96e7e6b4914ef2a1"
-dependencies = [
- "once_cell 1.21.4",
- "regex-automata 0.4.18",
- "strum 0.28.0",
 ]
 
 [[package]]
@@ -43774,18 +43759,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "embassy-piezo"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "59b3097bfdcd4bfa89475f2231bb8b7b22930844176211ab0357a20b91dd2860"
-dependencies = [
- "embassy-futures",
- "embassy-sync 0.8.0",
- "embassy-time 0.5.1",
- "esp-hal 1.2.2",
-]
-
-[[package]]
 name = "embassy-rp"
 version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -50935,34 +50908,6 @@ dependencies = [
  "borrow-or-share",
  "ref-cast",
  "serde 1.0.229",
-]
-
-[[package]]
-name = "fluid-blends"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25222471a8f6320033289d27b9249b8c8288acce595e019b38347ff6078fbce0"
-dependencies = [
- "blends-domain",
- "serde_json 1.0.154",
- "tracing",
- "tree-sitter 0.26.13",
- "tree-sitter-c-sharp",
- "tree-sitter-elixir",
- "tree-sitter-go 0.23.4",
- "tree-sitter-hcl",
- "tree-sitter-java 0.23.5",
- "tree-sitter-javascript 0.23.1",
- "tree-sitter-json",
- "tree-sitter-kotlin-ng",
- "tree-sitter-php 0.23.11",
- "tree-sitter-python 0.23.6",
- "tree-sitter-ruby",
- "tree-sitter-rust 0.23.2",
- "tree-sitter-scala 0.23.4",
- "tree-sitter-swift",
- "tree-sitter-typescript",
- "tree-sitter-yaml",
 ]
 
 [[package]]
@@ -69761,22 +69706,6 @@ dependencies = [
  "tracing-subscriber 0.3.23",
  "tui-term",
  "vt100 0.16.2",
-]
-
-[[package]]
-name = "herdr-tmux"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "39c1742e70e8148a2be6b9b5d1248332e3772f1a6c9b278e4935754bf6626561"
-dependencies = [
- "clap 4.6.7",
- "crossterm 0.29.0",
- "libc",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.10.9",
- "toml 0.8.23",
- "unicode-width 0.2.3",
 ]
 
 [[package]]
@@ -138874,40 +138803,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "rsnip"
-version = "0.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e734f233ab0b43ded294df00c5f5d440f51ab778b921e5b1bc706b7ef5269046"
-dependencies = [
- "anyhow",
- "arboard 3.7.0",
- "assert_cmd",
- "chrono 0.4.45",
- "clap 4.6.7",
- "clap_complete 4.6.11",
- "config 0.15.27",
- "crossterm 0.28.1",
- "ctor 0.2.9",
- "dialoguer 0.11.0",
- "dirs 5.0.1",
- "fuzzy-matcher 0.3.7",
- "itertools 0.14.0",
- "minijinja 2.24.0",
- "mockall 0.13.1",
- "once_cell 1.21.4",
- "predicates 3.1.4",
- "regex 1.13.1",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "skim 0.16.2",
- "tempfile 3.27.0",
- "thiserror 1.0.69",
- "toml 0.8.23",
- "tracing",
- "tracing-subscriber 0.3.23",
-]
-
-[[package]]
 name = "rsntp"
 version = "3.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -154937,37 +154832,6 @@ dependencies = [
  "tuikit 0.5.0",
  "unicode-width 0.1.14",
  "vte 0.11.1",
-]
-
-[[package]]
-name = "skim"
-version = "0.16.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8e29ac781a242d0cc04f1bbf5cc3522ef2205b778fdc8c2a6f293eef34467968"
-dependencies = [
- "beef 0.5.2",
- "bitflags 1.3.2",
- "chrono 0.4.45",
- "clap 4.6.7",
- "crossbeam 0.8.5",
- "defer-drop",
- "derive_builder 0.20.2",
- "env_logger 0.11.11",
- "fuzzy-matcher 0.3.7",
- "indexmap 2.14.2",
- "log 0.4.35",
- "nix 0.29.0",
- "rand 0.9.5",
- "rayon 1.12.0",
- "regex 1.13.1",
- "shell-quote 0.7.2",
- "shlex 1.3.0",
- "time 0.3.55",
- "timer",
- "tuikit 0.5.0",
- "unicode-width 0.2.3",
- "vte 0.15.0",
- "which 7.0.3",
 ]
 
 [[package]]
@@ -181206,16 +181070,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "tree-sitter-hcl"
-version = "1.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5a7b2cc3d7121553b84309fab9d11b3ff3d420403eef9ae50f9fd1cd9d9cf012"
-dependencies = [
- "cc",
- "tree-sitter-language",
-]
-
-[[package]]
 name = "tree-sitter-highlight"
 version = "0.26.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -181477,16 +181331,6 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-php"
-version = "0.23.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f066e94e9272cfe4f1dcb07a1c50c66097eca648f2d7233d299c8ae9ed8c130c"
-dependencies = [
- "cc",
- "tree-sitter-language",
-]
-
-[[package]]
-name = "tree-sitter-php"
 version = "0.24.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0d8c17c3ab69052c5eeaa7ff5cd972dd1bc25d1b97ee779fec391ad3b5df5592"
@@ -181600,29 +181444,9 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-rust"
-version = "0.23.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a4d64d449ca63e683c562c7743946a646671ca23947b9c925c0cfbe65051a4af"
-dependencies = [
- "cc",
- "tree-sitter-language",
-]
-
-[[package]]
-name = "tree-sitter-rust"
 version = "0.24.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "439e577dbe07423ec2582ac62c7531120dbfccfa6e5f92406f93dd271a120e45"
-dependencies = [
- "cc",
- "tree-sitter-language",
-]
-
-[[package]]
-name = "tree-sitter-scala"
-version = "0.23.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "efde5e68b4736e9eac17bfa296c6f104a26bffab363b365eb898c40a63c15d2f"
 dependencies = [
  "cc",
  "tree-sitter-language",
@@ -181704,16 +181528,6 @@ name = "tree-sitter-svg-path"
 version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "11f58da58195adb555adc0a8f96efd22ac0e2e9b8832e3f8504c19305c0e765e"
-dependencies = [
- "cc",
- "tree-sitter-language",
-]
-
-[[package]]
-name = "tree-sitter-swift"
-version = "0.7.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f3b98fb6bc8e6a6a10023f401aa6a1858115e849dfaf7de57dd8b8ea0f257bd9"
 dependencies = [
  "cc",
  "tree-sitter-language",
@@ -181939,7 +181753,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "148031c62cd5139a69ce2c29e62c17f57d8ed88a9eacf87e07cb76427695f063"
 dependencies = [
  "anyhow",
- "tree-sitter-php 0.24.2",
+ "tree-sitter-php",
  "treeedb",
 ]
 
@@ -182152,7 +181966,7 @@ version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2ec19ae56e3abc08ad58414c53fa8c68a1b70ef1bd62179b676c77b122bc1d85"
 dependencies = [
- "tree-sitter-php 0.24.2",
+ "tree-sitter-php",
  "treesitter-types",
 ]
 
@@ -182202,7 +182016,7 @@ version = "2.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dccc9a7b112c734cf57ebbdb4171d46323369e1a0310f54b4eed95f1b172ba8d"
 dependencies = [
- "tree-sitter-scala 0.26.9",
+ "tree-sitter-scala",
  "treesitter-types",
 ]
 
@@ -192612,7 +192426,7 @@ dependencies = [
  "tree-sitter-go 0.25.0",
  "tree-sitter-java 0.23.5",
  "tree-sitter-javascript 0.25.0",
- "tree-sitter-php 0.24.2",
+ "tree-sitter-php",
  "tree-sitter-python 0.25.0",
  "tree-sitter-rust 0.24.2",
  "tree-sitter-typescript",

@@ -14,7 +14,6 @@ path = "/dev/null"
 [workspace]
 
 [dependencies]
-aphrody-agent-runtime = "=1.4.7"
 aphrody-agent-tools = "=1.4.7"
 aphrody-code-graph = "=1.4.7"
 aphrody-diagnostics = "=1.4.7"
@@ -82,8 +81,6 @@ eggpool = "=0.8.3"
 equanetwork-cli = "=0.1.5"
 experiments = "=0.5.0"
 feldera-adapterlib = "=0.380.0"
-fno = "=0.4.7"
-fno-agents = "=0.4.7"
 ghr-cli = "=0.9.1"
 gpui-box-linux = "=0.1.1"
 gpui-box-platform = "=0.1.1"
