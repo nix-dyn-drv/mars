@@ -11,10 +11,12 @@
 5	rustc too old	nil-core 0.8.5 and its sibling crates require rustc 1.101, the toolchain is 1.99.1
 6	deleted crate	statac-avif-sys-0.1.1 is gone from crates.io (download answers 404), and 7 more
 7	deleted crate	zer-blocking-1.1.1 is gone from crates.io (download answers 404), and 6 more
+8	manifest rejected	cargo cannot select a version for quad-alsa-sys offline
 9	deleted crate	zsuite-finder-0.1.0 is gone from crates.io (download answers 404), and 1 more
 10	deleted crate	wb300-2.0.0 is gone from crates.io (download answers 404), and 2 more
 11	deleted crate	car-whisper-0.60.0 is gone from crates.io (download answers 404), and 24 more
 12	deleted crate	phab-comments-to-md-0.2.0 is gone from crates.io (download answers 404)
+13	deleted crate	sdl-image-sys-0.1.7+3.4.8-0891fc30428b518e7d018677bd6fa95c1a50f4c6 is gone from crates.io (download answers 404)
 14	deleted crate	cloudiful-db-init-0.1.0 is gone from crates.io (download answers 404)
 16	deleted crate	ymw-0.0.1 is gone from crates.io (download answers 404)
 17	rustc too old	nil-core 0.8.5 and its sibling crates require rustc 1.101, the toolchain is 1.99.1
