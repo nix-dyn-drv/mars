@@ -1,0 +1,86 @@
+# Shards whose planner (the import-from-derivation each shard starts with) is known to fail.
+# tools/gradient_ci.py does not submit them, because one failed import ends the evaluation for
+# every other shard in it, and records each as failed with this class and reason, so the status
+# page and the PR comment show them red with the cause. Remove a line to build the shard again.
+# shard<TAB>class<TAB>reason; classes: deleted crate, rustc too old, alternate registry,
+# manifest rejected, planner limitation.
+1	deleted crate	apollo-hyper-api-standard-0.1.1 is gone from crates.io (download answers 404), and 40 more
+2	deleted crate	car-accounts-0.60.0 is gone from crates.io (download answers 404), and 40 more
+3	rustc too old	nil-core 0.8.5 and its sibling crates require rustc 1.101, the toolchain is 1.99.1
+4	deleted crate	mecha10-camera-codec-4.2.9 is gone from crates.io (download answers 404)
+5	rustc too old	nil-core 0.8.5 and its sibling crates require rustc 1.101, the toolchain is 1.99.1
+6	deleted crate	statac-avif-sys-0.1.1 is gone from crates.io (download answers 404), and 7 more
+7	deleted crate	zer-blocking-1.1.1 is gone from crates.io (download answers 404), and 6 more
+9	deleted crate	zsuite-finder-0.1.0 is gone from crates.io (download answers 404), and 1 more
+10	deleted crate	wb300-2.0.0 is gone from crates.io (download answers 404), and 2 more
+11	deleted crate	car-whisper-0.60.0 is gone from crates.io (download answers 404), and 24 more
+12	deleted crate	phab-comments-to-md-0.2.0 is gone from crates.io (download answers 404)
+14	deleted crate	cloudiful-db-init-0.1.0 is gone from crates.io (download answers 404)
+16	deleted crate	ymw-0.0.1 is gone from crates.io (download answers 404)
+17	rustc too old	nil-core 0.8.5 and its sibling crates require rustc 1.101, the toolchain is 1.99.1
+19	deleted crate	dlens-analysis-0.1.0 is gone from crates.io (download answers 404), and 10 more
+24	deleted crate	fluidattacks-blends-0.31.0 is gone from crates.io (download answers 404), and 1 more
+26	deleted crate	zer-adapters-1.1.1 is gone from crates.io (download answers 404), and 8 more
+27	deleted crate	mecha10-deploy-4.2.9 is gone from crates.io (download answers 404), and 11 more
+28	deleted crate	guilder-client-hyperliquid-0.7.9 is gone from crates.io (download answers 404)
+29	deleted crate	adhammer-1.5.2 is gone from crates.io (download answers 404)
+41	deleted crate	sylphx-keel-anim-0.1.6166 is gone from crates.io (download answers 404), and 21 more
+45	manifest rejected	sdl2-sys-0.0.27: library target names cannot contain hyphens: sdl2-sys
+49	planner limitation	infrastore-ffi 0.16.0 has only cdylib and staticlib targets, which the planner does not handle yet
+50	rustc too old	nil-core 0.8.5 and its sibling crates require rustc 1.101, the toolchain is 1.99.1
+64	manifest rejected	cargo cannot select a version for alsa-sys offline
+67	deleted crate	car-a2a-0.60.0 is gone from crates.io (download answers 404), and 42 more
+69	deleted crate	cosys-plugin-conversations-0.1.0 is gone from crates.io (download answers 404)
+84	planner limitation	videocall-sdk 0.1.7 has only cdylib and staticlib targets, which the planner does not handle yet
+85	manifest rejected	cargo cannot select a version for alsa-sys offline
+87	deleted crate	sylphx-keel-anim-0.1.6097 is gone from crates.io (download answers 404), and 21 more
+133	deleted crate	fluidattacks-designs-0.14.0 is gone from crates.io (download answers 404), and 1 more
+135	deleted crate	cli-commands-3.7.1 is gone from crates.io (download answers 404)
+140	deleted crate	twixter-0.2.0 is gone from crates.io (download answers 404)
+156	deleted crate	konomanoasa-tree-sitter-diagnostic-sh-0.8.1 is gone from crates.io (download answers 404), and 1 more
+157	manifest rejected	bit-set-0.2.0: dependency (bit-vec) specified without providing a local path, Git repository, version, or workspace dependency to use
+159	deleted crate	desk-exec-1.0.2 is gone from crates.io (download answers 404)
+212	deleted crate	car-ast-0.60.0 is gone from crates.io (download answers 404), and 13 more
+228	deleted crate	desk-exec-1.0.2 is gone from crates.io (download answers 404), and 1 more
+231	deleted crate	dlens-0.4.0 is gone from crates.io (download answers 404)
+242	manifest rejected	catenary-backend 0.1.1 needs a package named service that the locked sources do not contain
+252	deleted crate	statac-avif-sys-0.1.1 is gone from crates.io (download answers 404), and 1 more
+277	manifest rejected	blaze-core-0.2.16: `artifact = …` requires `-Z bindeps` (blaze-rust-bridge)
+279	planner limitation	blazen-cabi 0.5.4 has only cdylib and staticlib targets, which the planner does not handle yet
+324	deleted crate	maplibre-native-next-harfrust-0.15.0 is gone from crates.io (download answers 404), and 2 more
+338	deleted crate	softseco-confidential-transfers-3.0.0 is gone from crates.io (download answers 404)
+345	deleted crate	matrixpost-core-0.4.0 is gone from crates.io (download answers 404), and 1 more
+354	deleted crate	rxer-0.2.0 is gone from crates.io (download answers 404)
+376	rustc too old	nil-core 0.8.5 and its sibling crates require rustc 1.101, the toolchain is 1.99.1
+379	deleted crate	yao-0.1.4 is gone from crates.io (download answers 404)
+409	deleted crate	cli-debugger-1.0.1 is gone from crates.io (download answers 404), and 1 more
+421	deleted crate	near-lan-0.1.1 is gone from crates.io (download answers 404)
+423	manifest rejected	lnpbp_nodes-0.8.0-rc.1: `artifact = …` requires `-Z bindeps` (bp_node)
+430	planner limitation	ergo-lib-jni 0.28.0 has only cdylib and staticlib targets, which the planner does not handle yet
+506	deleted crate	trace-index-0.3.3 is gone from crates.io (download answers 404)
+545	deleted crate	hs-predict-0.5.2 is gone from crates.io (download answers 404), and 1 more
+561	deleted crate	zontologize-1.1.0 is gone from crates.io (download answers 404)
+576	manifest rejected	bit-set-0.2.0: dependency (bit-vec) specified without providing a local path, Git repository, version, or workspace dependency to use
+620	rustc too old	fastmcp-client@0.13.0 requires a newer rustc than the toolchain's
+621	rustc too old	fastmcp-console@0.13.0 requires a newer rustc than the toolchain's
+641	deleted crate	fluidattacks-gitlab-sdk-rs-0.5.0 is gone from crates.io (download answers 404), and 1 more
+673	deleted crate	zsuite-agent-0.2.0 is gone from crates.io (download answers 404), and 2 more
+713	alternate registry	terraphim-markdown-parser is only served by another registry (https://git.terraphim.cloud/api/packages/terraphim/cargo/)
+747	rustc too old	nil-core 0.8.5 and its sibling crates require rustc 1.101, the toolchain is 1.99.1
+811	manifest rejected	rust-pkg-gen-1.2.0: `artifact = …` requires `-Z bindeps` (cargo-local-registry)
+820	alternate registry	gopenpgp-sys is only served by another registry (https://rust-registry.proton.me/index/)
+827	alternate registry	gopenpgp-sys is only served by another registry (https://rust-registry.proton.me/index/)
+844	deleted crate	pocky-0.5.2 is gone from crates.io (download answers 404)
+902	deleted crate	konomanoasa-shellsmith-0.5.0 is gone from crates.io (download answers 404)
+921	deleted crate	leankg-0.28.0 is gone from crates.io (download answers 404)
+925	deleted crate	lemma-cli-0.8.15 is gone from crates.io (download answers 404)
+946	manifest rejected	lnpbp-cli-0.8.0-rc.1: `artifact = …` requires `-Z bindeps` (bp-cli)
+997	manifest rejected	mirams-0.2.0: `artifact = …` requires `-Z bindeps` (dioxus-cli)
+1030	alternate registry	terraphim-markdown-parser is only served by another registry (https://git.terraphim.cloud/api/packages/terraphim/cargo/)
+1031	deleted crate	sylphx-keel-anim-0.1.6166 is gone from crates.io (download answers 404), and 28 more
+1079	deleted crate	zsuite-agent-0.2.0 is gone from crates.io (download answers 404), and 2 more
+1155	deleted crate	qrow-1.1.1 is gone from crates.io (download answers 404)
+1243	planner limitation	stackmate 0.8.0 has only cdylib and staticlib targets, which the planner does not handle yet
+1362	planner limitation	solpipe-keysigner 0.2.7 has only cdylib and staticlib targets, which the planner does not handle yet
+1428	deleted crate	sylphx-keel-anim-0.1.6166 is gone from crates.io (download answers 404), and 36 more
+1533	deleted crate	znote-1.2.0 is gone from crates.io (download answers 404), and 5 more

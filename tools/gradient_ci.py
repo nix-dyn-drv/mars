@@ -19,6 +19,13 @@ waits for it until it finishes or the deadline passes, and writes under --out:
                    built by the shard's own job and have no build of their own)
   build.log        the concatenation of logs/*.log
 
+Shards listed in shards/planner-skip.tsv (--skip-file; shard TAB class TAB reason) are not
+submitted: their planner, the import-from-derivation every shard starts with, is known to fail,
+and one failed import ends the whole evaluation for every other shard in it. They are not hidden:
+each is recorded as fail in status.tsv with a log that says "planner fails (skipped)", its class
+and its reason, so the status page and the PR comment show it red with the cause. Remove a line
+to build the shard again.
+
 pass: the shard's root build completed or came from a cache. fail: it failed, a dependency of it
 failed, it was aborted or skipped, or the attribute failed to evaluate (the message is its log).
 A shard the server still lists as queued or building at the deadline is cut, as is one the
@@ -240,12 +247,51 @@ def write_log(out, shard, text):
         f.write(text)
 
 
+def read_skips(path):
+    """{shard: (class, reason)} from the skip file; a missing file skips nothing."""
+    skips = {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.rstrip("\n")
+                if not line.strip() or line.startswith("#"):
+                    continue
+                shard, kind, reason = (line.split("\t") + ["", ""])[:3]
+                skips[shard.strip()] = (kind.strip() or "unclassified", reason.strip() or "no reason recorded")
+    except FileNotFoundError:
+        pass
+    return skips
+
+
+def record_skips(out, skipped, commit):
+    """A skipped shard is a failed shard with its cause as the log: never absent, never green."""
+    os.makedirs(os.path.join(out, "logs"), exist_ok=True)
+    for shard, (kind, reason) in skipped.items():
+        write_log(out, shard,
+                  f"# shard {shard}: planner fails (skipped): {kind}, commit {commit}\n"
+                  f"# not submitted: one failed planner import ends the evaluation for every shard in it\n"
+                  f"# listed in shards/planner-skip.tsv; remove the line to build the shard again\n"
+                  f"error: planner fails (skipped): {kind}: {reason}\n")
+    with open(os.path.join(out, "status.tsv"), "a") as f:
+        for shard in skipped:
+            f.write(f"{shard}\tfail\n")
+    with open(os.path.join(out, "build.log"), "a") as f:
+        for shard in skipped:
+            with open(os.path.join(out, "logs", f"{shard}.log")) as g:
+                f.write(g.read())
+    with open(os.path.join(out, "skipped.tsv"), "w") as f:
+        for shard, (kind, reason) in skipped.items():
+            f.write(f"{shard}\t{kind}\t{reason}\n")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--commit", required=True, help="the commit to evaluate")
     ap.add_argument("--evaluation", default="", help="re-attach to this evaluation instead of starting one")
     ap.add_argument("--deadline", type=float, required=True, help="epoch seconds; unfinished shards are cut then")
     ap.add_argument("--out", default=".")
+    ap.add_argument("--skip-file", default="shards/planner-skip.tsv",
+                    help="shards whose planner is known to fail: recorded as failed, not submitted")
     ap.add_argument("shards", nargs="+")
     args = ap.parse_args()
     url = os.environ.get("MARS_GRADIENT_URL", "")
@@ -257,6 +303,17 @@ def main():
     task = os.environ.get("MARS_GRADIENT_TASK", "") or "ci"
     shards = list(dict.fromkeys(args.shards))
     os.makedirs(args.out, exist_ok=True)
+    skips = read_skips(args.skip_file)
+    skipped = {s: skips[s] for s in shards if s in skips}
+    shards = [s for s in shards if s not in skips]
+    if skipped:
+        print(f"{len(skipped)} shard(s) not submitted, planner fails (skipped): " + " ".join(skipped))
+    if not shards:
+        for name in ("status.tsv", "cut.txt", "build.log", "evaluation.txt"):
+            open(os.path.join(args.out, name), "w").close()
+        record_skips(args.out, skipped, args.commit)
+        print(f"0 pass / {len(skipped)} fail / 0 cut")
+        return 0
     try:
         evaluation = args.evaluation or start(api, project, task, args.commit, shards)
     except ApiError as e:
@@ -271,7 +328,9 @@ def main():
     except ApiError as e:
         print(f"::error::lost the server while following the evaluation: {e}")
         return 1
-    print(f"{passes} pass / {fails} fail / {len(cut)} cut")
+    record_skips(args.out, skipped, args.commit)
+    print(f"{passes} pass / {fails + len(skipped)} fail / {len(cut)} cut"
+          + (f" ({len(skipped)} of the failures: planner fails (skipped))" if skipped else ""))
     return 0
 
 
