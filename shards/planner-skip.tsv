@@ -21,7 +21,7 @@
 15	planner limitation	theme-engine-ffi 0.10.0 has only cdylib and staticlib targets, which the planner does not handle yet
 16	deleted crate	ymw-0.0.1 is gone from crates.io (download answers 404)
 17	rustc too old	nil-core 0.8.5 and its sibling crates require rustc 1.101, the toolchain is 1.99.1
-18	deleted crate	Raf-rs-0.0.1 is gone from crates.io (download answers 404)
+18	manifest rejected	fontconfig-sys-2.11.1: library target names cannot contain hyphens: fontconfig-sys (and Raf-rs-0.0.1 is gone from crates.io)
 19	deleted crate	dlens-analysis-0.1.0 is gone from crates.io (download answers 404), and 10 more
 20	deleted crate	glassy-ui-0.1.1 is gone from crates.io (download answers 404), and 1 more
 21	deleted crate	gh-pr-comments-0.1.0 is gone from crates.io (download answers 404)
