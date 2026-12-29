@@ -9,9 +9,10 @@
 # cluster's store and the project's cache.
 #
 # Repository secrets (settings → secrets and variables → actions):
-#   MARS_WG_CONF_0    the wg-quick client config issued by the mars WireGuard gateway for the CI
-#                     (one peer carries one live session, hence one run at a time, see
-#                     `concurrency`)
+#   MARS_WG_CONF_<n>  the wg-quick client configs issued by the mars WireGuard gateway for the CI,
+#                     n = 0 .. MARS_WG_PEERS-1 (one peer carries one live session, so a run takes
+#                     the peer of its slot and runs on different slots build side by side, see
+#                     the `build` job's `concurrency`)
 #   MARS_NSH_JWT      a Slurm JWT for slurmrestd (scontrol token username=<user> lifespan=...):
 #                     the job lists the workers through it to pick a login for the port forward
 #   MARS_NSH_SSH_KEY  the private key the workers' sshd (port 2222) accepts
@@ -25,6 +26,8 @@
 #   MARS_SLURM_API_HOST  the restapi load balancer's DNS name (internal, inside the tunnel); the
 #                        secret of the same name wins when set, so the name stays out of logs
 #   MARS_NSH_SSH_USER    the user of the workers' port-2222 login (default nsh)
+#   MARS_WG_PEERS        how many of the MARS_WG_CONF_<n> peers the runs share (default 4, at
+#                        most the number of configs set): that many runs build at the same time
 #   MARS_GRADIENT_PROJECT, MARS_GRADIENT_TASK  the server's project and the task its evaluations
 #                        run under (default mars, ci); the run's shard list replaces the task's
 #                        wildcard for each evaluation
@@ -106,14 +109,8 @@ on:
       - tools/**
       - .github/workflows/build.yml
 
-# One run at a time across the whole repository, not per ref: the CI holds one WireGuard peer
-# (MARS_WG_CONF_0), and the gateway routes a peer's replies to a single endpoint, so two
-# concurrent runs (a PR run next to a manual dispatch, say) reset each other's port forward.
-# Later runs queue; GitHub keeps one pending run per group. The server runs the evaluations one
-# after the other anyway.
-concurrency:
-  group: build-cluster
-  cancel-in-progress: false
+# Runs are not serialized as a whole: see the `build` job's `concurrency` (one run per WireGuard
+# peer) and the `site` job's (one page deployment at a time).
 
 permissions:
   contents: read
@@ -127,8 +124,11 @@ jobs:
       mode: ${{ steps.plan.outputs.mode }}
       origin: ${{ steps.plan.outputs.origin }}
       hop: ${{ steps.plan.outputs.hop }}
+      slot: ${{ steps.plan.outputs.slot }}
     env:
       EVENT: ${{ github.event_name }}
+      RUN_NUMBER: ${{ github.run_number }}
+      WG_PEERS: ${{ vars.MARS_WG_PEERS || '4' }}
       CONTINUES: ${{ inputs.continues }}
       ORIGIN: ${{ inputs.origin }}
       SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
@@ -202,6 +202,8 @@ jobs:
           case "$origin" in all|pr|changed) ;; *) origin=list ;; esac
           echo "origin=$origin" >> "$GITHUB_OUTPUT"
           echo "hop=$(( $(wc -w <<<"$CONTINUES") + 1 ))" >> "$GITHUB_OUTPUT"
+          # the WireGuard peer this run's build job takes (see its `concurrency`)
+          echo "slot=$(( RUN_NUMBER % WG_PEERS ))" >> "$GITHUB_OUTPUT"
           # only shards that exist (a dispatch may name any)
           shards=$(for s in $list; do [ -d "shards/$s" ] && echo "$s"; done | tr '\n' ' ' | sed 's/ $//')
           echo "shards=$shards" >> "$GITHUB_OUTPUT"
@@ -211,6 +213,14 @@ jobs:
   build:
     needs: plan
     if: needs.plan.outputs.count != '0'
+    # One build job per WireGuard peer: the gateway routes a peer's replies to a single endpoint,
+    # so two jobs on one peer reset each other's port forward. The run number picks the slot, a
+    # job waits only for a job on the same slot (GitHub keeps one pending job per group), and
+    # runs on different slots build at the same time: the server evaluates and builds them side
+    # by side and shares what they have in common.
+    concurrency:
+      group: build-cluster-peer-${{ needs.plan.outputs.slot }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
@@ -229,7 +239,8 @@ jobs:
 
       - name: Reach the build service
         env:
-          WG_CONF: ${{ secrets.MARS_WG_CONF_0 }}
+          WG_CONF: ${{ secrets[format('MARS_WG_CONF_{0}', needs.plan.outputs.slot)] }}
+          WG_SLOT: ${{ needs.plan.outputs.slot }}
           NSH_JWT: ${{ secrets.MARS_NSH_JWT }}
           NSH_SSH_KEY: ${{ secrets.MARS_NSH_SSH_KEY }}
           NSH_SSH_USER: ${{ vars.MARS_NSH_SSH_USER || 'nsh' }}
@@ -241,7 +252,7 @@ jobs:
             echo "MARS_GRADIENT_URL=$GRADIENT_URL" >> "$GITHUB_ENV"
             echo "the build service is reached directly"; exit 0
           fi
-          [ -n "$WG_CONF" ] || { echo "::error::MARS_WG_CONF_0 is not set"; exit 1; }
+          [ -n "$WG_CONF" ] || { echo "::error::MARS_WG_CONF_$WG_SLOT is not set"; exit 1; }
           [ -n "$GRADIENT_HOP" ] || { echo "::error::MARS_GRADIENT_HOP is not set"; exit 1; }
           sudo apt-get update -qq && sudo apt-get install -y -qq wireguard-tools >/dev/null
           printf '%s\n' "$WG_CONF" | sudo install -m 600 /dev/stdin /etc/wireguard/wg0.conf
@@ -448,6 +459,11 @@ jobs:
     # The page is a full build of main, every hop of its chain republishes it with everything built
     # so far; a dispatch of some shards or of a branch leaves it alone.
     if: always() && needs.plan.outputs.origin == 'all' && github.ref == 'refs/heads/main'
+    # Runs of main overlap now, so deployments take turns, and a run whose commit is no longer
+    # the tip of main leaves the page to the newer run (the first step).
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -464,11 +480,23 @@ jobs:
       # names the published logs and verdicts must never carry (the page is public): the cluster endpoints
       SCRUB_WORDS: ${{ secrets.MARS_SLURM_API_HOST || vars.MARS_SLURM_API_HOST }} ${{ vars.MARS_NIKS3_URL }} ${{ secrets.MARS_GRADIENT_URL }} ${{ secrets.MARS_GRADIENT_HOP }}
     steps:
+      - id: tip
+        run: |
+          tip=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha 2>/dev/null || true)
+          if [ -n "$tip" ] && [ "$tip" != "$COMMIT" ]; then
+            echo "main moved on from $COMMIT (now $tip): the newer run publishes the page" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v5
+        if: steps.tip.outputs.current == 'true'
         with:
           ref: ${{ inputs.commit }}
 
       - name: Collect the chain's shard results
+        if: steps.tip.outputs.current == 'true'
         run: |
           set -euo pipefail
           shopt -s nullglob
@@ -489,11 +517,15 @@ jobs:
           echo "$(cat results/*/status.tsv 2>/dev/null | wc -l) shard result(s), $n log(s) scrubbed and trimmed"
 
       - name: Generate the page
+        if: steps.tip.outputs.current == 'true'
         run: python3 tools/gen-site.py --results results --run "$RUN_ID" --commit "$COMMIT" --out _site
 
       - uses: actions/configure-pages@v5
+        if: steps.tip.outputs.current == 'true'
       - uses: actions/upload-pages-artifact@v4
+        if: steps.tip.outputs.current == 'true'
         with:
           path: _site
       - id: deploy
+        if: steps.tip.outputs.current == 'true'
         uses: actions/deploy-pages@v4
