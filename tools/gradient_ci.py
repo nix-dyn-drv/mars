@@ -75,7 +75,9 @@ class Api:
         if body is not None:
             data = json.dumps(body).encode()
             headers["Content-Type"] = "application/json"
-        if self.key and (method != "GET" or not text):
+        # reads go out anonymously: the project is public, and the server refuses a project key
+        # on the task listings (it answers 403 where the same request without a key gets 200)
+        if self.key and method != "GET":
             headers["Authorization"] = f"Bearer {self.key}"
         req = urllib.request.Request(self.base + path + (f"?{query}" if query else ""),
                                      data=data, headers=headers, method=method)

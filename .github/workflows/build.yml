@@ -308,8 +308,9 @@ jobs:
         if: always()
         env:
           SHARDS: ${{ needs.plan.outputs.shards }}
-          MARS_GRADIENT_API_KEY: ${{ secrets.MARS_GRADIENT_API_KEY }}
         run: |
+          # No key here: the project is public, and the server refuses a project key on the task
+          # listings this reads.
           # The server's verdicts for the run's shards at the commit (see the header): determinism.tsv
           # and determinism/<shard>.json next to status.tsv. Soft: an unreachable server writes
           # "error", and nothing here fails the job.
