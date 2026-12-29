@@ -8202,7 +8202,6 @@ dependencies = [
  "hs-bindgen-traits",
  "hs-bindgen-types",
  "hs-pack",
- "hs-predict",
  "hs-rust-learn",
  "hs100api",
  "hs256-bin",
@@ -27082,10 +27081,8 @@ dependencies = [
  "loaned",
  "lob",
  "lobatto",
- "lobatto-fft",
  "lobatto-grid",
  "lobatto-lowrank",
- "lobatto-spectral",
  "lobby",
  "lobby-queue",
  "lobo_adapters",
@@ -30627,7 +30624,6 @@ dependencies = [
  "maplibre-build-tools",
  "maplibre-gl-js",
  "maplibre-ir",
- "maplibre-native-next-harfrust",
  "maplike 0.16.0",
  "maplike_derive 0.16.0",
  "maplit 1.0.2",
@@ -32404,10 +32400,7 @@ dependencies = [
  "mech-wasm",
  "mecha",
  "mecha-manifest",
- "mecha10-api-types",
  "mecha10-binary-naming",
- "mecha10-job-validation",
- "mecha10-log-util",
  "mecha10-macros",
  "mecha10-node-kind",
  "mecha10-retry",
@@ -36096,7 +36089,6 @@ dependencies = [
  "mln-rs-conversion",
  "mln-rs-csscolorparser",
  "mln-rs-earcut",
- "mln-rs-earcut-test-fixtures",
  "mln-rs-feature",
  "mln-rs-geojson",
  "mln-rs-geojson-vt",
@@ -36108,14 +36100,12 @@ dependencies = [
  "mln-rs-maplibre-native-base",
  "mln-rs-math",
  "mln-rs-nunicode",
- "mln-rs-pixelmatch",
  "mln-rs-platform-default-image",
  "mln-rs-pmtiles",
  "mln-rs-polylabel",
  "mln-rs-protozero",
  "mln-rs-rapidjson",
  "mln-rs-shelf-pack",
- "mln-rs-style-codegen",
  "mln-rs-style-types",
  "mln-rs-supercluster",
  "mln-rs-text",
@@ -77749,20 +77739,6 @@ name = "chem"
 version = "0.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1e169058500c632407625440e64acfcd4040d60868f79629795a89258d49693c"
-
-[[package]]
-name = "chem-name-resolver"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65d2cd3bb405d212ab5871cd5e2c167c3603037cbf1cf67c55726321caf9668a"
-dependencies = [
- "phf 0.11.3",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "unicode-segmentation 1.13.3",
- "winnow 0.6.26",
-]
 
 [[package]]
 name = "chematic-core"
@@ -206021,19 +205997,6 @@ name = "hs-pack"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "12f328cb0767b917d1bb64a3e5a1d29915b3030a2e861cbd282b42f02623a765"
-
-[[package]]
-name = "hs-predict"
-version = "0.5.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "261bcd0ccb4563dd93213685c9b8d423b81e31e37b876393164ee019d68fa14b"
-dependencies = [
- "chem-name-resolver",
- "futures 0.3.34",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
-]
 
 [[package]]
 name = "hs-rust-learn"
@@ -414075,19 +414038,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "lobatto-fft"
-version = "0.5.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f1545c16288fea3231783f78ba8d2edcc06a6d6fc2c3ac5e3f2567f1724bde2"
-dependencies = [
- "lobatto",
- "lobatto-grid",
- "nalgebra 0.34.2",
- "rayon 1.12.0",
- "rustfft 6.4.1",
-]
-
-[[package]]
 name = "lobatto-grid"
 version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -414105,18 +414055,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2ba6a5de40e4a3670765077a2b40e408b68072c8a3acc693a46e495b5f24e081"
 dependencies = [
  "faer 0.24.4",
- "lobatto-grid",
- "nalgebra 0.34.2",
- "rayon 1.12.0",
-]
-
-[[package]]
-name = "lobatto-spectral"
-version = "0.2.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fd0840767a87ddb35490fd723af5a443ce3986f6e0fd149f28603abd1b866c20"
-dependencies = [
- "lobatto",
  "lobatto-grid",
  "nalgebra 0.34.2",
  "rayon 1.12.0",
@@ -452684,19 +452622,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "maplibre-native-next-harfrust"
-version = "0.15.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ddd16a6a9fce21a1ab7e972935d98b85a67748c6108ad56a6c13652293f057dc"
-dependencies = [
- "bitflags 2.13.2",
- "bytemuck",
- "read-fonts 0.46.0",
- "smallvec 1.16.5",
- "yoke 0.8.4",
-]
-
-[[package]]
 name = "maplike"
 version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -471128,44 +471053,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "mecha10-api-types"
-version = "4.2.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5bd5c41fba903b1a590bdc34ea265f2870b88ec8cf96dd2ab2e119eba75da919"
-dependencies = [
- "chrono 0.4.45",
- "serde 1.0.229",
- "workspace-hack",
-]
-
-[[package]]
 name = "mecha10-binary-naming"
 version = "4.2.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3fa58435f92c5259a6799dbf2eaf682e2c781df8981f05cdb5fc1db4736c9ef1"
 dependencies = [
  "anyhow",
- "workspace-hack",
-]
-
-[[package]]
-name = "mecha10-job-validation"
-version = "4.2.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "135171a3244ef2c6ff31e58cc20e5d06f5ce615b4af52c798d669cae568ce2e9"
-dependencies = [
- "schemars 1.2.3",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "workspace-hack",
-]
-
-[[package]]
-name = "mecha10-log-util"
-version = "4.2.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f9bab4be166fe147e9bbfd73ccb69f7d750d21825a00fec7d76fc3b4f5ad2ee4"
-dependencies = [
  "workspace-hack",
 ]
 
@@ -510112,12 +510005,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "mln-rs-earcut-test-fixtures"
-version = "0.0.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1ecb3c693642b928591549dedb1977168829fca2da2b0d84dc7143d57f811479"
-
-[[package]]
 name = "mln-rs-feature"
 version = "0.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -510215,12 +510102,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9e7ff32eae141e1c9fe2daa334190ed651c59929608c79006ec0a7797d14327b"
 
 [[package]]
-name = "mln-rs-pixelmatch"
-version = "0.0.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "21e97601ebfa1c2abfce7b07184008e56dac4a2022b267fe4109756a38463a15"
-
-[[package]]
 name = "mln-rs-platform-default-image"
 version = "0.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -510265,16 +510146,6 @@ name = "mln-rs-shelf-pack"
 version = "0.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "186cbf5844ab1db16845622f46648073ad13248ceb2face2dc63c7feb7584a0d"
-
-[[package]]
-name = "mln-rs-style-codegen"
-version = "0.0.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3196f1f2380ae0824c0950fb6e4ca30a9477bc730a5db4bb7acee52024e9a7b3"
-dependencies = [
- "mln-rs-csscolorparser",
- "serde_json 1.0.154",
-]
 
 [[package]]
 name = "mln-rs-style-types"

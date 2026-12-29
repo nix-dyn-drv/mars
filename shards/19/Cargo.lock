@@ -964,8 +964,6 @@ dependencies = [
  "dk-core",
  "dkdc-db-cli",
  "dkdc-db-server",
- "dlens-db",
- "dlens-services",
  "dlink-wm",
  "dlq",
  "docbox-database",
@@ -1982,9 +1980,6 @@ dependencies = [
  "matrix-bridge-qq",
  "matrix-runtime",
  "matrix-send",
- "matrixpost-cli",
- "matrixpost-core",
- "matrixpostd",
  "matryoshka-search",
  "mbinary",
  "mbr-core",
@@ -2009,7 +2004,6 @@ dependencies = [
  "meathook-rs",
  "mecha-graph-core",
  "mecha-graph-mcp",
- "mecha10-api",
  "media_info",
  "media_organizer",
  "megalib",
@@ -101907,97 +101901,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8cece8c39163cca011d2b8e425f2f6952ad7eae6968a84c5d085a2612286c57a"
 dependencies = [
  "which 7.0.3",
-]
-
-[[package]]
-name = "dlens-analysis"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "761cb8d08b4d2d8f5cf9621937ef49a15cde50aa2ba0f88e48fbefe8ba93cc02"
-dependencies = [
- "dlens-domain",
- "serde 1.0.229",
- "serde_json",
- "sqlparser 0.63.0",
- "tracing",
-]
-
-[[package]]
-name = "dlens-config"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0cbb95914d31cf6443b0000c7f5a99d554eec77a0fdc4bd2ecce912366e82a78"
-dependencies = [
- "dlens-domain",
- "serde 1.0.229",
- "serde_json",
-]
-
-[[package]]
-name = "dlens-db"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5de162e81abf97844279aa6cea82509f6bff73346b85532ce4990d012b5dd32"
-dependencies = [
- "chrono",
- "dlens-config",
- "dlens-domain",
- "serde 1.0.229",
- "serde_json",
- "sqlx 0.8.6",
- "thiserror 2.0.21",
- "tracing",
- "uuid 1.29.1",
-]
-
-[[package]]
-name = "dlens-domain"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d2890b989409da3500dd95bb76a539e4463a25c19e47ec3166d6241d4e81fd7"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "fernet",
- "serde 1.0.229",
- "serde_json",
- "thiserror 2.0.21",
- "uuid 1.29.1",
-]
-
-[[package]]
-name = "dlens-llm"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "905641b1710102ec4cc4ba54e0521daae6a78e558892a6e84106394321629282"
-dependencies = [
- "async-trait",
- "dlens-domain",
- "reqwest 0.12.28",
- "serde_json",
- "tokio 1.54.1",
- "tracing",
-]
-
-[[package]]
-name = "dlens-services"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "03864d0f185b617049ea28321f3847b31a673438bdd7a9acbbc746aff52c5e00"
-dependencies = [
- "async-trait",
- "chrono",
- "dlens-analysis",
- "dlens-config",
- "dlens-db",
- "dlens-domain",
- "dlens-llm",
- "serde 1.0.229",
- "serde_json",
- "sqlx 0.8.6",
- "tokio 1.54.1",
- "tracing",
- "uuid 1.29.1",
 ]
 
 [[package]]
@@ -203929,52 +203832,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "matrixpost-cli"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff936010a055f6b89c9377525ad9f70fb97a3eda4c657cf05e65ede74050ea07"
-dependencies = [
- "chrono",
- "clap 4.6.7",
- "matrixpost-core",
- "serde 1.0.229",
- "serde_json",
- "url 2.5.8",
-]
-
-[[package]]
-name = "matrixpost-core"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f0e9d1e8e752cef7e3d4f3f0dbcb63ec8e87738e990f16411558b40c2307ae9e"
-dependencies = [
- "chrono",
- "rand 0.9.5",
- "rusqlite",
- "serde 1.0.229",
- "serde_json",
- "thiserror 2.0.21",
- "ureq 2.12.1",
- "url 2.5.8",
-]
-
-[[package]]
-name = "matrixpostd"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ceed60d754e4cc4529a1ca45ea97b502562974b421f05df25a8deff4dd7bba14"
-dependencies = [
- "axum 0.8.9",
- "chrono",
- "clap 4.6.7",
- "matrixpost-core",
- "serde 1.0.229",
- "serde_json",
- "tokio 1.54.1",
- "toml 0.8.23",
-]
-
-[[package]]
 name = "matroska"
 version = "0.30.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -205330,104 +205187,6 @@ dependencies = [
  "chrono",
  "mecha-graph-core",
  "serde_json",
-]
-
-[[package]]
-name = "mecha10-api"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1b0c3fb354a2d5239cbc4c8b0a529b6f524fc31a52bbbd2b78c0cfabd1a36289"
-dependencies = [
- "anyhow",
- "axum 0.7.9",
- "chrono",
- "futures 0.3.34",
- "hdrhistogram",
- "hex 0.4.3",
- "hmac 0.13.0",
- "jsonschema 0.49.9",
- "mecha10-api-types",
- "mecha10-robot-config",
- "redis 0.27.6",
- "reqwest 0.12.28",
- "serde 1.0.229",
- "serde_json",
- "sha2 0.11.1",
- "sqlx 0.8.6",
- "tokio 1.54.1",
- "tower-http 0.7.1",
- "tracing",
- "tracing-subscriber 0.3.23",
- "uuid 1.29.1",
-]
-
-[[package]]
-name = "mecha10-api-types"
-version = "0.6.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3f5dbd7838ff071cf65199e22f50dcc39e7a34b2a9d50cdd0bb70119a9abe196"
-dependencies = [
- "chrono",
- "serde 1.0.229",
-]
-
-[[package]]
-name = "mecha10-core"
-version = "0.6.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "74e32dd706530f2cd18d42bd32fb862ce7843e0e1fac0cf08f1087f213cc5e77"
-dependencies = [
- "anyhow",
- "async-trait",
- "base64 0.23.1",
- "ciborium",
- "dirs 6.0.0",
- "futures 0.3.34",
- "glob",
- "globset",
- "nix 0.31.3",
- "notify 8.2.2",
- "once_cell",
- "redis 0.27.6",
- "regex 1.13.1",
- "reqwest 0.12.28",
- "schemars 1.2.3",
- "serde 1.0.229",
- "serde_json",
- "serde_yaml 0.9.34+deprecated",
- "thiserror 2.0.21",
- "tokio 1.54.1",
- "toml 1.2.1+spec-1.1.0",
- "tracing",
- "tracing-subscriber 0.3.23",
- "uuid 1.29.1",
-]
-
-[[package]]
-name = "mecha10-log-util"
-version = "0.6.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "51597fbb41fa1dd3bac4531ca845f547f60b27e1d113d2c5edd2b346e66273ec"
-
-[[package]]
-name = "mecha10-robot-config"
-version = "0.6.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "19fdca92496ac81bbbd444eb7ef46cfed08977654bacdbea14e1efdc28656fff"
-dependencies = [
- "chrono",
- "flate2 1.1.11",
- "mecha10-core",
- "mecha10-log-util",
- "reqwest 0.12.28",
- "serde 1.0.229",
- "serde_json",
- "tar",
- "tempfile",
- "thiserror 2.0.21",
- "tokio 1.54.1",
- "tracing",
- "urlencoding 2.1.3",
 ]
 
 [[package]]

@@ -12350,10 +12350,6 @@ dependencies = [
  "zenzop",
  "zephyr-follower",
  "zephyrus",
- "zer-blocking",
- "zer-cluster",
- "zer-compare",
- "zer-compute",
  "zermelo-cli",
  "zero-bounce-india",
  "zerobounce",
@@ -12560,7 +12556,6 @@ dependencies = [
  "zstash",
  "zstdx-cli",
  "zsui",
- "zsuite-veil",
  "ztcli",
  "ztee",
  "ztl",
@@ -286277,22 +286272,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "rphonetic"
-version = "3.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a5908062cb5f4bef7e5b4492ec0704f04d65914a876a854096f64fe4fb2bc270"
-dependencies = [
- "document-features",
- "either",
- "enum-iterator 2.3.0",
- "lazy_static 1.5.1",
- "nom 8.0.0",
- "regex 1.13.1",
- "serde 1.0.229",
- "thiserror 2.0.21",
-]
-
-[[package]]
 name = "rpi-agent"
 version = "0.21.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -499191,85 +499170,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "zer-blocking"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f27a18d023bc00178cbdd62289e7ea3ec09b2a34dde866c8cd650afd7ddadc85"
-dependencies = [
- "any_ascii 0.3.3",
- "rayon 1.12.0",
- "rphonetic",
- "serde 1.0.229",
- "thiserror 2.0.21",
- "unicode-normalization",
- "zer-core",
-]
-
-[[package]]
-name = "zer-cluster"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7396ac972306f2d95d07fb6254cdc6ddd690dd4d83fd4e889aba2bd82bd8df7f"
-dependencies = [
- "petgraph 0.6.5",
- "rusqlite",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tracing",
- "zer-core",
-]
-
-[[package]]
-name = "zer-compare"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c6d78806513565812cc88e4f6c2c35f70f85fb896e53009e84672891a082d85d"
-dependencies = [
- "edit-distance",
- "rayon 1.12.0",
- "rphonetic",
- "serde 1.0.229",
- "strsim 0.11.1",
- "thiserror 2.0.21",
- "tracing",
- "unicode-normalization",
- "zer-core",
-]
-
-[[package]]
-name = "zer-compute"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1a3036eca48de2794ec75d31208570110bf2f5b39d4bd4c5cf29c23aa0cb3988"
-dependencies = [
- "bytemuck",
- "serde 1.0.229",
- "thiserror 2.0.21",
- "tracing",
- "zer-compare",
- "zer-core",
- "zer-prof",
-]
-
-[[package]]
-name = "zer-core"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "93bfff0b17134cdb2c8d85e681df3b7a01542bd0bfef00b759d62108d11063a2"
-dependencies = [
- "ahash 0.8.12",
- "serde 1.0.229",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "zer-prof"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f143eb2cc52bab9e3d25369f9a636ede0749f8f89e2a0ad2b411f23472fe17a"
-
-[[package]]
 name = "zermelo-cli"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -504361,21 +504261,6 @@ dependencies = [
  "ttf-parser 0.25.1",
  "windows-sys 0.59.0",
  "winit 0.30.13",
-]
-
-[[package]]
-name = "zsuite-veil"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "206c1596b617769ba6555360f736469aaba48dd4bc125ccbde5c7c44dbbf97eb"
-dependencies = [
- "aho-corasick 1.1.5",
- "oxrdf 0.3.5",
- "oxrdfio",
- "regex 1.13.1",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "unicode-normalization",
 ]
 
 [[package]]

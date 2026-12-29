@@ -5971,24 +5971,10 @@ dependencies = [
  "capture-sidecar-launcher",
  "capy_kem",
  "capycrypt",
- "car-ast",
- "car-auth",
- "car-bundle",
- "car-commons",
  "car-context",
  "car-daemon-client",
- "car-eventlog",
- "car-feedback-core",
- "car-fleet",
- "car-health",
- "car-integrations",
- "car-policy",
- "car-procgraph",
  "car-proto",
- "car-registry",
  "car-secrets",
- "car-selfheal",
- "car-sync",
  "caravel-hal",
  "carbon-jito-protos",
  "carbon-review",
@@ -7425,7 +7411,6 @@ dependencies = [
  "cloudformatious",
  "cloudformatious-cli",
  "cloudfront_sign 0.4.1",
- "cloudiful-redactor",
  "cloudllm_dht",
  "cloudproof",
  "cloudproof_aesgcm",
@@ -17803,11 +17788,6 @@ dependencies = [
  "dlcns",
  "dldota",
  "dle-encoder",
- "dlens-analysis",
- "dlens-config",
- "dlens-domain",
- "dlens-llm",
- "dlens-rerank",
  "dlep",
  "dlep-core",
  "dlep-daemon",
@@ -39457,33 +39437,16 @@ dependencies = [
  "fluid-xenth",
  "fluid_attributes",
  "fluid_core",
- "fluidattacks-blends-domain",
- "fluidattacks-connection-manager-rs",
- "fluidattacks-connection-manager-rs-domain",
  "fluidattacks-core-auth",
- "fluidattacks-core-auth-domain",
- "fluidattacks-core-contextualizes",
- "fluidattacks-core-contextualizes-domain",
  "fluidattacks-core-git",
  "fluidattacks-core-git-domain",
  "fluidattacks-core-logging",
  "fluidattacks-core-logging-domain",
- "fluidattacks-core-resolves",
- "fluidattacks-core-resolves-domain",
  "fluidattacks-core-sarif",
- "fluidattacks-core-sarif-domain",
- "fluidattacks-core-semver",
- "fluidattacks-core-semver-domain",
  "fluidattacks-core-serializers",
  "fluidattacks-core-serializers-domain",
- "fluidattacks-database-core",
- "fluidattacks-database-core-domain",
- "fluidattacks-designs-domain",
- "fluidattacks-etl-utils-rs 0.8.0",
- "fluidattacks-etl-utils-rs-domain 0.3.0",
- "fluidattacks-gitlab-sdk-rs-domain",
- "fluidattacks-snowflake-client",
- "fluidattacks-snowflake-client-domain",
+ "fluidattacks-etl-utils-rs",
+ "fluidattacks-etl-utils-rs-domain",
  "fluidattacks-tracks",
  "fluidattacks-tracks-domain",
  "fluidaudio-rs",
@@ -247953,103 +247916,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "car-accounts"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "914c4d3ec765ab469f718937a86642b1ed1a3d06a3c3c83afb149fc3da560c17"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tracing",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-ast"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e50d4e81cab622fcd31e09067472c0d48fe285acdb562e397eb73dbb747d158"
-dependencies = [
- "ignore 0.4.34",
- "serde 1.0.229",
- "tracing",
- "tree-sitter 0.26.13",
- "tree-sitter-bash",
- "tree-sitter-c 0.24.2",
- "tree-sitter-c-sharp",
- "tree-sitter-cpp",
- "tree-sitter-css",
- "tree-sitter-dart 0.1.0",
- "tree-sitter-elixir",
- "tree-sitter-go 0.25.0",
- "tree-sitter-haskell 0.23.1",
- "tree-sitter-html",
- "tree-sitter-java",
- "tree-sitter-javascript",
- "tree-sitter-json 0.24.8",
- "tree-sitter-kotlin-ng",
- "tree-sitter-lua",
- "tree-sitter-php 0.24.2",
- "tree-sitter-python",
- "tree-sitter-r",
- "tree-sitter-ruby",
- "tree-sitter-rust 0.24.2",
- "tree-sitter-scala 0.25.1",
- "tree-sitter-swift 0.7.4",
- "tree-sitter-typescript",
- "tree-sitter-zig",
-]
-
-[[package]]
-name = "car-auth"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7da3556a01b179fcee5b90523358c83cfef567df63bc097745d4c3624bfb2cad"
-dependencies = [
- "base64 0.22.1",
- "car-context",
- "car-home",
- "car-secrets",
- "libc 0.2.191",
- "reqwest 0.12.28",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.10.9",
- "tokio 1.54.1",
- "uuid 1.29.1",
-]
-
-[[package]]
-name = "car-bundle"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a76196ab753fa5b16e13c89ca346248376ef512b96c708f455c7eedce47864d8"
-dependencies = [
- "base64 0.22.1",
- "car-context",
- "chrono 0.4.45",
- "ed25519-dalek 2.2.0",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "toml 0.8.23",
-]
-
-[[package]]
-name = "car-commons"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f7f95b6ac02b5f8274a93dba1e8aa2aeea9ad09a0133ca0a19374cebb002634"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.10.9",
- "thiserror 2.0.21",
-]
-
-[[package]]
 name = "car-context"
 version = "0.60.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -248085,72 +247951,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "car-eventlog"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f698e559c2b6c58f6f998053d39bfc6ff79389f89b7705b420eca81e110f855d"
-dependencies = [
- "car-ir",
- "car-secrets",
- "chrono 0.4.45",
- "schemars 0.8.22",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.10.9",
- "tracing",
- "uuid 1.29.1",
-]
-
-[[package]]
-name = "car-feedback-core"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c2aecff88938ec69403ac51ab12f01a573d171b3b6c653330a0638725753592b"
-dependencies = [
- "car-home",
- "car-winenv",
- "regex 1.13.1",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.10.9",
- "uuid 1.29.1",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-fleet"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4e8f888905e79633a8f5a16d433ccae86635a87cd6dd4f4d18cacc405178b287"
-dependencies = [
- "async-trait",
- "car-commons",
- "car-winenv",
- "futures 0.3.34",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tokio 1.54.1",
- "tracing",
-]
-
-[[package]]
-name = "car-health"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7523815eca4ceee32ce78468ee5bce660579b1204d243fa62666d7fa0fb769f2"
-dependencies = [
- "car-accounts",
- "car-secrets",
- "chrono 0.4.45",
- "reqwest 0.12.28",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tracing",
-]
-
-[[package]]
 name = "car-home"
 version = "0.60.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -248171,27 +247971,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "car-integrations"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "14180644cc1d5d09e58375e04cd1206639dcc90f1333a713153e6715d1b38345"
-dependencies = [
- "base64 0.22.1",
- "car-accounts",
- "car-secrets",
- "chrono 0.4.45",
- "dirs 6.0.0",
- "plist 1.10.3",
- "reqwest 0.12.28",
- "schemars 0.8.22",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tracing",
- "windows 0.54.0",
-]
-
-[[package]]
 name = "car-ir"
 version = "0.60.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -248203,48 +247982,6 @@ dependencies = [
  "serde_json 1.0.154",
  "thiserror 2.0.21",
  "uuid 1.29.1",
-]
-
-[[package]]
-name = "car-peers"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7443a1ca102e7b6a2eae459c62d5ca0f1872fa48b0c4a14ca9272acbe34be3ff"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tracing",
- "uuid 1.29.1",
-]
-
-[[package]]
-name = "car-policy"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e1efe0478e2d50a40dc1ae9c947c6e989e8837377c53bb5539f9b170cc71fe2e"
-dependencies = [
- "car-home",
- "car-ir",
- "car-secrets",
- "car-state",
- "car-verify",
- "chrono 0.4.45",
- "regex 1.13.1",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "toml 0.8.23",
-]
-
-[[package]]
-name = "car-procgraph"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0251cfb9d3e0b170962d6807aa7226b3e73d412dae04b065575af481a24e5615"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.10.9",
 ]
 
 [[package]]
@@ -248264,37 +248001,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "car-registry"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72a434a025306692e59510f8e8613e9dd9783445499edea5138f026841f2301f"
-dependencies = [
- "base64 0.22.1",
- "car-bundle",
- "car-context",
- "car-feedback-core",
- "car-home",
- "car-peers",
- "car-winenv",
- "chrono 0.4.45",
- "chrono-tz 0.10.4",
- "iana-time-zone",
- "landlock",
- "libc 0.2.191",
- "schemars 0.8.22",
- "semver 1.0.28",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "tokio 1.54.1",
- "toml 0.8.23",
- "tracing",
- "uuid 1.29.1",
- "windows 0.54.0",
-]
-
-[[package]]
 name = "car-secrets"
 version = "0.60.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -248311,70 +248017,6 @@ dependencies = [
  "thiserror 2.0.21",
  "tracing",
  "windows 0.54.0",
-]
-
-[[package]]
-name = "car-selfheal"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cba93ad1fdc7f8b7bf012e84a0d4a14f108e3c6badac01fc558bf5cb3cff32fc"
-dependencies = [
- "car-eventlog",
- "car-registry",
- "chrono 0.4.45",
- "regex 1.13.1",
- "serde 1.0.229",
- "sha2 0.10.9",
-]
-
-[[package]]
-name = "car-state"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "12e3c45b0350f511034a8eade279a85b2db6204151c59fa8a7f6ffa783a91cca"
-dependencies = [
- "car-ir",
- "chrono 0.4.45",
- "parking_lot 0.12.5",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "tokio 1.54.1",
- "tracing",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-sync"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9bd31cae9e4159c7b6cea2977a0d18c5b9bbb34ccc06bb1d1cd98d3968553922"
-dependencies = [
- "argon2 0.5.3",
- "base64 0.22.1",
- "car-inference-types",
- "car-secrets",
- "car-state",
- "chacha20poly1305 0.10.1",
- "ed25519-dalek 2.2.0",
- "hkdf 0.12.4",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.10.9",
- "tempfile 3.27.0",
- "uuid 1.29.1",
- "x25519-dalek 2.0.1",
- "zeroize",
-]
-
-[[package]]
-name = "car-verify"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e651f23e4e5116b0e1c451bc4eee023763d36113ceeb99b94c224a37f8efaa91"
-dependencies = [
- "car-ir",
- "serde 1.0.229",
- "serde_json 1.0.154",
 ]
 
 [[package]]
@@ -292423,29 +292065,6 @@ dependencies = [
  "rsa 0.9.10",
  "sha1 0.10.7",
  "thiserror 1.0.69",
-]
-
-[[package]]
-name = "cloudiful-redactor"
-version = "0.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "82345bad7232691775c8e7c2ed045aa344c346a0385a0b31d2b19814eff7a171"
-dependencies = [
- "aes-gcm-siv 0.11.1",
- "anyhow",
- "async-trait",
- "base64 0.22.1",
- "getrandom 0.4.3",
- "hex 0.4.3",
- "ipnet",
- "pbkdf2 0.13.0",
- "psl 2.1.248",
- "regex 1.13.1",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.11.1",
- "thiserror 2.0.21",
- "url 2.5.8",
 ]
 
 [[package]]
@@ -469086,72 +468705,6 @@ name = "dle-encoder"
 version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "27927a2d831baf515ed972dc403ec18ebccdc861227354fdf91b1bbe2d1be61b"
-
-[[package]]
-name = "dlens-analysis"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "761cb8d08b4d2d8f5cf9621937ef49a15cde50aa2ba0f88e48fbefe8ba93cc02"
-dependencies = [
- "dlens-domain",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sqlparser 0.63.0",
- "tracing",
-]
-
-[[package]]
-name = "dlens-config"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0cbb95914d31cf6443b0000c7f5a99d554eec77a0fdc4bd2ecce912366e82a78"
-dependencies = [
- "dlens-domain",
- "serde 1.0.229",
- "serde_json 1.0.154",
-]
-
-[[package]]
-name = "dlens-domain"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d2890b989409da3500dd95bb76a539e4463a25c19e47ec3166d6241d4e81fd7"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "fernet",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "uuid 1.29.1",
-]
-
-[[package]]
-name = "dlens-llm"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "905641b1710102ec4cc4ba54e0521daae6a78e558892a6e84106394321629282"
-dependencies = [
- "async-trait",
- "dlens-domain",
- "reqwest 0.12.28",
- "serde_json 1.0.154",
- "tokio 1.54.1",
- "tracing",
-]
-
-[[package]]
-name = "dlens-rerank"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4f415ba67ea5d48634bb7615c3fd603d8cabd7cc2e7ec5a34657da194f06b985"
-dependencies = [
- "dlens-domain",
- "ort",
- "thiserror 2.0.21",
- "tokenizers 0.21.4",
- "tracing",
-]
 
 [[package]]
 name = "dlep"
@@ -763381,39 +762934,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "fluidattacks-blends-domain"
-version = "0.38.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "82642600a389c01f0f338a8806afbb1aac13e757fd68f034b89737e6d17e4c3c"
-dependencies = [
- "once_cell 1.21.4",
- "regex-automata 0.4.18",
- "strum 0.28.0",
-]
-
-[[package]]
-name = "fluidattacks-connection-manager-rs"
-version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fb3d30a6298f513dc22e62bdc71ef410dfcd519ffaa0a1691c4f65fb3707437d"
-dependencies = [
- "fluidattacks-connection-manager-rs-domain",
- "fluidattacks-etl-utils-rs 0.4.0",
- "fluidattacks-etl-utils-rs-domain 0.1.6",
- "fluidattacks-snowflake-client",
-]
-
-[[package]]
-name = "fluidattacks-connection-manager-rs-domain"
-version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d42318af17aaa25b1140cf722e0f0e7bfc0cedd2b0563d7fbf7ef9105b9af650"
-dependencies = [
- "fluidattacks-database-core-domain",
- "fluidattacks-snowflake-client-domain",
-]
-
-[[package]]
 name = "fluidattacks-core-auth"
 version = "0.37.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -763433,30 +762953,6 @@ dependencies = [
  "url 2.5.8",
  "uuid 1.29.1",
 ]
-
-[[package]]
-name = "fluidattacks-core-auth-domain"
-version = "0.29.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eb6d565740d53f209b12fb61fe6ca7abbe60a30806f69d9b297864eef782ed5f"
-
-[[package]]
-name = "fluidattacks-core-contextualizes"
-version = "3.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b9f2ab962754e58356d02e9d61b5235767fca0e4ac83c2f41fbb7cf046c74a24"
-dependencies = [
- "fluidattacks-core-contextualizes-domain",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "unicode-normalization",
-]
-
-[[package]]
-name = "fluidattacks-core-contextualizes-domain"
-version = "3.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9006388417ea3334964dc79d17d2f6b1d5955750184541f6ac10d2442d553c7d"
 
 [[package]]
 name = "fluidattacks-core-git"
@@ -763526,55 +763022,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8598198fb8ff0cfabd96875ec9724ead4dd4049d1c4a44abc9c740f0cef89fd1"
 
 [[package]]
-name = "fluidattacks-core-resolves"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1561831012783a9897184dd0e535e43dfc0eca0cbefc933b88339b0f3cf032b2"
-dependencies = [
- "fluidattacks-core-resolves-domain",
-]
-
-[[package]]
-name = "fluidattacks-core-resolves-domain"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9b0f5ea19f1ce657be1d013a4b72b632c5e094f4636d0f05107ce132e6d95139"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
-]
-
-[[package]]
 name = "fluidattacks-core-sarif"
 version = "0.32.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4011304a358bc8e8f6c8d21479ec75a560da92b8938e05fabf1aca493a9327a2"
 dependencies = [
  "serde 1.0.229",
- "serde_json 1.0.154",
-]
-
-[[package]]
-name = "fluidattacks-core-sarif-domain"
-version = "0.29.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3463332d9834918a65dfe744af4391f7286d0368280a2df82abb97fb5ce1c092"
-
-[[package]]
-name = "fluidattacks-core-semver"
-version = "0.32.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e87e51e57782eeac9a81fdd2bc09288596ece4ebe96c38423eda81d26820869e"
-dependencies = [
- "fluidattacks-core-semver-domain",
-]
-
-[[package]]
-name = "fluidattacks-core-semver-domain"
-version = "0.32.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2cf9afa6974a7dfe7e5742936d274a5a51129474fc7b84429f5188884d151538"
-dependencies = [
  "serde_json 1.0.154",
 ]
 
@@ -763591,47 +763044,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "47451fe6faac81d98bac633b97765fde123b2e0ae56dad7def71ff5388536f0c"
 
 [[package]]
-name = "fluidattacks-database-core"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7bfd9763c0b3221d06129e98922ba2cfa3bcf2f43cff705e630e68de4bdf5612"
-dependencies = [
- "fluidattacks-database-core-domain",
-]
-
-[[package]]
-name = "fluidattacks-database-core-domain"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2361f997cb291832c65b16687dceb39814f76a1480367c572cd5046204e64e28"
-dependencies = [
- "chrono 0.4.45",
- "serde_json 1.0.154",
-]
-
-[[package]]
-name = "fluidattacks-designs-domain"
-version = "0.9.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "02364859d05b5f712b7bbe4c38b087f32c3f9b0bf864d84f53ff62b2224273c7"
-
-[[package]]
-name = "fluidattacks-etl-utils-rs"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a8caca9272af7d17d86aa33e54657bedf15cf8ceadcfd93883e6da36424227aa"
-dependencies = [
- "aws-config 1.13.0",
- "aws-sdk-s3 1.157.0",
- "fluidattacks-etl-utils-rs-domain 0.1.6",
- "reqwest 0.12.28",
- "serde_json 1.0.154",
- "tar",
- "tempfile 3.27.0",
- "tokio 1.54.1",
-]
-
-[[package]]
 name = "fluidattacks-etl-utils-rs"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -763640,7 +763052,7 @@ dependencies = [
  "aws-config 1.13.0",
  "aws-sdk-s3 1.157.0",
  "fluidattacks-core-logging",
- "fluidattacks-etl-utils-rs-domain 0.3.0",
+ "fluidattacks-etl-utils-rs-domain",
  "reqwest 0.12.28",
  "serde_json 1.0.154",
  "tar",
@@ -763651,55 +763063,12 @@ dependencies = [
 
 [[package]]
 name = "fluidattacks-etl-utils-rs-domain"
-version = "0.1.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff1c13518baca2f0b10380d0ecdc08bb32c493394f86a2db58aebf489d0d632f"
-dependencies = [
- "secrecy 0.10.3",
- "serde_json 1.0.154",
-]
-
-[[package]]
-name = "fluidattacks-etl-utils-rs-domain"
 version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2f2fafc7bb0ccf13098b8a6f7120691cded2d64efd9366b76a3cf3d42ad7702a"
 dependencies = [
  "secrecy 0.10.3",
  "serde_json 1.0.154",
-]
-
-[[package]]
-name = "fluidattacks-gitlab-sdk-rs-domain"
-version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c2bc5fc01694b8934a94c6dea27df2a70132c17146e8518a7ec1620ce7849049"
-dependencies = [
- "chrono 0.4.45",
- "serde_json 1.0.154",
-]
-
-[[package]]
-name = "fluidattacks-snowflake-client"
-version = "0.1.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1057547e27d21acdcc263a2cffc562b0d01087f7d4fb7f4cd5518a6271af0efd"
-dependencies = [
- "chrono 0.4.45",
- "fluidattacks-database-core",
- "fluidattacks-etl-utils-rs-domain 0.1.6",
- "fluidattacks-snowflake-client-domain",
- "snowflake-connector-rs",
- "tokio 1.54.1",
-]
-
-[[package]]
-name = "fluidattacks-snowflake-client-domain"
-version = "0.1.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9ac8b50fc16989e05b056bdb0c38cba5796fb48311590a0c99c117a81d0ff181"
-dependencies = [
- "fluidattacks-database-core-domain",
 ]
 
 [[package]]
@@ -1147349,41 +1146718,6 @@ name = "snowflake"
 version = "1.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "27207bb65232eda1f588cf46db2fee75c0808d557f6b3cf19a75f5d6d7c94df1"
-
-[[package]]
-name = "snowflake-connector-rs"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dfdf4ddb1da4bc3653958c15127b4aa6c7a026df5f496bbf8221f1219441290f"
-dependencies = [
- "base64 0.23.1",
- "bytes 1.12.1",
- "chrono 0.4.45",
- "flate2 1.1.11",
- "http 1.5.0",
- "indexmap 2.14.2",
- "pkcs8 0.10.2",
- "reqwest 0.13.5",
- "rsa 0.9.10",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.11.1",
- "snowflake-connector-rs-derive",
- "tokio 1.54.1",
- "url 2.5.8",
- "uuid 1.29.1",
-]
-
-[[package]]
-name = "snowflake-connector-rs-derive"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "40fd90df3aac2e530362b09bbfbe433260eee233bb935d7b087994e945b58685"
-dependencies = [
- "proc-macro2 1.0.107",
- "quote 1.0.47",
- "syn 3.0.9",
-]
 
 [[package]]
 name = "snowflaked"

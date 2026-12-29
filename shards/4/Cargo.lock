@@ -5941,7 +5941,6 @@ dependencies = [
  "mech-time",
  "mech1-gpsreader",
  "mecha-gpio-utils",
- "mecha10-camera-codec",
  "mechacli",
  "mechanics-config",
  "meck_grrs",
@@ -262974,19 +262973,6 @@ dependencies = [
  "sysfs_gpio 0.5.4",
  "toml 0.4.10",
  "users 0.8.1",
-]
-
-[[package]]
-name = "mecha10-camera-codec"
-version = "4.2.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5effb2b4513787d68b925f7b681259f743e380bcfbe53b33da91d5c4b931fbc4"
-dependencies = [
- "anyhow",
- "image 0.25.10",
- "openh264 0.9.9",
- "tracing",
- "workspace-hack",
 ]
 
 [[package]]

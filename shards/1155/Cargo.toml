@@ -15,4 +15,3 @@ path = "/dev/null"
 
 [dependencies]
 pitchfork-cli = "=2.33.1"
-qrow = "=1.1.1"

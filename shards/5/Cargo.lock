@@ -838,7 +838,6 @@ dependencies = [
  "capsula-git-context",
  "capsula-orchestration",
  "capsula-registry 0.16.0",
- "car-vision",
  "caravan-rpc",
  "carch",
  "carch-cli",
@@ -11911,28 +11910,12 @@ dependencies = [
  "mech-sim",
  "mecha-factory-publish",
  "mecha-slack",
- "mecha10-ai-llm",
  "mecha10-auth",
- "mecha10-behavior-patterns",
  "mecha10-behavior-runtime",
  "mecha10-cli-core",
- "mecha10-controllers",
- "mecha10-core 4.2.10",
- "mecha10-dev",
- "mecha10-driver-camera",
- "mecha10-driver-camera-fake",
- "mecha10-driver-motor",
- "mecha10-driver-servo",
- "mecha10-drivers-motor",
- "mecha10-messaging 4.2.9",
+ "mecha10-core",
+ "mecha10-messaging",
  "mecha10-node-resolver",
- "mecha10-planning",
- "mecha10-robot-config",
- "mecha10-runtime",
- "mecha10-sim",
- "mecha10-templates",
- "mecha10-video",
- "mecha10-vision",
  "mecha_bluetooth_ctl",
  "mecha_network_ctl",
  "mechanics-h3-quinn",
@@ -38037,7 +38020,6 @@ dependencies = [
  "stat",
  "stat_common",
  "stat_route_objects",
- "statac-minijinja",
  "statbook",
  "statc",
  "state 0.6.0",
@@ -43054,52 +43036,6 @@ dependencies = [
  "sylphx-apps-sdk-management",
  "sylphx-apps-sdk-mock",
  "sylphx-identity-sdk",
- "sylphx-keel-ai",
- "sylphx-keel-anim",
- "sylphx-keel-assets",
- "sylphx-keel-audio",
- "sylphx-keel-brush",
- "sylphx-keel-build",
- "sylphx-keel-commerce",
- "sylphx-keel-contracts",
- "sylphx-keel-debug",
- "sylphx-keel-ecs",
- "sylphx-keel-ecs-macros",
- "sylphx-keel-fx",
- "sylphx-keel-geometry",
- "sylphx-keel-gpu-test",
- "sylphx-keel-hotpatch",
- "sylphx-keel-icons",
- "sylphx-keel-identity",
- "sylphx-keel-infer",
- "sylphx-keel-input",
- "sylphx-keel-journal",
- "sylphx-keel-locale",
- "sylphx-keel-macro-support",
- "sylphx-keel-manifest",
- "sylphx-keel-math",
- "sylphx-keel-mind",
- "sylphx-keel-nav",
- "sylphx-keel-net",
- "sylphx-keel-oidc",
- "sylphx-keel-physics",
- "sylphx-keel-physics-rapier",
- "sylphx-keel-platform",
- "sylphx-keel-play",
- "sylphx-keel-procgen",
- "sylphx-keel-random",
- "sylphx-keel-replicate",
- "sylphx-keel-rooms",
- "sylphx-keel-storage",
- "sylphx-keel-tasks",
- "sylphx-keel-time",
- "sylphx-keel-transport",
- "sylphx-keel-tween",
- "sylphx-keel-ui-macros",
- "sylphx-keel-update",
- "sylphx-keel-vector",
- "sylphx-keel-view-grammar",
- "sylphx-keel-visual",
  "sylphx-mcp-kit",
  "sylphx-resource-codec",
  "sylphx-sdk",
@@ -107277,12 +107213,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c9934c2b68e46448d814db20e34a840ef9b4e7b3b7c8b1da91161481230f6350"
 
 [[package]]
-name = "bcdec_rs"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8d521509f38a9ab0fce76656a0416161ee5d42c1eab6672b958391e2ac7a0e31"
-
-[[package]]
 name = "bcder"
 version = "0.7.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -112133,7 +112063,7 @@ dependencies = [
  "derive_more 1.0.0",
  "futures-lite 2.6.1",
  "image 0.25.10",
- "ktx2 0.3.0",
+ "ktx2",
  "ruzstd 0.7.3",
  "serde 1.0.229",
  "wgpu 23.0.1",
@@ -113509,12 +113439,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7ef8e4b7e61dfe7719bb03c884dc270cd46a82efb40f93e9933b990c5c190c59"
 
 [[package]]
-name = "bevy_mikktspace"
-version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bff34eb29ff4b8a8688bc7299f14fb6b597461ca80fec03ed7d22939ab33e48f"
-
-[[package]]
 name = "bevy_mod_debugdump"
 version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -114765,7 +114689,7 @@ dependencies = [
  "hexasphere 10.0.0",
  "image 0.24.9",
  "js-sys",
- "ktx2 0.3.0",
+ "ktx2",
  "naga 0.19.2",
  "naga_oil 0.13.0",
  "ruzstd 0.5.0",
@@ -114811,7 +114735,7 @@ dependencies = [
  "hexasphere 12.0.0",
  "image 0.25.10",
  "js-sys",
- "ktx2 0.3.0",
+ "ktx2",
  "naga 0.20.0",
  "naga_oil 0.14.0",
  "nonmax",
@@ -114859,7 +114783,7 @@ dependencies = [
  "futures-lite 2.6.1",
  "image 0.25.10",
  "js-sys",
- "ktx2 0.3.0",
+ "ktx2",
  "naga 23.1.0",
  "naga_oil 0.16.0",
  "nonmax",
@@ -117101,21 +117025,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "bidiff"
-version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ae58bd32799998ad11ed44ebd9f440a129352883ca082a836d073d8e15d8a9be"
-dependencies = [
- "byteorder 1.5.0",
- "divsufsort",
- "integer-encoding 2.1.3",
- "log 0.4.35",
- "rayon 1.12.0",
- "sacabase",
- "sacapart",
-]
-
-[[package]]
 name = "bidirected-adjacency-array"
 version = "1.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -119304,16 +119213,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5da82dc4f71ce6f0e3b56fdc3d0fcb5d7f2e97f77e20af0512b0ebdb6b9308ea"
 dependencies = [
  "cryptoxide 0.6.7",
-]
-
-[[package]]
-name = "bipatch"
-version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2f9d63c1d134f28c2ca5f677dddf1a2254ae443f01238eeb960ee5b8b9352257"
-dependencies = [
- "byteorder 1.5.0",
- "integer-encoding 2.1.3",
 ]
 
 [[package]]
@@ -139700,24 +139599,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cae06aaca9f55c94c2e50e1e6ec6623e5d0af728c057f48062cbdd65da6b4838"
 dependencies = [
  "bytemuck",
-]
-
-[[package]]
-name = "car-vision"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f45fc60ea427fbee4e7aa59b1dbd1b82f1cfdbf145d1c8766ddf471fc8bf9b44"
-dependencies = [
- "dirs 6.0.0",
- "image 0.25.10",
- "ort",
- "reqwest 0.12.28",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "tracing",
- "windows 0.54.0",
 ]
 
 [[package]]
@@ -203406,15 +203287,6 @@ name = "divrem"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "69dde51e8fef5e12c1d65e0929b03d66e4c0c18282bc30ed2ca050ad6f44dd82"
-
-[[package]]
-name = "divsufsort"
-version = "2.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4e57e36c45fe0b4ef9bc690e53cce2f46dc193f7be3bc93bb7d23ca6dc1be820"
-dependencies = [
- "sacabase",
-]
 
 [[package]]
 name = "dixscript"
@@ -377698,7 +377570,7 @@ version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "84c6d1a2d80bc7dd2928b2a72a46d71bccbb6becf8ce207522b0b92daf0a417f"
 dependencies = [
- "bcdec_rs 0.1.2",
+ "bcdec_rs",
  "bytemuck",
  "ddsfile 0.5.2",
  "half 2.7.1",
@@ -377712,7 +377584,7 @@ version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5ba3c8b18e27192acca8cd73b478698cb7d308856dd61dba9239e3f09a0cc426"
 dependencies = [
- "bcdec_rs 0.1.2",
+ "bcdec_rs",
  "bytemuck",
  "ddsfile 0.5.2",
  "half 2.7.1",
@@ -388003,12 +387875,6 @@ name = "integer-encoding"
 version = "1.1.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "48dc51180a9b377fd75814d0cc02199c20f8e99433d6762f650d39cdbbd3b56f"
-
-[[package]]
-name = "integer-encoding"
-version = "2.1.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c27df786dcc3a75ccd134f83ece166af0a1e5785d52b12b7375d0d063e1d5c47"
 
 [[package]]
 name = "integer-encoding"
@@ -452376,15 +452242,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "87d65e08a9ec02e409d27a0139eaa6b9756b4d81fe7cde71f6941a83730ce838"
 dependencies = [
  "bitflags 1.3.2",
-]
-
-[[package]]
-name = "ktx2"
-version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1d50be8a24c37debdf3170be6ca396d5b5b165f37f94837891adac735ca416b8"
-dependencies = [
- "bitflags 2.13.2",
 ]
 
 [[package]]
@@ -568655,23 +568512,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "mecha10-ai-llm"
-version = "4.2.13"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8fc1887b13b178af6c1374d115582fa54b7589f528b6ba2c4d09838de6d67dc2"
-dependencies = [
- "anyhow",
- "async-trait",
- "mecha10-behavior-runtime",
- "mecha10-core 4.2.10",
- "reqwest 0.12.28",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "tracing",
- "workspace-hack",
-]
-
-[[package]]
 name = "mecha10-auth"
 version = "4.2.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -568679,30 +568519,13 @@ checksum = "aa721fea8d285c2870b98fefcc6bc62002987040c33fc8c20c6af4793e65071a"
 dependencies = [
  "anyhow",
  "chrono 0.4.45",
- "mecha10-core 4.2.10",
+ "mecha10-core",
  "open 5.4.5",
  "reqwest 0.12.28",
  "serde 1.0.229",
  "serde_json 1.0.154",
  "thiserror 2.0.21",
  "tokio 1.54.1",
- "workspace-hack",
-]
-
-[[package]]
-name = "mecha10-behavior-patterns"
-version = "4.2.13"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "be18cde24a6b79b810725e592f5fc4d03cfd5e9e74a0cc7ce47032ab31e479da"
-dependencies = [
- "anyhow",
- "async-trait",
- "mecha10-behavior-runtime",
- "mecha10-core 4.2.10",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "tokio 1.54.1",
- "tracing",
  "workspace-hack",
 ]
 
@@ -568716,7 +568539,7 @@ dependencies = [
  "async-trait",
  "jsonschema 0.53.0",
  "mecha10-cli-core",
- "mecha10-core 4.2.10",
+ "mecha10-core",
  "notify 8.2.2",
  "rand 0.10.3",
  "schemars 1.2.3",
@@ -568746,7 +568569,7 @@ dependencies = [
  "anyhow",
  "dirs 6.0.0",
  "mecha10-auth",
- "mecha10-core 4.2.10",
+ "mecha10-core",
  "mecha10-node-kind",
  "mecha10-turn-config",
  "redis 0.27.6",
@@ -568757,58 +568580,6 @@ dependencies = [
  "tokio 1.54.1",
  "toml 1.2.1+spec-1.1.0",
  "workspace-hack",
-]
-
-[[package]]
-name = "mecha10-controllers"
-version = "4.2.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9965066474dd038354f8650d73bc45872effb15771b1014226f0d12bb349d3f4"
-dependencies = [
- "async-trait",
- "mecha10-core 4.2.10",
- "mecha10-driver-motor",
- "mecha10-driver-servo",
- "schemars 1.2.3",
- "serde 1.0.229",
- "thiserror 2.0.21",
- "tokio 1.54.1",
- "tracing",
- "workspace-hack",
-]
-
-[[package]]
-name = "mecha10-core"
-version = "0.6.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "74e32dd706530f2cd18d42bd32fb862ce7843e0e1fac0cf08f1087f213cc5e77"
-dependencies = [
- "anyhow",
- "async-trait",
- "base64 0.23.1",
- "ciborium",
- "dirs 6.0.0",
- "futures 0.3.34",
- "glob 0.3.4",
- "globset",
- "mecha10-macros",
- "mecha10-messaging 0.6.5",
- "nix 0.31.3",
- "notify 8.2.2",
- "once_cell 1.21.4",
- "redis 0.27.6",
- "regex 1.13.1",
- "reqwest 0.12.28",
- "schemars 1.2.3",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "serde_yaml 0.9.34+deprecated",
- "thiserror 2.0.21",
- "tokio 1.54.1",
- "toml 1.2.1+spec-1.1.0",
- "tracing",
- "tracing-subscriber 0.3.23",
- "uuid 1.29.1",
 ]
 
 [[package]]
@@ -568827,7 +568598,7 @@ dependencies = [
  "globset",
  "inventory 0.3.25",
  "jsonschema 0.53.0",
- "mecha10-messaging 4.2.9",
+ "mecha10-messaging",
  "nix 0.31.3",
  "notify 8.2.2",
  "once_cell 1.21.4",
@@ -568849,139 +568620,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "mecha10-dev"
-version = "4.2.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "84c8746269090fd5b7c82b5278a67c50b3f5adbea3cf6bdadba219aee31ac208"
-dependencies = [
- "anyhow",
- "futures-util",
- "mecha10-cli-core",
- "redis 0.27.6",
- "regex 1.13.1",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "tokio 1.54.1",
- "workspace-hack",
-]
-
-[[package]]
-name = "mecha10-driver-camera"
-version = "0.6.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "92c154fd0cc6b1852e75571cc231594ddb093e96dd15527756d46939f17f13d3"
-dependencies = [
- "anyhow",
- "image 0.25.10",
- "mecha10-core 0.6.5",
- "ndarray 0.17.2",
- "serde 1.0.229",
- "tokio 1.54.1",
- "tracing",
- "v4l",
-]
-
-[[package]]
-name = "mecha10-driver-camera-fake"
-version = "0.6.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e04654b051bb02316227fd8a141ac7e50b9d341ed6fce6a18faa65e20928cbfb"
-dependencies = [
- "async-trait",
- "mecha10-core 0.6.5",
- "serde 1.0.229",
- "tokio 1.54.1",
-]
-
-[[package]]
-name = "mecha10-driver-motor"
-version = "4.2.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ce07274e345638ad77b07b1d538fc7a6a15aa545852af06881c44223d180212"
-dependencies = [
- "async-trait",
- "byteorder 1.5.0",
- "mecha10-core 4.2.10",
- "schemars 1.2.3",
- "serde 1.0.229",
- "tokio 1.54.1",
- "tokio-serial",
- "tracing",
- "workspace-hack",
-]
-
-[[package]]
-name = "mecha10-driver-servo"
-version = "4.2.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "075d48c12f68898687f4c31f10be6e6933b73aba753eb884b02297d31fa91292"
-dependencies = [
- "mecha10-core 4.2.10",
- "schemars 1.2.3",
- "serde 1.0.229",
- "tracing",
- "workspace-hack",
-]
-
-[[package]]
-name = "mecha10-drivers-motor"
-version = "0.6.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "53d445e3ffb2f748f5c1ce6416f19dd90f5969203fbb032c26496f76a703059b"
-dependencies = [
- "async-trait",
- "byteorder 1.5.0",
- "mecha10-core 0.6.5",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "tokio 1.54.1",
- "tokio-serial",
- "tracing",
-]
-
-[[package]]
-name = "mecha10-log-util"
-version = "4.2.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f9bab4be166fe147e9bbfd73ccb69f7d750d21825a00fec7d76fc3b4f5ad2ee4"
-dependencies = [
- "workspace-hack",
-]
-
-[[package]]
-name = "mecha10-macros"
-version = "0.6.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2fe7ee9ad859c09c142c6a5af66bfdc6095fa1a0aaf353aeeca1107b443878c0"
-dependencies = [
- "darling 0.24.1",
- "quote 1.0.47",
- "syn 3.0.9",
-]
-
-[[package]]
-name = "mecha10-messaging"
-version = "0.6.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eba556f1eed1afc6cf4d13d8925b72a43a913bd30039a68be66bcb2752522150"
-dependencies = [
- "mecha10-retry 0.6.5",
- "redis 0.27.6",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tokio 1.54.1",
- "tracing",
- "uuid 1.29.1",
-]
-
-[[package]]
 name = "mecha10-messaging"
 version = "4.2.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "93cf1d3664aa6e3f6ea381815e55d2a035d87b023e4fb11197ca9f63b556bb6c"
 dependencies = [
- "mecha10-retry 4.2.9",
+ "mecha10-retry",
  "redis 0.27.6",
  "serde 1.0.229",
  "serde_json 1.0.154",
@@ -569020,34 +568664,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "mecha10-planning"
-version = "4.2.13"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d4f4e17e10b817417037e17a98adc84a5a5d952d01602202793198a1f923ca56"
-dependencies = [
- "anyhow",
- "async-trait",
- "mecha10-behavior-runtime",
- "mecha10-core 4.2.10",
- "priority-queue 2.7.0",
- "rand 0.10.3",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "tokio 1.54.1",
- "tracing",
- "workspace-hack",
-]
-
-[[package]]
-name = "mecha10-retry"
-version = "0.6.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1b27dc7790e1c24b7b824677d3e6a13b46d2df553bd5ee4b59e76d38382be5fe"
-dependencies = [
- "serde 1.0.229",
-]
-
-[[package]]
 name = "mecha10-retry"
 version = "4.2.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -569058,126 +568674,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "mecha10-robot-config"
-version = "4.2.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ee8467a5e181660a031854e23177391819579608842e32afaaea408db42d0a7"
-dependencies = [
- "base64 0.23.1",
- "chrono 0.4.45",
- "mecha10-core 4.2.10",
- "mecha10-log-util",
- "reqwest 0.12.28",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tokio 1.54.1",
- "tracing",
- "urlencoding 2.1.3",
- "workspace-hack",
-]
-
-[[package]]
-name = "mecha10-runtime"
-version = "4.2.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d0ea2773d9cb288bffaa5bb54ccce6021710a2a304f1d071b668ba16c508f889"
-dependencies = [
- "anyhow",
- "async-trait",
- "mecha10-core 4.2.10",
- "serde 1.0.229",
- "tokio 1.54.1",
- "tracing",
- "tracing-subscriber 0.3.23",
- "workspace-hack",
-]
-
-[[package]]
-name = "mecha10-sim"
-version = "4.2.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bca595efb5989248699f97c8d9b30f847a543fa873e45100e9eea2708af08eae"
-dependencies = [
- "anyhow",
- "mecha10-cli-core",
- "mecha10-core 4.2.10",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "workspace-hack",
-]
-
-[[package]]
-name = "mecha10-templates"
-version = "4.2.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d9358d2f54144f4256fa229e5325a5901000b4a94adba64cc9ca2c323722de00"
-dependencies = [
- "anyhow",
- "flate2 1.1.11",
- "mecha10-cli-core",
- "mecha10-core 4.2.10",
- "mecha10-retry 4.2.9",
- "reqwest 0.12.28",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "tar",
- "tempfile 3.27.0",
- "tokio 1.54.1",
- "toml 1.2.1+spec-1.1.0",
- "tracing",
- "workspace-hack",
-]
-
-[[package]]
 name = "mecha10-turn-config"
 version = "4.2.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6956eec9c539aa28af208863dae7ec8de32b52d805a52f7f8abd30e14c3e19fe"
 dependencies = [
- "workspace-hack",
-]
-
-[[package]]
-name = "mecha10-video"
-version = "4.2.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f0a66d3e0bcc9adb9ca0c7d76347b42a56a0c1a58bbdb9cbca7392632ee413a1"
-dependencies = [
- "anyhow",
- "async-trait",
- "bytes 1.12.1",
- "futures-util",
- "image 0.25.10",
- "mecha10-log-util",
- "mecha10-turn-config",
- "openh264 0.9.9",
- "rand 0.10.3",
- "rtc 0.20.5",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "tokio 1.54.1",
- "tokio-tungstenite 0.30.0",
- "tracing",
- "webrtc 0.20.5",
- "workspace-hack",
-]
-
-[[package]]
-name = "mecha10-vision"
-version = "4.2.13"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7e0d394446d45aba30b32b449d9e5dc24c20f5baaf320fa9a7ba79ffd3e1074d"
-dependencies = [
- "anyhow",
- "async-trait",
- "image 0.25.10",
- "mecha10-behavior-runtime",
- "mecha10-core 4.2.10",
- "nalgebra 0.35.0",
- "ndarray 0.17.2",
- "serde 1.0.229",
- "tracing",
  "workspace-hack",
 ]
 
@@ -713858,16 +713359,6 @@ checksum = "4e0b96c5808e7e5cf977056b4da08796895f993570b4a0ad658f90764c3c18fe"
 dependencies = [
  "openh264-sys2 0.7.1",
  "wide 0.7.33",
-]
-
-[[package]]
-name = "openh264"
-version = "0.9.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e54411f498088327bf5c45d2de7e5b0ed25875ee3be5800485afe45da7206bff"
-dependencies = [
- "openh264-sys2 0.9.9",
- "wide 1.7.1",
 ]
 
 [[package]]
@@ -1043277,17 +1042768,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "sacapart"
-version = "2.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "35d1b03f7f300330cd30da84fea80f64c1d20558c39dc04efbcba7ce52023971"
-dependencies = [
- "num-traits 0.2.19",
- "rayon 1.12.0",
- "sacabase",
-]
-
-[[package]]
 name = "sacdfs"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1213892,12 +1213372,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "statac-minijinja"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9e1299d4b49c01de4e0ecf118936a2c23de4d2b55dd36e81326e48a0d1286d43"
-
-[[package]]
 name = "statbook"
 version = "0.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1283748,673 +1283222,6 @@ dependencies = [
  "reqwest 0.12.28",
  "serde 1.0.229",
  "serde_json 1.0.154",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-ai"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "11af6ae0585c4b4780babd0a4ec45385076e542844ba59e30e0b9a1a32e7b352"
-dependencies = [
- "rayon 1.12.0",
- "serde 1.0.229",
- "sylphx-keel-anim",
- "sylphx-keel-contracts",
- "sylphx-keel-debug",
- "sylphx-keel-ecs",
- "sylphx-keel-math",
- "sylphx-keel-random",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-anim"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0622d05004b1a6eba6d4320ae32c5fa0d410052ed7a19e1e27c427755237414a"
-dependencies = [
- "rayon 1.12.0",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-contracts",
- "sylphx-keel-math",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-assets"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "451b1abb711fd4915f001137df337d4e689513d9b10a47ddee711d430a0a2c66"
-dependencies = [
- "astc-decode",
- "base64 0.23.1",
- "bcdec_rs 0.2.1",
- "bevy_mikktspace 1.0.0",
- "blake3 1.8.7",
- "half 2.7.1",
- "image 0.25.10",
- "js-sys",
- "ktx2 0.5.0",
- "ndk 0.9.0",
- "postcard",
- "ruzstd 0.9.1",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.11.1",
- "sylphx-keel-anim",
- "sylphx-keel-contracts",
- "sylphx-keel-math",
- "sylphx-keel-net",
- "sylphx-keel-ui-macros",
- "thiserror 2.0.21",
- "wasm-bindgen",
- "wasm-bindgen-futures 0.4.80",
- "web-sys",
-]
-
-[[package]]
-name = "sylphx-keel-audio"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "378f4dbaa9913d0fa8b80271201dc59cd173b86ae0dfad9d11d6860aea115103"
-dependencies = [
- "atomic-waker",
- "cc",
- "realfft 3.5.1",
- "rtrb 0.4.1",
- "rubato 5.0.1",
- "rustfft 6.4.1",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "serde_path_to_error",
- "sylphx-keel-assets",
- "sylphx-keel-contracts",
- "sylphx-keel-math",
- "sylphx-keel-random",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-brush"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1b19f6a8048ab6977c69ef7f80a62e5ff558488ee43776dd007f52fd95351ffb"
-dependencies = [
- "libm 0.2.16",
- "sylphx-keel-contracts",
- "sylphx-keel-geometry",
- "sylphx-keel-math",
- "sylphx-keel-random",
- "sylphx-keel-vector",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-build"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bebf205e2412ed83dddce73e6c48a31c25b320bc47cd8b76d68b7824c1eb18d6"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-math",
- "sylphx-keel-nav",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-commerce"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "203821c4d24273b960c8fec050325867e0c61291204ea933e58147774a5aeccd"
-dependencies = [
- "base64 0.23.1",
- "ed25519-dalek 3.0.0",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-contracts",
- "sylphx-keel-net",
- "thiserror 2.0.21",
- "web-time 1.1.0",
-]
-
-[[package]]
-name = "sylphx-keel-contracts"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "15028b752692ea69b05485634c70e98d603bfd506c0a92d156101c0df4fc3f33"
-dependencies = [
- "blake3 1.8.7",
- "serde 1.0.229",
- "serde_json 1.0.154",
-]
-
-[[package]]
-name = "sylphx-keel-debug"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5525d1d490a1358d128b09df71c25a7b277101125b040eafb97fbdfe515b084e"
-dependencies = [
- "sylphx-keel-math",
-]
-
-[[package]]
-name = "sylphx-keel-ecs"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f432ecc4dc80c57613979368201880146448e30dab1878de17e9f7185e3689d"
-dependencies = [
- "blake3 1.8.7",
- "bytemuck",
- "schemars 1.2.3",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-contracts",
- "sylphx-keel-ecs-macros",
- "sylphx-keel-math",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-ecs-macros"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "31f1bbe9b0d4c91de7ad6e7c0efc08580e68b0e85d536bfc651c4a9fff0cab5a"
-dependencies = [
- "proc-macro2 1.0.107",
- "quote 1.0.47",
- "sylphx-keel-macro-support",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "sylphx-keel-fx"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "14477b9c98ca6180ccdfca0b8ca77156c6e34c06b825be6be3c6ee4a12f37202"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-contracts",
- "sylphx-keel-math",
- "sylphx-keel-random",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-geometry"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5b0c763cbc1c8e6602ae3c79fc688da52078037c04bc55351a3f55694db6fb73"
-dependencies = [
- "earcutr 0.5.0",
- "glam 0.33.12",
- "i_overlay 9.1.0",
- "parry3d 0.31.1",
- "robust 1.2.0",
- "serde 1.0.229",
- "spade 2.15.1",
- "sylphx-keel-contracts",
- "sylphx-keel-math",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-gpu-test"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6ba71706d7babff9cba43d8d0183a0a1078c4a7b33e15e363114fbc2870f123c"
-
-[[package]]
-name = "sylphx-keel-hotpatch"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7e43affd4c284ff834960abb600b126f33408da8144a4062d26e22b455a6a8f1"
-dependencies = [
- "libloading 0.9.0",
- "serde 1.0.229",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-icons"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0a8e006c51cde1deee3d26a8ab24ff48a720c25bbc13fa28f359cfef09975ce8"
-dependencies = [
- "serde 1.0.229",
- "sylphx-keel-contracts",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-identity"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea68acfe8b738ea28f552cf90140f97965bb645fae0336e15237d91544411f12"
-dependencies = [
- "blake3 1.8.7",
- "serde 1.0.229",
- "sylphx-keel-contracts",
- "uuid 1.29.1",
-]
-
-[[package]]
-name = "sylphx-keel-infer"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ab8344713e6707f610e7fd8f3703702bb4bbdba57cc0eeac1fc1a537d23305d0"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-contracts",
- "sylphx-keel-math",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-input"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e312b86ad52487463483af5384403a7ee9ac9a242b60b60a39096e2553bb7dd0"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-contracts",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-journal"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2fe8846d247f155789cf128c3330e129f1743ca0689bc93866e0ab24a482bc98"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-contracts",
-]
-
-[[package]]
-name = "sylphx-keel-locale"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ca4da9a37fe90241da5f86a2d02c968936c8e48e3e2b809d7d3b2751c3554dfb"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-contracts",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-macro-support"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "711934f4dae322ec7719bdab69062e354c02e701c122b547083d546802e6b51e"
-dependencies = [
- "proc-macro2 1.0.107",
- "toml 1.2.1+spec-1.1.0",
-]
-
-[[package]]
-name = "sylphx-keel-manifest"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "01fbb5eff7a2eb538d08e50d64b6a71972167f6ccd4a7969e078d3a7c8eb4f9a"
-dependencies = [
- "serde 1.0.229",
- "toml 1.2.1+spec-1.1.0",
-]
-
-[[package]]
-name = "sylphx-keel-math"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bfe177f8e4f8c43915b9675cceca1acd8d2a7c74b2f6f970ebd722c5f9dc37f6"
-dependencies = [
- "glam 0.33.12",
- "libm 0.2.16",
- "serde 1.0.229",
- "sylphx-keel-contracts",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-mind"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4a9136bca7b1662356dc8fd16aeb2ee3dfd0a091fb4a43c8d79c94d5b2a390d4"
-dependencies = [
- "schemars 1.2.3",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-contracts",
- "sylphx-keel-infer",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-nav"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f51f77904de1a6108014bd23d48fd68dcc4547bfe38441a58b9e9f9da45b299c"
-dependencies = [
- "glam 0.33.12",
- "serde 1.0.229",
- "sylphx-keel-contracts",
- "sylphx-keel-debug",
- "sylphx-keel-math",
- "sylphx-keel-random",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-net"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b37e5f6c363ab0c08fa1bb4697434116dd3078cd35f8bfefd9df375f3a0751b9"
-dependencies = [
- "base64 0.23.1",
- "hex 0.4.3",
- "rustls-pki-types 1.15.1",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-contracts",
- "sylphx-keel-identity",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-oidc"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f24a3caf3e49be37f73d20be936f7b9e1682764896c536565952a2efacbb81e9"
-dependencies = [
- "base64 0.23.1",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.11.1",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-physics"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4c47f440338f9894a762cc6094f4ce486e1ef8e1b6c6f9b483601f2e14ba90e5"
-dependencies = [
- "serde 1.0.229",
- "sylphx-keel-anim",
- "sylphx-keel-contracts",
- "sylphx-keel-ecs",
- "sylphx-keel-geometry",
- "sylphx-keel-math",
- "sylphx-keel-random",
- "sylphx-keel-time",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-physics-rapier"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "37c69d3fdea45e841dd4e7cf353ac8b331347600dd69a0a4c6e3e2cca23f606a"
-dependencies = [
- "postcard",
- "rapier2d 0.36.1",
- "rapier3d 0.36.1",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-contracts",
- "sylphx-keel-debug",
- "sylphx-keel-geometry",
- "sylphx-keel-math",
- "sylphx-keel-physics",
-]
-
-[[package]]
-name = "sylphx-keel-platform"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "950d6c9208ba0e947da3b4bb2e49f2bec2c6ddd92ef6f4d2f649c5a055388075"
-dependencies = [
- "base64 0.23.1",
- "getrandom 0.4.3",
- "libc 0.2.191",
- "objc2 0.6.5",
- "objc2-core-foundation",
- "objc2-foundation 0.3.2",
- "objc2-security",
- "plist 1.10.3",
- "roxmltree 0.21.2",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-contracts",
- "sylphx-keel-identity",
- "sylphx-keel-input",
- "sylphx-keel-manifest",
- "sylphx-keel-math",
- "sylphx-keel-net",
- "thiserror 2.0.21",
- "toml 1.2.1+spec-1.1.0",
- "web-time 1.1.0",
- "zeroize",
-]
-
-[[package]]
-name = "sylphx-keel-play"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "db208ac6086b79c3c7f6a0548fe66abfd760bf465cdab32d954f1e3589f260eb"
-dependencies = [
- "blake3 1.8.7",
- "schemars 1.2.3",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-journal",
- "sylphx-keel-random",
- "thiserror 2.0.21",
- "toml 1.2.1+spec-1.1.0",
-]
-
-[[package]]
-name = "sylphx-keel-procgen"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fc7145b38a866321687236239644ee21269ded6ae135de0d5099b519345da12f"
-dependencies = [
- "glam 0.33.12",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-anim",
- "sylphx-keel-contracts",
- "sylphx-keel-geometry",
- "sylphx-keel-math",
- "sylphx-keel-random",
- "thiserror 2.0.21",
- "toml 1.2.1+spec-1.1.0",
-]
-
-[[package]]
-name = "sylphx-keel-random"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "598e74bc00f79a2e25e317a9bf9405a1407fa36b69052552cf78c8b5be22f2f1"
-dependencies = [
- "bytemuck",
- "glam 0.33.12",
- "libm 0.2.16",
- "serde 1.0.229",
- "sylphx-keel-contracts",
- "sylphx-keel-math",
-]
-
-[[package]]
-name = "sylphx-keel-replicate"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "29cc046e9260e013489447ed3e571f1c6e11540a1436f6624d0962d60da329ca"
-dependencies = [
- "base64 0.23.1",
- "bytemuck",
- "serde 1.0.229",
- "sylphx-keel-contracts",
- "sylphx-keel-ecs",
- "sylphx-keel-identity",
- "sylphx-keel-math",
- "sylphx-keel-physics",
- "sylphx-keel-play",
- "sylphx-keel-transport",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-rooms"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b461fc92f7c68d8912850ab78d7cf2f5a35435f8363e9bd0b0ab7c624fe784ee"
-dependencies = [
- "getrandom 0.4.3",
- "sylphx-keel-contracts",
- "sylphx-keel-ecs",
- "sylphx-keel-replicate",
- "sylphx-keel-transport",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-storage"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b1487935a5484012b3d8a44803854ff3e27efc510851281d8f11d26acba5d7d1"
-dependencies = [
- "base64 0.23.1",
- "blake3 1.8.7",
- "js-sys",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-contracts",
- "thiserror 2.0.21",
- "uuid 1.29.1",
- "wasm-bindgen",
- "wasm-bindgen-futures 0.4.80",
- "web-sys",
-]
-
-[[package]]
-name = "sylphx-keel-tasks"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "80cd6e7bf50ebfff29328d779bf9b116d09b46386414ed7a255628afe26edca0"
-
-[[package]]
-name = "sylphx-keel-time"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7a0d29862a823ca6d6e9fd1a4e24400ae35fd05ce63491663bb89eeee7992c8"
-dependencies = [
- "serde 1.0.229",
- "sylphx-keel-random",
-]
-
-[[package]]
-name = "sylphx-keel-transport"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fd6240cc2b79acf0cc16699fc681af7d60d41a1c528cb0de0a3689af49adbe08"
-dependencies = [
- "serde 1.0.229",
- "sylphx-keel-contracts",
- "sylphx-keel-net",
- "sylphx-keel-random",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-tween"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fe386069128ccb2f6f91fa3269b1de01827005bd8a26936f8e2b876957334f86"
-dependencies = [
- "serde 1.0.229",
- "sylphx-keel-math",
-]
-
-[[package]]
-name = "sylphx-keel-ui-macros"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4c93742f137ae4ad4cd28be021a39ff0d4ca9ce3614e454151683f05387b5147"
-dependencies = [
- "proc-macro2 1.0.107",
- "quote 1.0.47",
- "serde_json 1.0.154",
- "sha2 0.11.1",
- "sylphx-keel-macro-support",
- "sylphx-keel-view-grammar",
- "syn 2.0.119",
- "toml 1.2.1+spec-1.1.0",
-]
-
-[[package]]
-name = "sylphx-keel-update"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c3c6d0e049d39eb9ef573ce36b63d3c4e119b247c3a38bdc356e95d82e377471"
-dependencies = [
- "base64 0.23.1",
- "bidiff",
- "bipatch",
- "ed25519-dalek 3.0.0",
- "getrandom 0.4.3",
- "ruzstd 0.9.1",
- "semver 1.0.28",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sylphx-keel-contracts",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "sylphx-keel-vector"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4b9a9dc6d1511dc277c551432425fbb39a8155b12a2a178a046247fd61898cf7"
-dependencies = [
- "libm 0.2.16",
- "lyon_tessellation 1.0.23",
- "serde 1.0.229",
- "svgtypes 0.16.2",
- "sylphx-keel-contracts",
- "sylphx-keel-math",
- "sylphx-keel-random",
- "thiserror 2.0.21",
- "tiny-skia 0.12.0",
- "usvg 0.48.1",
-]
-
-[[package]]
-name = "sylphx-keel-view-grammar"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "649dfa255e73cc466968537a986d726b83108258392b5740bd691a4ce31546db"
-dependencies = [
- "proc-macro2 1.0.107",
- "quote 1.0.47",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "sylphx-keel-visual"
-version = "0.1.6166"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "85b11db02f3104bc8e350d76cf76633fe27cf8d95fa3949bc74815bec2c098cf"
-dependencies = [
- "serde 1.0.229",
- "sylphx-keel-contracts",
  "thiserror 2.0.21",
 ]
 

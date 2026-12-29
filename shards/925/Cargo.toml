@@ -14,7 +14,6 @@ path = "/dev/null"
 [workspace]
 
 [dependencies]
-lemma-cli = "=0.8.15"
 unbill = "=0.0.10"
 unbill-asymmetric-channel = "=0.0.10"
 unbill-console = "=0.0.10"

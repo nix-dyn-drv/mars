@@ -509,7 +509,6 @@ dependencies = [
  "yeehaw_tui",
  "yet-another-make",
  "ymi",
- "ymw",
  "yttrium_std_attach",
  "yttrium_std_ban",
  "yttrium_std_channel",
@@ -62603,23 +62602,6 @@ dependencies = [
  "serde_json 1.0.154",
  "unicode-width 0.2.0",
  "walkdir 2.5.0",
-]
-
-[[package]]
-name = "ymw"
-version = "0.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "847b1f791176e0f0d9f8a6cf0dc9540c1ca56a628b3d09505e0a80b21a665b86"
-dependencies = [
- "anyhow",
- "base64 0.22.1",
- "clap 4.6.7",
- "crossterm 0.28.1",
- "image 0.25.10",
- "libc 0.2.191",
- "ratatui",
- "serde_json 1.0.154",
- "unicode-width 0.2.0",
 ]
 
 [[package]]

@@ -2898,7 +2898,6 @@ dependencies = [
  "starry-signal",
  "starshard",
  "stask-engine",
- "statac-avif-sys",
  "static-la",
  "statime",
  "status-led",
@@ -29714,11 +29713,6 @@ dependencies = [
  "zepub-derive",
  "zepub-mini",
  "zepub-mini-derive",
- "zer-adapters",
- "zer-core",
- "zer-judge",
- "zer-lib",
- "zer-prof",
  "zer0-proto-mp",
  "zera-proto",
  "zera-sc",
@@ -30991,7 +30985,6 @@ dependencies = [
  "znippy-zip-core",
  "znippy-zoomies",
  "znk",
- "znote-server",
  "zns-orchard",
  "zns-verify",
  "zns-zcash_primitives",
@@ -31294,7 +31287,6 @@ dependencies = [
  "zstdx-ffi",
  "zstr",
  "zstring",
- "zsuite-theme",
  "zsurf-cli",
  "zsus",
  "zsync",
@@ -233268,16 +233260,6 @@ dependencies = [
  "chrono 0.4.45",
  "rusqlite",
  "thiserror 2.0.21",
-]
-
-[[package]]
-name = "statac-avif-sys"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ce9e82751e10ffc04da3cbbc1df555bcb0143e3d2a604a0f8cb5ea288b192459"
-dependencies = [
- "cc",
- "cmake",
 ]
 
 [[package]]
@@ -548221,58 +548203,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9bc115b4b0fe5fc65c5ad4bc9c3b37fbbeb20f80220e0815ddb5251a4970bef9"
 
 [[package]]
-name = "zer-adapters"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6d434f61f9cd0501d37253b1f977d93f5900480b9b92e7791303481e8a3227b3"
-dependencies = [
- "csv 1.4.0",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "zer-core",
-]
-
-[[package]]
-name = "zer-core"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "93bfff0b17134cdb2c8d85e681df3b7a01542bd0bfef00b759d62108d11063a2"
-dependencies = [
- "ahash 0.8.12",
- "serde 1.0.229",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "zer-judge"
-version = "1.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc7bcd7e28e075d3c55de78c3229acecacf6ec9d8b4d76b6e700bf72f6cd0e62"
-dependencies = [
- "ndarray 0.17.2",
- "ort",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tokenizers 0.21.4",
- "tracing",
- "zer-core",
-]
-
-[[package]]
-name = "zer-lib"
-version = "1.0.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a69363f2a448c66fb31ad8e08cf24c2effe583fe436b6e14e6064ad6eb344ec3"
-
-[[package]]
-name = "zer-prof"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f143eb2cc52bab9e3d25369f9a636ede0749f8f89e2a0ad2b411f23472fe17a"
-
-[[package]]
 name = "zer0-proto-mp"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -562728,12 +562658,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d04a3b4c2766a9cfdcf7004f62291941b8d77099386503f06ad1672c563fb168"
 
 [[package]]
-name = "znote-server"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "295a07ba6f330e645cf1407e4970bae04fd940f7d3989562a6e0da93a4ecd394"
-
-[[package]]
 name = "zns-orchard"
 version = "0.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -566121,18 +566045,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2d64ee5f783fceb29945c98a527108dc9f940fc6c339337f6f939f325e25bc68"
 dependencies = [
  "ptr_iter",
-]
-
-[[package]]
-name = "zsuite-theme"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6c16c5f4478f346f01e9d3e4900c0cd219740989a5499ca0826fb94823acf841"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
- "ttf-parser 0.25.1",
- "zip 9.4.2",
 ]
 
 [[package]]

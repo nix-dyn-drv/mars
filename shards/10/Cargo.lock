@@ -2476,7 +2476,6 @@ dependencies = [
  "waylog",
  "wazabin-smt",
  "wazzup",
- "wb300",
  "wcl",
  "wcl_lsp",
  "wcl_wdoc",
@@ -2719,7 +2718,6 @@ dependencies = [
  "zenith-tls",
  "zenith-web",
  "zenscan",
- "zer-schema",
  "zero-config",
  "zero-mysql",
  "zerodns",
@@ -202859,32 +202857,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "wb300"
-version = "2.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ecaf26bb2ad8b101d3f82b632f73c452f5e569dc5b03b9e72b8be08f5d8814a"
-dependencies = [
- "clap 4.6.7",
- "clap_mangen 0.2.33",
- "color-eyre",
- "crossterm 0.29.0",
- "futures-util",
- "notify 8.2.2",
- "notify-rust 4.19.0",
- "ratatui 0.30.2",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.10.9",
- "sysinfo 0.39.6",
- "tokio 1.54.1",
- "toml 0.8.23",
- "tracing",
- "tracing-subscriber 0.3.23",
- "ureq 2.12.1",
- "winreg 0.52.0",
-]
-
-[[package]]
 name = "wcl"
 version = "0.11.2-alpha"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -215424,33 +215396,6 @@ dependencies = [
  "dns-lookup 1.0.8",
  "pnet 0.26.0",
  "rayon 1.12.0",
-]
-
-[[package]]
-name = "zer-core"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "93bfff0b17134cdb2c8d85e681df3b7a01542bd0bfef00b759d62108d11063a2"
-dependencies = [
- "ahash 0.8.12",
- "serde 1.0.229",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "zer-schema"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8744787db7ee87dc184367aa997b2716f8643c1a38137d46aa07c0e930302dd6"
-dependencies = [
- "bincode 1.3.3",
- "regex 1.13.1",
- "serde 1.0.229",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "toml 0.8.23",
- "tracing",
- "zer-core",
 ]
 
 [[package]]

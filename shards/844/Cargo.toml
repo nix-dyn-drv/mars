@@ -16,4 +16,3 @@ path = "/dev/null"
 [dependencies]
 jetp = "=0.1.1"
 league-of-crates = "=0.3.4"
-pocky = "=0.5.2"

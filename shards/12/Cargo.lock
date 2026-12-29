@@ -996,7 +996,6 @@ dependencies = [
  "pgdiff",
  "pgwire-lite",
  "ph-curves",
- "phab-comments-to-md",
  "phaios-core",
  "php_mt_seed",
  "pib-components-dx-base",
@@ -100432,29 +100431,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b52b860d7a57d9b49114b93b7c16c51ab908511ca290f976562f8c58633a403a"
 dependencies = [
  "fixed",
-]
-
-[[package]]
-name = "phab-comments-to-md"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5df25f12b1069c56e5a578bb8b2fa33d688551a08c281b062d94cf29dc592e4d"
-dependencies = [
- "anyhow",
- "chrono",
- "clap 4.6.7",
- "dirs 5.0.1",
- "env_logger 0.11.11",
- "indicatif 0.17.11",
- "log 0.4.35",
- "regex 1.13.1",
- "reqwest 0.11.27",
- "rusqlite",
- "scraper 0.20.0",
- "serde 1.0.229",
- "serde_json",
- "tokio 1.54.1",
- "url 2.5.8",
 ]
 
 [[package]]

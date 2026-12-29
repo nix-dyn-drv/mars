@@ -12446,21 +12446,6 @@ dependencies = [
  "apollo-gateway-rs",
  "apollo-gft",
  "apollo-hilbert",
- "apollo-hyper-api-interface",
- "apollo-hyper-api-standard",
- "apollo-hyper-frontend-macroquad",
- "apollo-hyper-libretro-bindings",
- "apollo-hyper-libretro-build",
- "apollo-hyper-libretro-core-a5200",
- "apollo-hyper-libretro-core-beetle-ngb",
- "apollo-hyper-libretro-core-beetle-psx",
- "apollo-hyper-libretro-core-beetle-vb",
- "apollo-hyper-libretro-core-beetle-wswan",
- "apollo-hyper-libretro-core-freechaf",
- "apollo-hyper-libretro-core-freeintv",
- "apollo-hyper-libretro-core-gearcoleco",
- "apollo-hyper-libretro-core-handy",
- "apollo-hyper-libretro-sys",
  "apollo-io-cli",
  "apollo-language-server",
  "apollo-launchpad",
@@ -24948,8 +24933,6 @@ dependencies = [
  "between",
  "between-us",
  "beul",
- "beuvy",
- "beuvy-runtime",
  "beve",
  "bevi",
  "bevier",
@@ -35709,27 +35692,14 @@ dependencies = [
  "capybara-etc",
  "capybara-util",
  "car",
- "car-a2ui",
- "car-accounts",
- "car-automation",
  "car-build-id",
  "car-go",
  "car-home",
- "car-identity",
  "car-inference-types",
  "car-ir",
- "car-nlp",
  "car-parser",
  "car-parser-bom",
  "car-parser-deepmap2",
- "car-peers",
- "car-permissions",
- "car-state",
- "car-telemetry",
- "car-topology",
- "car-ui-agent",
- "car-validator",
- "car-verify",
  "car-winenv",
  "car_registration",
  "caracall",
@@ -40073,7 +40043,6 @@ dependencies = [
  "chair-rb",
  "chairmark",
  "chaka",
- "chakana",
  "chakracore",
  "chakracore-sys",
  "chalk",
@@ -43162,13 +43131,10 @@ dependencies = [
  "cli-budget-tracker",
  "cli-builder-macros",
  "cli-candlestick-chart",
- "cli-chess-rs",
  "cli-clap-example",
  "cli-clipboard",
  "cli-colors",
  "cli-command",
- "cli-commands",
- "cli-commons",
  "cli-completion",
  "cli-config",
  "cli-contract",
@@ -44055,17 +44021,6 @@ dependencies = [
  "cloudfront-policy-signer",
  "cloudfs",
  "cloudi",
- "cloudiful-bevy-camera",
- "cloudiful-bevy-input",
- "cloudiful-bevy-localization 0.4.0",
- "cloudiful-bevy-outline",
- "cloudiful-bevy-settings",
- "cloudiful-config",
- "cloudiful-docling-convert",
- "cloudiful-notifier",
- "cloudiful-rate-limiter",
- "cloudiful-scheduler",
- "cloudiful-server",
  "cloudillo",
  "cloudillo-action",
  "cloudillo-admin",
@@ -176571,145 +176526,6 @@ dependencies = [
  "moirai-runtime 0.10.0",
  "serde 1.0.229",
  "thiserror 2.0.21",
-]
-
-[[package]]
-name = "apollo-hyper-api-interface"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9b3b960d0beb966288f40cbcfc7857ecb1a6c020c29ea15a65c8881b35c079a4"
-dependencies = [
- "apollo-hyper-libretro-bindings",
-]
-
-[[package]]
-name = "apollo-hyper-api-standard"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cf2ae2030ca614a895fe4d1ef563a16bd01f75ddc4bf768148928e335db6427a"
-
-[[package]]
-name = "apollo-hyper-frontend-macroquad"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3d8fcbb5146537f4bcb81ef33ce0adf40ce7369c826ddaa41b9da311ee646543"
-dependencies = [
- "apollo-hyper-api-interface",
-]
-
-[[package]]
-name = "apollo-hyper-libretro-bindings"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dadeebda65be2ad29d33bf1b24103438ccecf2c62b1bed7edfc0cb7822ac0d0a"
-dependencies = [
- "apollo-hyper-api-standard",
- "apollo-hyper-libretro-sys",
- "lazy_static 1.5.1",
- "libc 0.2.191",
- "libloading 0.7.4",
- "printf-compat 0.1.1",
-]
-
-[[package]]
-name = "apollo-hyper-libretro-build"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e435a42c3cfa1a215efbd0e606d9bd9ee69115328c397f65e71f80032c9b478f"
-dependencies = [
- "ci_info 0.14.15",
- "glob 0.3.4",
- "owo-colors 3.5.0",
-]
-
-[[package]]
-name = "apollo-hyper-libretro-core-a5200"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e1933a579eecdef5d25d7bd432dbc5d1d4e8686b93ffd48e125113e883f3a8ce"
-dependencies = [
- "apollo-hyper-libretro-build",
-]
-
-[[package]]
-name = "apollo-hyper-libretro-core-beetle-ngb"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c7781239b460b70ecbe9c99daacbf99913e3f62e7e93a842b74efe1154f6d711"
-dependencies = [
- "apollo-hyper-libretro-build",
-]
-
-[[package]]
-name = "apollo-hyper-libretro-core-beetle-psx"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2852bd4b5cf3c9545b3a56ff4d19fde0319f4bcfcc0c69219ed3c30fdf68ddef"
-dependencies = [
- "apollo-hyper-libretro-build",
-]
-
-[[package]]
-name = "apollo-hyper-libretro-core-beetle-vb"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5bf99dead0e886ae80da6ae23f9055d99f323c3428e217e1dd78ea534e5f5044"
-dependencies = [
- "apollo-hyper-libretro-build",
-]
-
-[[package]]
-name = "apollo-hyper-libretro-core-beetle-wswan"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "179ca69aebe73e8dea0aa350e16641cf0d209c465a64f0928dbe0bd3fecd55c4"
-dependencies = [
- "apollo-hyper-libretro-build",
-]
-
-[[package]]
-name = "apollo-hyper-libretro-core-freechaf"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a6d1ee94c6c5038b3bdd001ec84ac0b2142fdb4a611ba2c7038581d1b993d075"
-dependencies = [
- "apollo-hyper-libretro-build",
-]
-
-[[package]]
-name = "apollo-hyper-libretro-core-freeintv"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "936172d50685798e416720e6205d9dd82d4b518c88ca5d383fdd330628edc02b"
-dependencies = [
- "apollo-hyper-libretro-build",
-]
-
-[[package]]
-name = "apollo-hyper-libretro-core-gearcoleco"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1b734b107bfc7b436490124d8d9d135e5c207ca306b33d9ed72bbbaaba33a7e5"
-dependencies = [
- "apollo-hyper-libretro-build",
-]
-
-[[package]]
-name = "apollo-hyper-libretro-core-handy"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7854a7e82acff63c2669c52fbef0504c3c212df5428774a645bb1d29ae2fa598"
-dependencies = [
- "apollo-hyper-libretro-build",
-]
-
-[[package]]
-name = "apollo-hyper-libretro-sys"
-version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e37947bd2102969725c8169855a6c6ae623d1c67e87662791f07124010c68d98"
-dependencies = [
- "libc 0.2.191",
 ]
 
 [[package]]
@@ -347708,33 +347524,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d3c3baedf037b161e69da9200947329f52afa3b6e1cdbe6f344d6aa350fedd2f"
 
 [[package]]
-name = "beuvy"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f01287dadb29aa9926f732fe407ecdf5bf9071fd1e8adffa5eb57c8a08f504d"
-dependencies = [
- "beuvy-runtime",
- "bevy 0.18.1",
- "cloudiful-bevy-localization 0.1.2",
- "roxmltree 0.21.2",
- "serde 1.0.229",
-]
-
-[[package]]
-name = "beuvy-runtime"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "de6622c7519df6ca88823c0d718be396c4950b36d0bf467e0b9c24d63790c54b"
-dependencies = [
- "arboard",
- "bevy 0.18.1",
- "cloudiful-bevy-localization 0.1.2",
- "cosmic-text 0.16.0",
- "serde 1.0.229",
- "unicode-segmentation 1.13.3",
-]
-
-[[package]]
 name = "beve"
 version = "10.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -497208,46 +496997,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "car-a2ui"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e379893ed11bf3971121880dc549abac80df4127709506585fe4fcd942b519ad"
-dependencies = [
- "chrono 0.4.45",
- "json-patch 4.2.0",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tokio 1.54.1",
-]
-
-[[package]]
-name = "car-accounts"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "914c4d3ec765ab469f718937a86642b1ed1a3d06a3c3c83afb149fc3da560c17"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tracing",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-automation"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e8b1fb7504c351d3f5c9103e695ceee01bdcfdcae9f06c8f1861bf8f9fcd9221"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tokio 1.54.1",
- "tracing",
-]
-
-[[package]]
 name = "car-build-id"
 version = "0.60.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -497275,17 +497024,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "car-identity"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c298588d497c3529b9bbf1f28f77ad21c8c650c6fd01dcfc9980fcc4fb83c666"
-dependencies = [
- "car-home",
- "serde 1.0.229",
- "serde_json 1.0.154",
-]
-
-[[package]]
 name = "car-inference-types"
 version = "0.60.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -497308,21 +497046,6 @@ dependencies = [
  "serde_json 1.0.154",
  "thiserror 2.0.21",
  "uuid 1.29.1",
-]
-
-[[package]]
-name = "car-nlp"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "017454ffc482204c4c0f51f0cbeaa6a3d830f93cdd41b3df5f6bc8a12728ed88"
-dependencies = [
- "objc2 0.6.5",
- "objc2-foundation 0.3.2",
- "objc2-natural-language",
- "serde 1.0.229",
- "thiserror 2.0.21",
- "unicode-segmentation 1.13.3",
- "whatlang 0.16.4",
 ]
 
 [[package]]
@@ -497362,110 +497085,6 @@ dependencies = [
  "lzfse_rust",
  "lzvn",
  "thiserror 2.0.21",
-]
-
-[[package]]
-name = "car-peers"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7443a1ca102e7b6a2eae459c62d5ca0f1872fa48b0c4a14ca9272acbe34be3ff"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tracing",
- "uuid 1.29.1",
-]
-
-[[package]]
-name = "car-permissions"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d9f775ad1ba1955dc8057045a72d30f4c78786ed6533ef7401ff2c5d3cbb2a3a"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tracing",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-state"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "12e3c45b0350f511034a8eade279a85b2db6204151c59fa8a7f6ffa783a91cca"
-dependencies = [
- "car-ir",
- "chrono 0.4.45",
- "parking_lot 0.12.5",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "tokio 1.54.1",
- "tracing",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-telemetry"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "668b273136d1b18cdb3eecb4414c5f158eb16e6031fedbb9c579909a7e0dce3e"
-dependencies = [
- "opentelemetry 0.28.0",
- "opentelemetry-otlp 0.28.0",
- "opentelemetry_sdk 0.28.0",
- "tracing",
- "tracing-opentelemetry 0.29.0",
- "tracing-subscriber 0.3.23",
-]
-
-[[package]]
-name = "car-topology"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c4c48d51e32bbe68ee3b7f4ecb13031b2dc14f124cb97370a0fabd80985a869a"
-dependencies = [
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "car-ui-agent"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "126b6a65d7fa9fdbaa643e74a2f07119878320a539ff37fcd490a5e22f619d61"
-dependencies = [
- "car-a2ui",
- "chrono 0.4.45",
- "dashmap 6.2.1",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "thiserror 2.0.21",
- "tracing",
-]
-
-[[package]]
-name = "car-validator"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8a30ea5a170920431f081f8313003a8445054d0d06a4e4ff1f808d2f1e4225df"
-dependencies = [
- "car-ir",
- "jsonschema 0.30.0",
- "serde_json 1.0.154",
-]
-
-[[package]]
-name = "car-verify"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e651f23e4e5116b0e1c451bc4eee023763d36113ceeb99b94c224a37f8efaa91"
-dependencies = [
- "car-ir",
- "serde 1.0.229",
- "serde_json 1.0.154",
 ]
 
 [[package]]
@@ -554542,12 +554161,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "66c9465367beb2b06277948ddd8a3248afba6ccb5cafbc204e396d8bad0b9e91"
 
 [[package]]
-name = "chakana"
-version = "0.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a5d25bb0bdbb62b705218b4e221a5ec67ac3c0ba5e7abe07bc835cca86c5c135"
-
-[[package]]
 name = "chakracore"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -596411,12 +596024,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cli-chess-rs"
-version = "0.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c564e6c20998a99e29150daac7f49b37bc0d69515ab17033272b9eeac374d1c"
-
-[[package]]
 name = "cli-clap-example"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -596456,40 +596063,6 @@ dependencies = [
  "proc-macro2 1.0.107",
  "quote 1.0.47",
  "syn 2.0.119",
-]
-
-[[package]]
-name = "cli-commands"
-version = "3.7.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b9356b01930e03e2248bdce667f15632c65428182c78fbeb20c39b92008746d7"
-dependencies = [
- "ctrlc",
- "dirs 7.0.0",
- "dispatcher-lint-arwaky",
- "serde_json 1.0.154",
- "shared-lint-arwaky",
- "tracing",
-]
-
-[[package]]
-name = "cli-commons"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f8b2421aa4fbc32362916543c283b0e248e35557334bb5fa8d272bb4781b8742"
-dependencies = [
- "async-trait",
- "console 0.16.6",
- "dirs 6.0.0",
- "indicatif 0.18.6",
- "indoc 2.0.8",
- "license",
- "miette 7.6.0",
- "serde 1.0.229",
- "spdx 0.13.6",
- "thiserror 2.0.21",
- "toml 1.2.1+spec-1.1.0",
- "which 8.0.6",
 ]
 
 [[package]]
@@ -608048,147 +607621,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "14f44fd0a8fffe3a5eecc9bc1e8c09a83728d4c2508b6ba167da702829724b0b"
 dependencies = [
  "erlang_rs",
-]
-
-[[package]]
-name = "cloudiful-bevy-camera"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b8375c0eb7ed3f3ad5af9971961199c892b0808a05e7727c1b96b50577d1acc5"
-dependencies = [
- "bevy 0.20.1",
-]
-
-[[package]]
-name = "cloudiful-bevy-input"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72950aa3a9e915c1e73054610a72ea0182606cab03ffb13fa9daae6a9c44387f"
-dependencies = [
- "bevy 0.20.1",
-]
-
-[[package]]
-name = "cloudiful-bevy-localization"
-version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "23909b05427b74e93bf03172da59bd3062f1edbd1fd7ef9edc66aeb21557e46f"
-dependencies = [
- "bevy 0.18.1",
- "serde 1.0.229",
- "toml 1.2.1+spec-1.1.0",
-]
-
-[[package]]
-name = "cloudiful-bevy-localization"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "63fe3bf2b63e7a5925a9ed0a5b32e35b4c8f51eeb6c7c33a699a362cb789b119"
-dependencies = [
- "bevy 0.20.1",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "toml 1.2.1+spec-1.1.0",
- "yaml_serde",
-]
-
-[[package]]
-name = "cloudiful-bevy-outline"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3fd65018405fd312f74629e82d1ec085ed96478c93d294bdd541901310777e3c"
-dependencies = [
- "bevy 0.20.1",
-]
-
-[[package]]
-name = "cloudiful-bevy-settings"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "37bddfa91c1be382241196c69ef5845ac46ebf1939e3a71c1ce6be55ffaa38e5"
-dependencies = [
- "bevy 0.20.1",
- "bevy-persistent",
- "serde 1.0.229",
-]
-
-[[package]]
-name = "cloudiful-config"
-version = "0.6.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bdd97023d2d81fd1f8129a72c76ffb5d6ec5fbb60d86f990db7cdb94b63a69be"
-dependencies = [
- "dotenvy",
- "postgres 0.19.14",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "toml 1.2.1+spec-1.1.0",
-]
-
-[[package]]
-name = "cloudiful-docling-convert"
-version = "0.3.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4d00d0a0a2300025ef7b69d0b593d3f6f2525e22f4489857d173abb2ac441503"
-dependencies = [
- "bytes 1.12.1",
- "futures 0.3.34",
- "log 0.4.35",
- "reqwest 0.13.5",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "tokio 1.54.1",
-]
-
-[[package]]
-name = "cloudiful-notifier"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f95995fc075572ce05a20eedbbc928f6facfde648648c42e2edd846004accb6a"
-dependencies = [
- "base64 0.23.1",
- "hmac 0.13.0",
- "lettre 0.11.23",
- "reqwest 0.13.5",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.11.1",
- "urlencoding 2.1.3",
-]
-
-[[package]]
-name = "cloudiful-rate-limiter"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e3ea862215879e216704a01e18ec3b85a5d891130e72c888ff8689b4fd0fcc53"
-dependencies = [
- "async-trait",
- "tokio 1.54.1",
-]
-
-[[package]]
-name = "cloudiful-scheduler"
-version = "0.4.12"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2a92f8dc860774e50bbdbe92780d130f129f5562ebb231a514ba6718e430d15f"
-dependencies = [
- "chrono 0.4.45",
- "chrono-tz 0.10.4",
- "cron 0.16.0",
- "log 0.4.35",
- "tokio 1.54.1",
-]
-
-[[package]]
-name = "cloudiful-server"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e05958b22b549338883f171ecda7b82296e69444d769873a56601cbccec506bf"
-dependencies = [
- "http 1.5.0",
- "log 0.4.35",
- "rustls 0.23.46",
- "rustls-pemfile 2.2.0",
 ]
 
 [[package]]
@@ -735267,21 +734699,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "dispatcher-lint-arwaky"
-version = "3.7.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ac035d9bfe714a01a32f70951daa57db08df4b831311b3b902e5397b2a5a680d"
-dependencies = [
- "ctrlc",
- "dirs 7.0.0",
- "regex 1.13.1",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "shared-lint-arwaky",
- "tracing",
-]
-
-[[package]]
 name = "display-info"
 version = "0.4.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -839333,19 +838750,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "objc2-natural-language"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "43f3395c4eda23486f1ca42da8256021a99cf94ebe3cf189bfafeb7e197f8a6d"
-dependencies = [
- "bitflags 2.13.2",
- "block2 0.6.2",
- "objc2 0.6.5",
- "objc2-core-ml",
- "objc2-foundation 0.3.2",
-]
-
-[[package]]
 name = "objc2-open-directory"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -843941,20 +843345,6 @@ dependencies = [
 
 [[package]]
 name = "opentelemetry-http"
-version = "0.28.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a8863faf2910030d139fb48715ad5ff2f35029fc5f244f6d5f689ddcf4d26253"
-dependencies = [
- "async-trait",
- "bytes 1.12.1",
- "http 1.5.0",
- "opentelemetry 0.28.0",
- "reqwest 0.12.28",
- "tracing",
-]
-
-[[package]]
-name = "opentelemetry-http"
 version = "0.29.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "46d7ab32b827b5b495bd90fa95a6cb65ccc293555dcc3199ae2937d2d237c8ed"
@@ -844128,27 +843518,6 @@ dependencies = [
 
 [[package]]
 name = "opentelemetry-otlp"
-version = "0.28.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5bef114c6d41bea83d6dc60eb41720eedd0261a67af57b66dd2b84ac46c01d91"
-dependencies = [
- "async-trait",
- "futures-core 0.3.34",
- "http 1.5.0",
- "opentelemetry 0.28.0",
- "opentelemetry-http 0.28.0",
- "opentelemetry-proto 0.28.0",
- "opentelemetry_sdk 0.28.0",
- "prost 0.13.5",
- "reqwest 0.12.28",
- "thiserror 2.0.21",
- "tokio 1.54.1",
- "tonic 0.12.3",
- "tracing",
-]
-
-[[package]]
-name = "opentelemetry-otlp"
 version = "0.29.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d899720fe06916ccba71c01d04ecd77312734e2de3467fd30d9d580c8ce85656"
@@ -844270,18 +843639,6 @@ checksum = "a6e05acbfada5ec79023c85368af14abd0b307c015e9064d249b2a950ef459a6"
 dependencies = [
  "opentelemetry 0.27.1",
  "opentelemetry_sdk 0.27.1",
- "prost 0.13.5",
- "tonic 0.12.3",
-]
-
-[[package]]
-name = "opentelemetry-proto"
-version = "0.28.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "56f8870d3024727e99212eb3bb1762ec16e255e3e6f58eeb3dc8db1aa226746d"
-dependencies = [
- "opentelemetry 0.28.0",
- "opentelemetry_sdk 0.28.0",
  "prost 0.13.5",
  "tonic 0.12.3",
 ]

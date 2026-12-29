@@ -14957,8 +14957,6 @@ dependencies = [
  "zstar-cli",
  "zstats",
  "zstud-sys",
- "zsuite-finder",
- "zsuite-sealed",
  "zte-cpe-rs",
  "ztensor",
  "ztensor-cli",
@@ -853514,52 +853512,6 @@ dependencies = [
  "bindgen 0.66.1",
  "cc",
  "libc 0.2.191",
-]
-
-[[package]]
-name = "zsuite-finder"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "27c3ffddb451aae4c6aea286196823763a4b873c58df0fdbc7d0345cf383a30e"
-dependencies = [
- "ndarray 0.16.1",
- "ort",
- "ort-sys",
- "serde 1.0.229",
- "sha2 0.10.9",
- "tokenizers 0.21.4",
- "zsuite-veil",
-]
-
-[[package]]
-name = "zsuite-sealed"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "de94826c2a3a8a8f23ed0dfaab8a956a5b2b7ecccb09b28c6aa6068b8eec9a0e"
-dependencies = [
- "keyring 4.2.0",
- "model2vec-rs 0.3.0",
- "rusqlite",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.10.9",
- "zsuite-finder",
- "zsuite-veil",
-]
-
-[[package]]
-name = "zsuite-veil"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "206c1596b617769ba6555360f736469aaba48dd4bc125ccbde5c7c44dbbf97eb"
-dependencies = [
- "aho-corasick 1.1.5",
- "oxrdf 0.3.5",
- "oxrdfio",
- "regex 1.13.1",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "unicode-normalization",
 ]
 
 [[package]]
