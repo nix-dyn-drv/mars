@@ -610,10 +610,6 @@ dependencies = [
  "scone",
  "scone-ecs",
  "sdk-agent",
- "sdl-main-wrapper",
- "sdl-mixer-sys",
- "sdl-sys-bindgen",
- "sdl-ttf-sys",
  "sdsl",
  "segment_analytics",
  "semi-persistent-containers-verus",
@@ -39706,53 +39702,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "80483c429469dbe0ea523bbce62b49ffaed405469925f4e27cac185eb624da1b"
 dependencies = [
  "anchor-lang",
-]
-
-[[package]]
-name = "sdl-build-helper"
-version = "0.1.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d4325d51781f95f93059bdede3e33f94d77687b911f07810444dcd31999827e1"
-dependencies = [
- "cc",
-]
-
-[[package]]
-name = "sdl-main-wrapper"
-version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f60702855c23e547538555890fdc229c443ef617b4adbe5f4bfbec0695aadcb"
-dependencies = [
- "sdl-sys-bindgen",
-]
-
-[[package]]
-name = "sdl-mixer-sys"
-version = "0.1.7+3.2.4-72a81869b45e249e8e67102db4e98dd2441f05a1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4f4c37fc1eecc9c1aceb43739f6fdd34d22539a7bb22426a47b44c70237d33b9"
-dependencies = [
- "sdl-build-helper",
- "sdl-sys-bindgen",
-]
-
-[[package]]
-name = "sdl-sys-bindgen"
-version = "0.1.7+3.4.18-829a65d769d935c4852f8159e964312c0957260a"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "43b05654f23640dfec4ebcf442e2d524a1ad8c393174f7d5765afaf39bb86cc7"
-dependencies = [
- "sdl-build-helper",
-]
-
-[[package]]
-name = "sdl-ttf-sys"
-version = "0.1.7+3.2.2-a1ce3670aec736ecbf0936c43f2f0cc53aa61e5b"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2487d7ed14278ec8c0bea835d6f6bf3ffc1812287a7c3700574efa14cfec92bc"
-dependencies = [
- "sdl-build-helper",
- "sdl-sys-bindgen",
 ]
 
 [[package]]

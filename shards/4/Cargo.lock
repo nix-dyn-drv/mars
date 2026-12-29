@@ -40985,7 +40985,6 @@ dependencies = [
  "sdk-gen-parser",
  "sdkms-cli",
  "sdkms-client",
- "sdl-build-helper",
  "sdl-keybridge",
  "sdl-sys",
  "sdl2-src",
@@ -687924,15 +687923,6 @@ name = "sdkms-client"
 version = "0.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "59ab0428e029968481fc5309d01efbe5dbac6f88209d4a859da0ad0b720bbcc4"
-
-[[package]]
-name = "sdl-build-helper"
-version = "0.1.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d4325d51781f95f93059bdede3e33f94d77687b911f07810444dcd31999827e1"
-dependencies = [
- "cc",
-]
 
 [[package]]
 name = "sdl-keybridge"
