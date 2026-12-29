@@ -18,6 +18,7 @@
 12	deleted crate	phab-comments-to-md-0.2.0 is gone from crates.io (download answers 404)
 13	deleted crate	sdl-image-sys-0.1.7+3.4.8-0891fc30428b518e7d018677bd6fa95c1a50f4c6 is gone from crates.io (download answers 404)
 14	deleted crate	cloudiful-db-init-0.1.0 is gone from crates.io (download answers 404)
+15	planner limitation	theme-engine-ffi 0.10.0 has only cdylib and staticlib targets, which the planner does not handle yet
 16	deleted crate	ymw-0.0.1 is gone from crates.io (download answers 404)
 17	rustc too old	nil-core 0.8.5 and its sibling crates require rustc 1.101, the toolchain is 1.99.1
 18	deleted crate	Raf-rs-0.0.1 is gone from crates.io (download answers 404)
