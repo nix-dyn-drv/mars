@@ -228,10 +228,13 @@
                    GIT_AUTHOR_DATE='@0 +0000' GIT_COMMITTER_DATE='@0 +0000'
             git init -q -b mars
             git add -A
-            git commit -qm tinycbor
+            # no background maintenance: `git commit` detaches a `git maintenance run --auto`
+            # whose .git/objects/maintenance.lock may or may not still exist when the output
+            # is snapshotted, so two builds differed by that one file
+            git -c maintenance.auto=false -c gc.auto=0 commit -qm tinycbor
             # the index records inode numbers and ctimes of the checkout, different in every
             # sandbox; a clone needs only objects and refs
-            rm -f .git/index
+            rm -f .git/index .git/objects/maintenance.lock
           '';
           tinycborCache = pkgs.writeText "c2rust-tinycbor-cache.cmake" ''
             set(TINYCBOR_REPO "${tinycborGit}" CACHE STRING "" FORCE)
