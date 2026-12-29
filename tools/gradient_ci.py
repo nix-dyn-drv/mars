@@ -19,6 +19,15 @@ waits for it until it finishes or the deadline passes, and writes under --out:
                    built by the shard's own job and have no build of their own)
   build.log        the concatenation of logs/*.log
 
+--chunk N splits the list into evaluations of at most N shards (0 = one evaluation for the whole
+list), at most --parallel of them alive at a time. One failed planner import ends an evaluation
+for every shard in it, and the server's work per evaluation grows with the number of imports it
+waits on, so a few hundred shards per evaluation keep a full build from depending on one shard
+and one very large evaluation. evaluation.txt then has one line per chunk (the UUID, a tab, the
+chunk's shards) and --evaluation takes several UUIDs separated by commas: a follow-up run
+re-attaches each of its shards to the listed evaluation that covers it and starts new chunks
+for the rest. A chunk the server cannot start or be followed for is cut, not failed.
+
 pass: the shard's root build completed or came from a cache. fail: it failed, a dependency of it
 failed, it was aborted or skipped, or the attribute failed to evaluate (the message is its log).
 A shard the server still lists as queued or building at the deadline is cut, as is one the
@@ -34,6 +43,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -240,11 +250,77 @@ def write_log(out, shard, text):
         f.write(text)
 
 
+def covered(api, evaluation):
+    """The shards an existing evaluation covers, read back from its wildcard."""
+    e = api.get(f"/api/v1/evals/{evaluation}") or {}
+    return [a[len(ATTR_PREFIX):] for a in (e.get("wildcard") or "").split(",") if a.startswith(ATTR_PREFIX)]
+
+
+def plan_chunks(api, shards, reattach, chunk):
+    """[(evaluation or "", [shards])]: first the listed evaluations with the shards of this run
+    they cover, then new chunks of at most `chunk` shards for what is left."""
+    left, plan = list(shards), []
+    for evaluation in reattach:
+        try:
+            mine = set(covered(api, evaluation))
+        except ApiError as e:
+            print(f"::warning::evaluation {evaluation} cannot be read ({e}): its shards start anew")
+            continue
+        take = [s for s in left if s in mine]
+        if take:
+            plan.append((evaluation, take))
+            left = [s for s in left if s not in mine]
+    size = chunk if chunk > 0 else max(1, len(left))
+    for i in range(0, len(left), size):
+        plan.append(("", left[i:i + size]))
+    return plan
+
+
+def run_chunk(api, project, task, commit, evaluation, shards, deadline, out):
+    """One evaluation from start (or re-attach) to its results under `out`.
+    Returns (evaluation, passes, fails, cut); a chunk the server cannot serve is cut whole."""
+    os.makedirs(out, exist_ok=True)
+    try:
+        reattached = bool(evaluation)
+        evaluation = evaluation or start(api, project, task, commit, shards)
+    except ApiError as e:
+        print(f"::warning::could not start an evaluation for {len(shards)} shard(s): {e}")
+        return "", 0, 0, list(shards)
+    print(f"evaluation {evaluation}: {len(shards)} shard(s) of {commit[:10]}" + (" (re-attached)" if reattached else ""),
+          flush=True)
+    try:
+        wait(api, evaluation, deadline)
+        passes, fails, cut = collect(api, project, task, evaluation, shards, out)
+    except ApiError as e:
+        print(f"::warning::lost the server while following evaluation {evaluation}: {e}")
+        return evaluation, 0, 0, list(shards)
+    return evaluation, passes, fails, cut
+
+
+def merge(out, parts):
+    """Fold the chunks' result directories into `out`, the layout a single evaluation writes."""
+    os.makedirs(os.path.join(out, "logs"), exist_ok=True)
+    for name in ("status.tsv", "build.log"):
+        with open(os.path.join(out, name), "w") as f:
+            for part in parts:
+                path = os.path.join(part, name)
+                if os.path.isfile(path):
+                    with open(path) as g:
+                        f.write(g.read())
+    for part in parts:
+        logs = os.path.join(part, "logs")
+        for name in (os.listdir(logs) if os.path.isdir(logs) else []):
+            os.replace(os.path.join(logs, name), os.path.join(out, "logs", name))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--commit", required=True, help="the commit to evaluate")
-    ap.add_argument("--evaluation", default="", help="re-attach to this evaluation instead of starting one")
+    ap.add_argument("--evaluation", default="",
+                    help="re-attach to these evaluations (comma separated) instead of starting new ones")
     ap.add_argument("--deadline", type=float, required=True, help="epoch seconds; unfinished shards are cut then")
+    ap.add_argument("--chunk", type=int, default=0, help="shards per evaluation (0: one evaluation)")
+    ap.add_argument("--parallel", type=int, default=2, help="evaluations alive at a time")
     ap.add_argument("--out", default=".")
     ap.add_argument("shards", nargs="+")
     args = ap.parse_args()
@@ -257,21 +333,41 @@ def main():
     task = os.environ.get("MARS_GRADIENT_TASK", "") or "ci"
     shards = list(dict.fromkeys(args.shards))
     os.makedirs(args.out, exist_ok=True)
-    try:
-        evaluation = args.evaluation or start(api, project, task, args.commit, shards)
-    except ApiError as e:
-        print(f"::error::could not start the evaluation: {e}")
-        return 1
+    reattach = [e for e in args.evaluation.replace(",", " ").split() if e]
+    plan = plan_chunks(api, shards, reattach, args.chunk)
+    if len(plan) > 1:
+        print(f"{len(shards)} shard(s) in {len(plan)} evaluation(s), {max(1, args.parallel)} at a time")
+    parts = [os.path.join(args.out, ".chunks", str(i)) for i in range(len(plan))]
+    results = [None] * len(plan)
+    gate = threading.Semaphore(max(1, args.parallel))
+
+    def work(i):
+        with gate:
+            if time.time() >= args.deadline:  # the ceiling passed before this chunk's turn
+                results[i] = ("", 0, 0, list(plan[i][1]))
+                return
+            results[i] = run_chunk(api, project, task, args.commit, plan[i][0], plan[i][1], args.deadline, parts[i])
+
+    threads = [threading.Thread(target=work, args=(i,)) for i in range(len(plan))]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    merge(args.out, parts)
+    passes = sum(r[1] for r in results)
+    fails = sum(r[2] for r in results)
+    cut = [s for r in results for s in r[3]]
+    with open(os.path.join(args.out, "cut.txt"), "w") as f:
+        for shard in cut:
+            f.write(f"{shard}\n")
     with open(os.path.join(args.out, "evaluation.txt"), "w") as f:
-        f.write(evaluation + "\n")
-    print(f"evaluation {evaluation}: {len(shards)} shard(s) of {args.commit[:10]}" + (" (re-attached)" if args.evaluation else ""))
-    try:
-        wait(api, evaluation, args.deadline)
-        passes, fails, cut = collect(api, project, task, evaluation, shards, args.out)
-    except ApiError as e:
-        print(f"::error::lost the server while following the evaluation: {e}")
-        return 1
+        for (_, chunk_shards), r in zip(plan, results):
+            if r[0]:
+                f.write(f"{r[0]}\t{' '.join(chunk_shards)}\n")
     print(f"{passes} pass / {fails} fail / {len(cut)} cut")
+    if not any(r[0] for r in results):
+        print("::error::no evaluation could be started or followed")
+        return 1
     return 0
 
 

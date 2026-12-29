@@ -26,6 +26,8 @@
 #   MARS_SLURM_API_HOST  the restapi load balancer's DNS name (internal, inside the tunnel); the
 #                        secret of the same name wins when set, so the name stays out of logs
 #   MARS_NSH_SSH_USER    the user of the workers' port-2222 login (default nsh)
+#   MARS_GRADIENT_CHUNK  shards per evaluation (default 300): a run's list is built as that many
+#                        evaluations of the commit, two alive at a time (tools/gradient_ci.py)
 #   MARS_WG_PEERS        how many of the MARS_WG_CONF_<n> peers the runs share (default 4, at
 #                        most the number of configs set): that many runs build at the same time
 #   MARS_GRADIENT_PROJECT, MARS_GRADIENT_TASK  the server's project and the task its evaluations
@@ -307,6 +309,7 @@ jobs:
         env:
           SHARDS: ${{ needs.plan.outputs.shards }}
           EVALUATION: ${{ inputs.evaluation }}
+          CHUNK: ${{ vars.MARS_GRADIENT_CHUNK || '300' }}
           EVENT: ${{ github.event_name }}
           MODE: ${{ needs.plan.outputs.mode }}
           MARS_GRADIENT_API_KEY: ${{ secrets.MARS_GRADIENT_API_KEY }}
@@ -318,13 +321,16 @@ jobs:
           # logs/<shard>.log, build.log, cut.txt and evaluation.txt (see its docstring).
           BUILD_CEILING=18600 # 5 h 10 min
           DEADLINE=$(( JOB_START + BUILD_CEILING ))
+          # A long list goes to the server as several evaluations of CHUNK shards, two alive at
+          # a time: one failed planner import ends an evaluation for all its shards, and the
+          # server's work per evaluation grows with the imports it waits on.
           python3 -I tools/gradient_ci.py --commit "$COMMIT" --deadline "$DEADLINE" \
-            ${EVALUATION:+--evaluation "$EVALUATION"} --out . $SHARDS
+            --chunk "$CHUNK" ${EVALUATION:+--evaluation "$EVALUATION"} --out . $SHARDS
           fails=$(awk '$2=="fail"' status.tsv | wc -l)
           passes=$(( $(wc -l < status.tsv) - fails ))
           cut=$(wc -l < cut.txt)
           {
-            echo "## $passes pass / $fails fail / $cut cut at the ceiling (evaluation $(cat evaluation.txt))"
+            echo "## $passes pass / $fails fail / $cut cut at the ceiling (evaluation $(cut -f1 evaluation.txt | paste -sd' '))"
             awk '$2=="fail"{printf "%s ", $1}' status.tsv; echo
             grep -E "^error: (build of|builder for)" build.log | sed 's/^/- /' | head -30 || true
             [ "$cut" -eq 0 ] || { echo; echo "cut, a follow-up run finishes them: $(tr '\n' ' ' < cut.txt)"; }
@@ -396,7 +402,9 @@ jobs:
           mkdir -p statuses
           gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'shard-status-*' --dir statuses || true
           cut=$(cat statuses/*/cut.txt 2>/dev/null | sort -un | tr '\n' ' ' | sed 's/ $//')
-          evaluation=$(cat statuses/*/evaluation.txt 2>/dev/null | head -1)
+          # every chunk's evaluation: the follow-up run re-attaches its shards to the ones that
+          # cover them (evaluation.txt: one line per chunk, the UUID first)
+          evaluation=$(cut -f1 statuses/*/evaluation.txt 2>/dev/null | paste -sd,)
           if [ -z "$cut" ]; then echo "nothing cut at the ceiling: the chain is complete"; exit 0; fi
           echo "$(wc -w <<<"$cut") shard(s) cut at the ceiling: $cut"
           if [ "$HOP" -ge "$CHAIN_MAX" ]; then
