@@ -263,24 +263,44 @@ jobs:
             "http://$SLURM_API_HOST:6820/slurm/v0.0.43/ping" >/dev/null
           echo "slurmrestd reachable"
           # The server lives inside the cluster with no address of its own outside it: forward a
-          # local port to it through the port-2222 login of a worker (the node list from
-          # slurmrestd; the first node that answers is used). The forward runs as root with the
-          # key in root's home and outlives this step.
+          # local port to it through the port-2222 login of a worker. Workers come and go (an
+          # update replaces them, the cluster scales), so a keeper holds the forward for the whole
+          # job: it asks slurmrestd for the nodes, forwards through the first that answers and,
+          # when that login ends, starts over with a fresh node list. It runs as root with the key
+          # in root's home and outlives this step; the client rides out the gap (tools/gradient_ci.py).
           sudo install -d -m 700 /root/.ssh
           printf '%s\n' "$NSH_SSH_KEY" | sudo install -m 600 /dev/stdin /root/.ssh/id_ed25519
-          nodes=$(curl -fsS --max-time 30 -H "X-SLURM-USER-TOKEN: $NSH_JWT" \
-            "http://$SLURM_API_HOST:6820/slurm/v0.0.43/nodes" \
-            | jq -r '.nodes[] | select(((.state // []) | index("DOWN")) == null) | .address // .hostname')
-          for node in $nodes; do
-            if sudo ssh -i /root/.ssh/id_ed25519 -p 2222 -o BatchMode=yes -o ConnectTimeout=15 \
-                 -o StrictHostKeyChecking=accept-new -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 \
-                 -f -N -L "127.0.0.1:3300:$GRADIENT_HOP" "$NSH_SSH_USER@$node" 2>/dev/null; then
-              echo "the build service answers through a worker's port forward"
-              break
-            fi
+          printf '%s\n' "$NSH_JWT" | sudo install -m 600 /dev/stdin /root/.ssh/slurm-jwt
+          sudo tee /usr/local/bin/build-service-forward >/dev/null <<'KEEPER'
+          #!/usr/bin/env bash
+          # usage: build-service-forward <slurmrestd host> <user> <host:port of the build service>
+          api=$1 user=$2 hop=$3
+          while true; do
+            nodes=$(curl -fsS --max-time 30 -H "X-SLURM-USER-TOKEN: $(cat /root/.ssh/slurm-jwt)" \
+              "http://$api:6820/slurm/v0.0.43/nodes" \
+              | jq -r '.nodes[] | select(((.state // []) | index("DOWN")) == null) | .address // .hostname')
+            for node in $nodes; do
+              # stays in the foreground while the login lives; a failed login returns at once
+              ssh -i /root/.ssh/id_ed25519 -p 2222 -o BatchMode=yes -o ConnectTimeout=15 \
+                -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
+                -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 \
+                -N -L "127.0.0.1:3300:$hop" "$user@$node" 2>/dev/null && break
+            done
+            sleep 5
           done
-          curl -fsS --max-time 20 "http://127.0.0.1:3300/api/v1/projects/$MARS_GRADIENT_PROJECT" >/dev/null \
-            || { echo "::error::no worker answered for the port forward to the build service"; exit 1; }
+          KEEPER
+          sudo chmod 755 /usr/local/bin/build-service-forward
+          sudo nohup setsid /usr/local/bin/build-service-forward "$SLURM_API_HOST" "$NSH_SSH_USER" "$GRADIENT_HOP" \
+            >/dev/null 2>&1 </dev/null &
+          up=""
+          for _ in $(seq 1 30); do
+            if curl -fsS --max-time 10 "http://127.0.0.1:3300/api/v1/projects/$MARS_GRADIENT_PROJECT" >/dev/null 2>&1; then
+              up=1; break
+            fi
+            sleep 4
+          done
+          [ -n "$up" ] || { echo "::error::no worker answered for the port forward to the build service"; exit 1; }
+          echo "the build service answers through a worker's port forward"
           echo "MARS_GRADIENT_URL=http://127.0.0.1:3300" >> "$GITHUB_ENV"
 
       - name: Build shards on the cluster
@@ -346,7 +366,9 @@ jobs:
       - name: Tunnel down
         if: always()
         run: |
+          sudo pkill -f build-service-forward || true
           sudo pkill -f -- '-L 127.0.0.1:3300:' || true
+          sudo rm -f /root/.ssh/slurm-jwt /root/.ssh/id_ed25519
           [ -z "${TUNNEL:-}" ] || sudo wg-quick down wg0 || true
 
   continue:
