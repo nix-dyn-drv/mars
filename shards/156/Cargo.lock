@@ -14,12 +14,10 @@ dependencies = [
  "dark-crystal-web3-core",
  "dbus-async",
  "konomanoasa-tree-sitter-bash",
- "konomanoasa-tree-sitter-diagnostic-sh",
  "nifki-js",
  "petite_http",
  "picvec",
  "potluckdb",
- "table-editor",
  "toolbelt",
  "tree-sitter-angular-html",
  "tree-sitter-aspx",
@@ -171,12 +169,6 @@ dependencies = [
  "once_cell_polyfill",
  "windows-sys",
 ]
-
-[[package]]
-name = "anyhow"
-version = "1.0.104"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
 
 [[package]]
 name = "approx"
@@ -1828,16 +1820,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "konomanoasa-tree-sitter-diagnostic-sh"
-version = "0.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f02628ebecd536e9d4e087190c2ba63cd1acfb9b7ba881b9fa3ce952c001839f"
-dependencies = [
- "cc",
- "tree-sitter-language",
-]
-
-[[package]]
 name = "kurbo"
 version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3373,20 +3355,6 @@ dependencies = [
  "libc",
  "wasm-bindgen",
  "web-sys",
-]
-
-[[package]]
-name = "table-editor"
-version = "0.9.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bf9d0472c90860f73e47f4ea743262bb14cf833fd48103b21b460fcd43da7a12"
-dependencies = [
- "anyhow",
- "clap",
- "serde",
- "serde_json",
- "tiny_http",
- "windows-sys",
 ]
 
 [[package]]

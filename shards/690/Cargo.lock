@@ -1276,7 +1276,7 @@ checksum = "24ed7d232719eb5d21b9738035295141bc1b369bf6edabf03bf4e519a1449337"
 dependencies = [
  "anyhow",
  "clap 3.2.25",
- "console 0.15.11",
+ "console",
  "dialoguer",
  "dirs",
  "git-config",
@@ -1706,16 +1706,6 @@ dependencies = [
  "once_cell",
  "unicode-width 0.2.3",
  "windows-sys 0.59.0",
-]
-
-[[package]]
-name = "console"
-version = "0.16.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e96a4956774c13c126a8b5af4daa79384f4d826534c95a02d76afb39e2ab64e3"
-dependencies = [
- "encode_unicode",
- "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2524,7 +2514,7 @@ version = "0.10.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "59c6f2989294b9a498d3ad5491a79c6deb604617378e1cdc4bfc1c1361fe2f87"
 dependencies = [
- "console 0.15.11",
+ "console",
  "shell-words",
  "tempfile",
  "zeroize",
@@ -4162,7 +4152,7 @@ checksum = "6102d0646616737dd5dde46cd0b45f300d511c317d6275b5a9e7027d4387851d"
 dependencies = [
  "anyhow",
  "cargo-generate",
- "console 0.15.11",
+ "console",
  "custom-utils",
  "dialoguer",
  "dockerfile-parser",
@@ -4739,7 +4729,7 @@ version = "0.16.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2d207dc617c7a380ab07ff572a6e52fa202a2a8f355860ac9c38e23f8196be1b"
 dependencies = [
- "console 0.16.6",
+ "console",
  "lazy_static",
  "number_prefix",
  "regex",
@@ -6834,7 +6824,7 @@ dependencies = [
  "byteorder",
  "chrono",
  "chrono-tz 0.6.3",
- "console 0.15.11",
+ "console",
  "derive-into-owned",
  "digest 0.10.7",
  "educe",

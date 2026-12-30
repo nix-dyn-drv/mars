@@ -16,11 +16,9 @@ dependencies = [
  "jouet-graph",
  "lockyard",
  "lockyard-cloud-client",
- "maplibre-native-next",
  "mln-rs",
  "mln-rs-map",
  "mln-rs-platform-default",
- "mln-rs-render-test",
  "mln-rs-renderer",
  "mln-rs-storage-offline",
  "mln-rs-style",
@@ -6631,41 +6629,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "maplibre-native-next"
-version = "0.0.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "73ef4eb54674ddd43ef9bdad54b0cd04b24ce4ab10d23ac4eacf67cbe53c39d5"
-dependencies = [
- "bytemuck",
- "flate2",
- "image-webp",
- "maplibre-native-next-harfrust",
- "mlt-core",
- "png",
- "pollster",
- "regex",
- "rusqlite",
- "serde_json",
- "skrifa",
- "unicode-bidi",
- "ureq 3.5.1",
- "wgpu",
-]
-
-[[package]]
-name = "maplibre-native-next-harfrust"
-version = "0.15.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ddd16a6a9fce21a1ab7e972935d98b85a67748c6108ad56a6c13652293f057dc"
-dependencies = [
- "bitflags 2.13.2",
- "bytemuck",
- "read-fonts",
- "smallvec",
- "yoke",
-]
-
-[[package]]
 name = "markdown"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7138,12 +7101,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9e7ff32eae141e1c9fe2daa334190ed651c59929608c79006ec0a7797d14327b"
 
 [[package]]
-name = "mln-rs-pixelmatch"
-version = "0.0.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "21e97601ebfa1c2abfce7b07184008e56dac4a2022b267fe4109756a38463a15"
-
-[[package]]
 name = "mln-rs-platform-default"
 version = "0.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7198,33 +7155,6 @@ name = "mln-rs-rapidjson"
 version = "0.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0145cbed7537d41f6518bbe3a7000c1a6bda7e3ef87264662db56fb282198d16"
-
-[[package]]
-name = "mln-rs-render-test"
-version = "0.0.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "50e3216285ef394531f7afa1caa2f5742d7893a57f90e687488f32ecaeeed1cf"
-dependencies = [
- "mln-rs-actor",
- "mln-rs-conversion",
- "mln-rs-csscolorparser",
- "mln-rs-feature",
- "mln-rs-geojson",
- "mln-rs-geometry",
- "mln-rs-gfx",
- "mln-rs-map",
- "mln-rs-map-types",
- "mln-rs-pixelmatch",
- "mln-rs-platform-default",
- "mln-rs-platform-default-image",
- "mln-rs-renderer",
- "mln-rs-storage",
- "mln-rs-style",
- "mln-rs-util",
- "regex",
- "serde",
- "serde_json",
-]
 
 [[package]]
 name = "mln-rs-renderer"

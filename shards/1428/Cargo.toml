@@ -14,4 +14,3 @@ path = "/dev/null"
 [workspace]
 
 [dependencies]
-sylphx-keel-cli = "=0.1.6166"

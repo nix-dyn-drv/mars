@@ -227,7 +227,6 @@ dependencies = [
  "git-tree",
  "gitez",
  "gl_object",
- "glassy-ui",
  "gpui",
  "gpui-animation",
  "gpui-auto-update",
@@ -639,7 +638,6 @@ dependencies = [
  "upstream-module",
  "ursula-raft",
  "vampir",
- "vecview",
  "verdant-cache-mcp",
  "virtual-hosts-module",
  "visual-basm",
@@ -50783,15 +50781,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "glassy-ui"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "574c78b74603b300a4d4e961f866efdf2db307953e87f94c3f531085ca6c3cde"
-dependencies = [
- "gpui",
-]
-
-[[package]]
 name = "gleam-types"
 version = "0.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -74190,19 +74179,6 @@ dependencies = [
  "objc2-core-services",
  "walkdir",
  "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "notify-debouncer-full"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9dcf855483228259b2353f89e99df35fc639b2b2510d1166e4858e3f67ec1afb"
-dependencies = [
- "file-id",
- "log 0.4.35",
- "notify 7.0.0",
- "notify-types 1.0.1",
- "walkdir",
 ]
 
 [[package]]
@@ -122541,92 +122517,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "25e3bbfdfdcc4ea60ce183b1b45c936aacd69fe097ebf137984a32faf80e365b"
 dependencies = [
  "serde 1.0.229",
-]
-
-[[package]]
-name = "vecview"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c16c73eec8bf0ce228b8cbb8183cf7a42d1a8a74ea0d187bc589b57b97ad52d"
-dependencies = [
- "anyhow",
- "base64 0.22.1",
- "clap 4.6.7",
- "crossterm 0.29.0",
- "ctrlc",
- "image 0.25.10",
- "notify 8.2.2",
- "notify-debouncer-full 0.4.0",
- "toml 0.8.23",
- "vecview-core",
- "vecview-output",
- "vecview-pdf",
- "vecview-renderer",
- "vecview-svg",
-]
-
-[[package]]
-name = "vecview-core"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e0ca2f36a1be33c595c0ad46ba2daabae9174f072af32817e2a668b3ad5c2e22"
-dependencies = [
- "anyhow",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "vecview-output"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b55884f94ce18e5017bb12fa74cc885e5b5babe9cae5a17f7c514b522b7d04de"
-dependencies = [
- "anyhow",
- "base64 0.22.1",
- "crossterm 0.29.0",
- "flate2 1.1.11",
- "icy_sixel 0.5.1",
- "memmap2 0.9.12",
- "nix 0.29.0",
- "vecview-core",
-]
-
-[[package]]
-name = "vecview-pdf"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f4e0dd479ddfa1cee90b0d1a1658da45a60e93cd704903d54faca7511ff0355"
-dependencies = [
- "anyhow",
- "pdfium-render 0.9.5",
-]
-
-[[package]]
-name = "vecview-renderer"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6442879b594dc0c4870ae78dd6efa8e0074b8512636db528331bf78a40bb817f"
-dependencies = [
- "anyhow",
- "bytemuck",
- "lyon",
- "pollster 0.4.0",
- "vecview-core",
- "wgpu 29.0.4",
-]
-
-[[package]]
-name = "vecview-svg"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "14be88284f2104672202c0182c549e29f10c008b4378e6865393f710b9ae8dc2"
-dependencies = [
- "anyhow",
- "base64 0.22.1",
- "image 0.25.10",
- "regex 1.13.1",
- "usvg 0.47.0",
- "vecview-core",
 ]
 
 [[package]]

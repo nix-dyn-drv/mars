@@ -19,7 +19,6 @@ dependencies = [
  "ablavema",
  "acidalia",
  "acidalia_imgui",
- "adhammer",
  "adhammer-bloodhound",
  "adhammer-checks",
  "adhammer-collector",
@@ -885,64 +884,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e567177890eb1617b1f774005b66b26b2377afd138a2ca37aae7d8f0c81429d4"
 dependencies = [
  "gimli 0.34.0",
-]
-
-[[package]]
-name = "adhammer"
-version = "1.5.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ce0c14db7f5915657c25c25d2166b5ea5ad4e5d3ac332b3f04c4a80c3fcdd300"
-dependencies = [
- "adhammer-bloodhound",
- "adhammer-checks",
- "adhammer-collector",
- "adhammer-core",
- "adhammer-graph",
- "adhammer-kerberos",
- "adhammer-ldap",
- "adhammer-report",
- "adhammer-secrets",
- "adhammer-sysvol",
- "aes 0.8.4",
- "anyhow",
- "argon2",
- "base64 0.22.1",
- "cbc 0.1.2",
- "chacha20 0.9.1",
- "clap 4.6.7",
- "clap_complete",
- "clap_mangen 0.2.33",
- "dcerpc",
- "dialoguer 0.11.0",
- "dpapi-ng",
- "dpapi-offline",
- "ese-parser",
- "flate2 1.1.11",
- "hashglass",
- "hex 0.4.3",
- "hmac 0.12.1",
- "ipnet",
- "libc",
- "ms-crtd",
- "ms-drsr",
- "ms-icpr",
- "ntds-parse",
- "ntlmssp",
- "p12",
- "quick-xml 0.41.0",
- "rand 0.8.8",
- "rsa",
- "rustls 0.23.46",
- "rustls-native-certs",
- "serde 1.0.229",
- "serde_json",
- "sha2 0.10.9",
- "smb2-client",
- "tokio 1.54.1",
- "tokio-rustls 0.26.6",
- "tracing",
- "tracing-subscriber",
- "windows-sddl",
 ]
 
 [[package]]
@@ -7335,16 +7276,6 @@ checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
 
 [[package]]
 name = "clap_mangen"
-version = "0.2.33"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7e30ffc187e2e3aeafcd1c6e2aa416e29739454c0ccaa419226d5ecd181f2d78"
-dependencies = [
- "clap 4.6.7",
- "roff",
-]
-
-[[package]]
-name = "clap_mangen"
 version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "211d617eaa4b735c96c9e0228fcbdb5120ef623f2b8cb67ffb84c3e02dbc28a4"
@@ -10727,19 +10658,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "dialoguer"
-version = "0.11.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "658bce805d770f407bc62102fca7c2c64ceef2fbcb2b8bd19d2765ce093980de"
-dependencies = [
- "console 0.15.11",
- "shell-words",
- "tempfile",
- "thiserror 1.0.69",
- "zeroize",
-]
-
-[[package]]
 name = "diatomic-waker"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -11212,35 +11130,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "415b6ec780d34dcf624666747194393603d0373b7141eef01d12ee58881507d9"
 dependencies = [
  "phf 0.11.3",
-]
-
-[[package]]
-name = "dpapi-ng"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "53603152d1ba44766420e4e6c41344eaf3ddb242ed4164b63cc152d359ba2342"
-dependencies = [
- "aes-gcm 0.10.3",
- "aes-kw",
- "ms-gkdi",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "dpapi-offline"
-version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a870a065f7aad48caa50b2f727582e56ebfdb17c479588fbba37aa388c4fad5b"
-dependencies = [
- "aes 0.8.4",
- "cbc 0.1.2",
- "des",
- "hmac 0.12.1",
- "md4",
- "pbkdf2 0.12.2",
- "sha1 0.10.7",
- "sha2 0.10.9",
- "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -12670,12 +12559,6 @@ name = "escape-simd"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f0440157235aa4badd45ea073af8de2ba44ffead74bf8a7833b215533c36f08e"
-
-[[package]]
-name = "ese-parser"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f3f6c998362691244bea023acb3f585d220985057dd52e0cb26686a10e231764"
 
 [[package]]
 name = "esp-build"
@@ -18252,17 +18135,6 @@ dependencies = [
  "equivalent",
  "foldhash 0.2.0",
  "rustc-std-workspace-alloc",
-]
-
-[[package]]
-name = "hashglass"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9358dbc3d176d3ccf349c96d03a080313bb483b021cc57762a0875fca9250b3a"
-dependencies = [
- "memchr 2.8.3",
- "regex 1.13.1",
- "serde_json",
 ]
 
 [[package]]
@@ -24404,35 +24276,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ms-drsr"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b600024240fa0fa58d729fa9b1718c3502efc14b467cbcad76af805528c49fc0"
-dependencies = [
- "dcerpc",
- "des",
- "hex 0.4.3",
- "md-5 0.10.6",
- "ntlmssp",
- "windows-sddl",
-]
-
-[[package]]
-name = "ms-gkdi"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eb7632b1584b5656c48b5ce6e77f2a53341cde277278ada0cb630a78e80273bf"
-dependencies = [
- "aes-kw",
- "dcerpc",
- "hmac 0.12.1",
- "ms-ndr",
- "sha1 0.10.7",
- "sha2 0.10.9",
- "thiserror 2.0.21",
-]
-
-[[package]]
 name = "ms-icpr"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -26219,21 +26062,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c3b335231dfd352ffb0f8017f3b6027a4917f7df785ea2143d8af2adc66980ae"
 dependencies = [
  "winapi 0.3.9",
-]
-
-[[package]]
-name = "ntds-parse"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8d12ce1f74248a57ab17a881d9e5ba6cd6bbb252665ad91873ee9ff9480f4f78"
-dependencies = [
- "aes 0.8.4",
- "cbc 0.1.2",
- "cipher 0.4.4",
- "des",
- "md-5 0.10.6",
- "rc4",
- "sha2 0.10.9",
 ]
 
 [[package]]
@@ -28685,23 +28513,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "p12"
-version = "0.6.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d4873306de53fe82e7e484df31e1e947d61514b6ea2ed6cd7b45d63006fd9224"
-dependencies = [
- "cbc 0.1.2",
- "cipher 0.4.4",
- "des",
- "getrandom 0.2.17",
- "hmac 0.12.1",
- "lazy_static 1.5.1",
- "rc2",
- "sha1 0.10.7",
- "yasna",
-]
-
-[[package]]
 name = "p256"
 version = "0.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -28850,7 +28661,7 @@ dependencies = [
  "annotate-snippets",
  "clap 4.6.7",
  "clap_complete",
- "clap_mangen 0.3.3",
+ "clap_mangen",
  "clapdown",
  "crossbeam-channel 0.5.17",
  "dirs 7.0.0",
@@ -32871,15 +32682,6 @@ checksum = "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91"
 dependencies = [
  "crossbeam-deque 0.8.8",
  "crossbeam-utils 0.8.23",
-]
-
-[[package]]
-name = "rc2"
-version = "0.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "62c64daa8e9438b84aaae55010a93f396f8e60e3911590fcba770d04643fc1dd"
-dependencies = [
- "cipher 0.4.4",
 ]
 
 [[package]]
@@ -52376,12 +52178,6 @@ name = "yansi"
 version = "1.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cfe53a6657fd280eaa890a3bc59152892ffa3e30101319d168b781ed6529b049"
-
-[[package]]
-name = "yasna"
-version = "0.5.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e17bb3549cc1321ae1296b9cdc2698e2b6cb1992adfa19a8c72e5b7a738f44cd"
 
 [[package]]
 name = "yazi"

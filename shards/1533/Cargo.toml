@@ -15,4 +15,3 @@ path = "/dev/null"
 
 [dependencies]
 vibe_coding_tracker = "=2.2.2"
-znote = "=1.2.0"

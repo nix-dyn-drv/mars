@@ -121,7 +121,6 @@ dependencies = [
  "clmm-bindings",
  "clockwork-relayer-api",
  "clockwork-thread-program-v1",
- "cloudiful-db-init",
  "clwrap",
  "cmdhist",
  "coal-utils",
@@ -13823,17 +13822,6 @@ name = "clone_dyn_types"
 version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3f4f0e34968641cc21b39c159b7d07e8c0f573cbc0ef9cd59e452fe6774c0579"
-
-[[package]]
-name = "cloudiful-db-init"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d6677bc8a035f430195d94ca6f86572c960bd4a3196f3f936850e7dc18414921"
-dependencies = [
- "anyhow",
- "dotenvy",
- "sqlx",
-]
 
 [[package]]
 name = "clru"

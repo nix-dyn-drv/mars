@@ -59,7 +59,6 @@ dependencies = [
  "reloop-email",
  "rsvim_core",
  "sea-orm-sync",
- "simple_kv_store",
  "snuggle",
  "socksx",
  "solar_sonar_dev",
@@ -15205,21 +15204,6 @@ name = "simdutf8"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e"
-
-[[package]]
-name = "simple_kv_store"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5572293dd8d69ad42be3e11bbf2bdda70189fc1da2ca4ae4608a9dedc9e347c"
-dependencies = [
- "base64 0.22.1",
- "k8s-openapi",
- "kube",
- "rusqlite",
- "serde",
- "serde_json",
- "tokio",
-]
 
 [[package]]
 name = "siphasher"

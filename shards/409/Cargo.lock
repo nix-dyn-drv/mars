@@ -9,9 +9,7 @@ dependencies = [
  "clearhead",
  "clearhead_cli",
  "clearhead_core",
- "cli-debugger",
  "context-notation",
- "debugger-session",
  "easy-wgpu",
  "flowrlib",
  "gloss-geometry",
@@ -2504,22 +2502,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cli-debugger"
-version = "1.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "108163fc90bca5452998358bbd83b311b7741aa7d9b78efcd0942a7e163dc6d8"
-dependencies = [
- "clap",
- "debugger-session",
- "kaspa-consensus-core",
- "kaspa-txscript",
- "kaspa-txscript-errors",
- "silverscript-abi",
- "silverscript-debug-artifact",
- "silverscript-lang",
-]
-
-[[package]]
 name = "clipboard-win"
 version = "5.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3693,24 +3675,6 @@ name = "data-encoding"
 version = "2.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4583a4551df46e2792f82ceeac45e850d2e2d5debba0b91f102385cda5b11f06"
-
-[[package]]
-name = "debugger-session"
-version = "1.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d3a457a470b2d111bac731a5f98e8fcbdb7260f7d6981afc3b98a527fc768d36"
-dependencies = [
- "faster-hex 0.10.1",
- "kaspa-consensus-core",
- "kaspa-txscript",
- "kaspa-txscript-errors",
- "serde",
- "serde_json",
- "silverscript-abi",
- "silverscript-debug-artifact",
- "silverscript-lang",
- "thiserror 1.0.69",
-]
 
 [[package]]
 name = "defmt"

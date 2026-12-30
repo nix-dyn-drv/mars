@@ -244,7 +244,6 @@ dependencies = [
  "gfx_debug_draw",
  "gfx_text",
  "gh-backup",
- "gh-pr-comments",
  "ghbu",
  "git-ac",
  "git-calver",
@@ -34815,23 +34814,6 @@ dependencies = [
  "serde",
  "serde_derive",
  "tokio 1.54.1",
-]
-
-[[package]]
-name = "gh-pr-comments"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7fca7115f3433ad8c7227cbe31fa822b9696492e7e31c34921d5c484fc38491c"
-dependencies = [
- "anyhow",
- "clap 4.6.7",
- "git2",
- "regex 1.13.1",
- "reqwest 0.11.27",
- "serde",
- "serde_json",
- "tokio 1.54.1",
- "url",
 ]
 
 [[package]]

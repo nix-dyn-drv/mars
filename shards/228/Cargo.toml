@@ -15,7 +15,6 @@ path = "/dev/null"
 
 [dependencies]
 baibot = "=1.6.0"
-desk-exec-bin = "=1.0.2"
 lsd = "=1.2.0"
 luciene_sl = "=0.0.1"
 metadata-backup = "=0.1.0"

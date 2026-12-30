@@ -51,31 +51,6 @@ dependencies = [
  "blossom-rs",
  "blossom-server",
  "burn-central-experiment",
- "car-a2a",
- "car-active-planner",
- "car-agents",
- "car-builder",
- "car-connectors",
- "car-engine",
- "car-external-agents",
- "car-ffi-common",
- "car-inference",
- "car-mcp",
- "car-meeting",
- "car-memgine",
- "car-messaging",
- "car-multi",
- "car-parslee",
- "car-planner",
- "car-reason",
- "car-runtime",
- "car-sandbox",
- "car-scheduler",
- "car-search",
- "car-server-core",
- "car-server-types",
- "car-voice",
- "car-workflow",
  "cargo-hammerwork",
  "chordrift",
  "clickhouse-datafusion",
@@ -269,15 +244,6 @@ name = "accelerate-src"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "415ed64958754dbe991900f3940677e6a7eefb4d7367afd70d642677b0c7d19d"
-
-[[package]]
-name = "accessibility-sys"
-version = "0.1.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bf09354dda54177da27bcb8b9b83d8cab947db1dc1538a310a5e9da1c57fd4c2"
-dependencies = [
- "core-foundation-sys",
-]
 
 [[package]]
 name = "accesskit"
@@ -988,7 +954,7 @@ dependencies = [
  "garde",
  "hex",
  "ignore",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "sha2 0.11.1",
@@ -1012,7 +978,7 @@ dependencies = [
  "nutype",
  "oci-spec 0.10.0",
  "rand 0.10.3",
- "schemars 1.2.3",
+ "schemars",
  "secrecy",
  "serde",
  "serde_json",
@@ -1027,7 +993,7 @@ version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "590d61cb5d910dd0095e0e5214630aeadf3661fe7f7220a7b960ffec44977594"
 dependencies = [
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "sqlx",
  "thiserror 2.0.21",
@@ -1262,7 +1228,7 @@ dependencies = [
  "reqwest 0.13.5",
  "rmcp 3.9.0",
  "rpassword",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "sha2 0.11.1",
@@ -5132,7 +5098,7 @@ dependencies = [
  "tree-sitter-html",
  "tree-sitter-java",
  "tree-sitter-javascript 0.25.0",
- "tree-sitter-json 0.23.0",
+ "tree-sitter-json",
  "tree-sitter-kotlin-sg",
  "tree-sitter-lua",
  "tree-sitter-nix",
@@ -5140,7 +5106,7 @@ dependencies = [
  "tree-sitter-python 0.25.0",
  "tree-sitter-ruby",
  "tree-sitter-rust 0.24.2",
- "tree-sitter-scala 0.26.9",
+ "tree-sitter-scala",
  "tree-sitter-solidity",
  "tree-sitter-swift",
  "tree-sitter-typescript",
@@ -5582,23 +5548,6 @@ dependencies = [
  "proc-macro2 1.0.107",
  "quote 1.0.47",
  "syn 3.0.9",
-]
-
-[[package]]
-name = "async-tungstenite"
-version = "0.32.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8acc405d38be14342132609f06f02acaf825ddccfe76c4824a69281e0458ebd4"
-dependencies = [
- "atomic-waker",
- "futures-core",
- "futures-io",
- "futures-task",
- "futures-util",
- "log",
- "pin-project-lite",
- "tokio",
- "tungstenite 0.28.0",
 ]
 
 [[package]]
@@ -7530,7 +7479,7 @@ dependencies = [
  "rmcp 1.3.0",
  "rmcp-macros 1.3.0",
  "rusqlite",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "serde_yaml",
@@ -7778,17 +7727,6 @@ dependencies = [
  "rustc-hash 2.1.3",
  "shlex 2.0.1",
  "syn 3.0.9",
-]
-
-[[package]]
-name = "bindgen_cuda"
-version = "0.1.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "282be55fb326843bb67cccceeeaf21c961ef303f60018f9a2ab69494dad8eaf9"
-dependencies = [
- "glob",
- "num_cpus",
- "rayon",
 ]
 
 [[package]]
@@ -9114,7 +9052,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c719d56f7e96194cfc53460976d3ba51c85719747c9c62ed99981847b551152b"
 dependencies = [
  "rust_decimal",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "utf8-width",
 ]
@@ -9979,7 +9917,7 @@ dependencies = [
  "num-bigint 0.4.8",
  "num-traits",
  "salsa 0.28.5",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "smol_str 0.3.7",
  "tracing",
@@ -10170,32 +10108,6 @@ dependencies = [
 
 [[package]]
 name = "candle-core"
-version = "0.9.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c15b675b80d994b2eadb20a4bbe434eabeb454eac3ee5e2b4cf6f147ee9be091"
-dependencies = [
- "byteorder",
- "candle-kernels",
- "candle-ug 0.9.2",
- "cudarc 0.19.10",
- "float8 0.6.1",
- "gemm 0.19.0",
- "half",
- "libm",
- "memmap2 0.9.12",
- "num-traits",
- "num_cpus",
- "rand 0.9.5",
- "rand_distr",
- "rayon",
- "safetensors 0.7.0",
- "thiserror 2.0.21",
- "yoke 0.8.4",
- "zip 7.4.0",
-]
-
-[[package]]
-name = "candle-core"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6bd9895436c1ba5dc1037a19935d084b838db066ff4e15ef7dded020b7c12a4a"
@@ -10203,7 +10115,7 @@ dependencies = [
  "accelerate-src",
  "byteorder",
  "candle-metal-kernels",
- "candle-ug 0.10.2",
+ "candle-ug",
  "float8 0.7.0",
  "gemm 0.19.0",
  "half",
@@ -10225,15 +10137,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "candle-kernels"
-version = "0.9.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b8455f84bd810047c7c41216683c1020c915a9f8a740b3b0eabdd4fb2fbaa660"
-dependencies = [
- "bindgen_cuda",
-]
-
-[[package]]
 name = "candle-metal-kernels"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -10250,28 +10153,12 @@ dependencies = [
 
 [[package]]
 name = "candle-nn"
-version = "0.9.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3045fa9e7aef8567d209a27d56b692f60b96f4d0569f4c3011f8ca6715c65e03"
-dependencies = [
- "candle-core 0.9.2",
- "half",
- "libc",
- "num-traits",
- "rayon",
- "safetensors 0.7.0",
- "serde",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "candle-nn"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a9317a09d6530b758990ed7f625ac69ff43653bc9ee28b0464644ad1169ada87"
 dependencies = [
  "accelerate-src",
- "candle-core 0.10.2",
+ "candle-core",
  "candle-metal-kernels",
  "half",
  "libc",
@@ -10285,33 +10172,14 @@ dependencies = [
 
 [[package]]
 name = "candle-transformers"
-version = "0.9.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b538ec4aa807c416a2ddd3621044888f188827862e2a6fcacba4738e89795d01"
-dependencies = [
- "byteorder",
- "candle-core 0.9.2",
- "candle-nn 0.9.2",
- "fancy-regex 0.17.0",
- "num-traits",
- "rand 0.9.5",
- "rayon",
- "serde",
- "serde_json",
- "serde_plain",
- "tracing",
-]
-
-[[package]]
-name = "candle-transformers"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f59d08c89e9f4af9c464e2f3a8e16199e7cc601e6f34538c2cfbb42b623b1783"
 dependencies = [
  "accelerate-src",
  "byteorder",
- "candle-core 0.10.2",
- "candle-nn 0.10.2",
+ "candle-core",
+ "candle-nn",
  "fancy-regex 0.17.0",
  "num-traits",
  "rand 0.9.5",
@@ -10320,16 +10188,6 @@ dependencies = [
  "serde_json",
  "serde_plain",
  "tracing",
-]
-
-[[package]]
-name = "candle-ug"
-version = "0.9.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c22d62be69068bf58987a45f690612739d8d2ea1bf508c1b87dc6815a019575d"
-dependencies = [
- "ug",
- "ug-cuda",
 ]
 
 [[package]]
@@ -10543,1352 +10401,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fd1ddba47aba30b6a889298ad0109c3b8dcb0e8fc993b459daa7067d46f865e0"
 dependencies = [
  "libc",
-]
-
-[[package]]
-name = "car-a2a"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f27e229ebd98f722704b577b65db2859f80a3dc8269aed553f8186c88fd83d5b"
-dependencies = [
- "async-trait",
- "axum 0.7.9",
- "base64 0.22.1",
- "car-a2ui",
- "car-engine",
- "car-home",
- "car-ir",
- "chacha20poly1305 0.10.1",
- "chrono",
- "ed25519-dalek 2.2.0",
- "futures",
- "hkdf 0.12.4",
- "hostname",
- "if-addrs",
- "jsonwebtoken 9.3.1",
- "mdns-sd",
- "rand_core 0.6.4",
- "reqwest 0.12.28",
- "ring 0.17.14",
- "serde",
- "serde_jcs",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "tokio",
- "tokio-stream",
- "tokio-util 0.7.20",
- "tracing",
- "uuid",
- "x25519-dalek 2.0.1",
- "zeroize",
-]
-
-[[package]]
-name = "car-a2ui"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e379893ed11bf3971121880dc549abac80df4127709506585fe4fcd942b519ad"
-dependencies = [
- "chrono",
- "json-patch 4.2.0",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
-]
-
-[[package]]
-name = "car-accounts"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "914c4d3ec765ab469f718937a86642b1ed1a3d06a3c3c83afb149fc3da560c17"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tracing",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-active-planner"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc1e2a6e998ea14bb48825792f0cd429103bbdf62ab1fd24ea3d3f40a5f11db0"
-dependencies = [
- "async-trait",
- "car-engine",
- "car-inference",
- "car-ir",
- "car-planner",
- "car-policy",
- "futures",
- "serde_json",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "car-agents"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ee2e0f2c0363fe85150d8b477976eb96f78192f08cf88041c965ca8490905c6e"
-dependencies = [
- "async-trait",
- "car-ast",
- "car-engine",
- "car-inference",
- "car-ir",
- "car-memgine",
- "car-planner",
- "car-search",
- "chrono",
- "serde",
- "serde_json",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "car-ast"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e50d4e81cab622fcd31e09067472c0d48fe285acdb562e397eb73dbb747d158"
-dependencies = [
- "ignore",
- "serde",
- "tracing",
- "tree-sitter",
- "tree-sitter-bash 0.25.1",
- "tree-sitter-c 0.24.2",
- "tree-sitter-c-sharp",
- "tree-sitter-cpp",
- "tree-sitter-css",
- "tree-sitter-dart 0.1.0",
- "tree-sitter-elixir",
- "tree-sitter-go 0.25.0",
- "tree-sitter-haskell",
- "tree-sitter-html",
- "tree-sitter-java",
- "tree-sitter-javascript 0.25.0",
- "tree-sitter-json 0.24.8",
- "tree-sitter-kotlin-ng",
- "tree-sitter-lua",
- "tree-sitter-php 0.24.2",
- "tree-sitter-python 0.25.0",
- "tree-sitter-r",
- "tree-sitter-ruby",
- "tree-sitter-rust 0.24.2",
- "tree-sitter-scala 0.25.1",
- "tree-sitter-swift",
- "tree-sitter-typescript",
- "tree-sitter-zig",
-]
-
-[[package]]
-name = "car-auth"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7da3556a01b179fcee5b90523358c83cfef567df63bc097745d4c3624bfb2cad"
-dependencies = [
- "base64 0.22.1",
- "car-context",
- "car-home",
- "car-secrets",
- "libc",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tokio",
- "uuid",
-]
-
-[[package]]
-name = "car-automation"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e8b1fb7504c351d3f5c9103e695ceee01bdcfdcae9f06c8f1861bf8f9fcd9221"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "car-browser"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "baf4b39ffd3549ac568724e5ac87cef2d497971d63d95f5b46c4a1fff53a7e19"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "car-engine",
- "car-home",
- "car-ir",
- "car-vision",
- "chromiumoxide",
- "chrono",
- "futures",
- "hex",
- "libc",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "url",
- "uuid",
-]
-
-[[package]]
-name = "car-build-id"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c5c15d762f0023b806df6f91fd0910d654d7760c071190af2f113c4d074f9378"
-
-[[package]]
-name = "car-builder"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d0cc643e9eb39e9a050a1111fab32f8fed729da56932ccc7b3818f8037ec76b3"
-dependencies = [
- "car-ir",
- "car-workflow",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "car-bundle"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a76196ab753fa5b16e13c89ca346248376ef512b96c708f455c7eedce47864d8"
-dependencies = [
- "base64 0.22.1",
- "car-context",
- "chrono",
- "ed25519-dalek 2.2.0",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "toml 0.8.23",
-]
-
-[[package]]
-name = "car-commons"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f7f95b6ac02b5f8274a93dba1e8aa2aeea9ad09a0133ca0a19374cebb002634"
-dependencies = [
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "car-connectors"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c466126465fc5842b18a9790034dc3d5f9070a3cddc51983740769f5be3f0ff5"
-dependencies = [
- "async-trait",
- "car-auth",
- "car-engine",
- "car-home",
- "car-inference",
- "car-ir",
- "car-secrets",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "toml 0.8.23",
- "tracing",
-]
-
-[[package]]
-name = "car-context"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2aa73538b451db5d5c303cc2be6fd3269546f8c6d1d6d781bd8798e942a151db"
-dependencies = [
- "schemars 0.8.22",
- "serde",
- "sha2 0.10.9",
- "url",
-]
-
-[[package]]
-name = "car-daemon-client"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2b34ddee44f3ffe21ace02176fd8bcbc1a90494e512c55e285efd905c1baf82b"
-dependencies = [
- "base64 0.22.1",
- "car-context",
- "car-home",
- "car-proto",
- "car-winenv",
- "futures-util",
- "serde",
- "serde_json",
- "tokio",
- "tokio-rustls 0.26.6",
- "tokio-tungstenite 0.27.0",
- "tracing",
- "uuid",
- "webpki-roots 1.0.11",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-desktop"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c3cab05878bd6bfc0b7d938bfeea82e589f4f2425d561713d16cd1d2c73dc3ec"
-dependencies = [
- "accessibility-sys",
- "async-trait",
- "car-browser",
- "chrono",
- "core-foundation 0.10.1",
- "core-graphics 0.24.0",
- "hex",
- "libc",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-core-foundation",
- "objc2-foundation 0.3.2",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-engine"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "43e6c12fd35a90fbdcebeba77b4feec5a3f1d81da00495570764ed5a34503d66"
-dependencies = [
- "async-trait",
- "car-eventlog",
- "car-inference",
- "car-ir",
- "car-memgine",
- "car-planner",
- "car-policy",
- "car-state",
- "car-validator",
- "car-verify",
- "car-winenv",
- "chrono",
- "fasteval",
- "futures",
- "regex",
- "schemars 0.8.22",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "tokio",
- "tokio-util 0.7.20",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "car-eventlog"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f698e559c2b6c58f6f998053d39bfc6ff79389f89b7705b420eca81e110f855d"
-dependencies = [
- "car-ir",
- "car-secrets",
- "chrono",
- "schemars 0.8.22",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "car-external-agents"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c2cbe7e38603d2efc162bf8a9f29f252202c859c6d865d26b53931aff0487812"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "car-engine",
- "car-multi",
- "car-registry",
- "car-secrets",
- "car-verify",
- "car-winenv",
- "futures",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "car-feedback-core"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c2aecff88938ec69403ac51ab12f01a573d171b3b6c653330a0638725753592b"
-dependencies = [
- "car-home",
- "car-winenv",
- "regex",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "uuid",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-ffi-common"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0e21eb928f752a8db54b2a72c6ad7fded4ee72ef1cb42575dbf2ce11a7147a37"
-dependencies = [
- "async-trait",
- "axum 0.7.9",
- "base64 0.22.1",
- "car-a2ui",
- "car-accounts",
- "car-automation",
- "car-browser",
- "car-daemon-client",
- "car-eventlog",
- "car-external-agents",
- "car-health",
- "car-home",
- "car-integrations",
- "car-ir",
- "car-memgine",
- "car-multi",
- "car-nlp",
- "car-permissions",
- "car-policy",
- "car-proto",
- "car-registry",
- "car-scheduler",
- "car-secrets",
- "car-state",
- "car-verify",
- "car-vision",
- "car-voice",
- "car-winenv",
- "car-workflow",
- "chrono",
- "dashmap 6.2.1",
- "serde",
- "serde_json",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "uuid",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-fleet"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4e8f888905e79633a8f5a16d433ccae86635a87cd6dd4f4d18cacc405178b287"
-dependencies = [
- "async-trait",
- "car-commons",
- "car-winenv",
- "futures",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "car-health"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7523815eca4ceee32ce78468ee5bce660579b1204d243fa62666d7fa0fb769f2"
-dependencies = [
- "car-accounts",
- "car-secrets",
- "chrono",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tracing",
-]
-
-[[package]]
-name = "car-home"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f759d968c499d0527cedbc55dd3a7007deea98088cb38718aa683d04e3fb8545"
-dependencies = [
- "car-winenv",
-]
-
-[[package]]
-name = "car-identity"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c298588d497c3529b9bbf1f28f77ad21c8c650c6fd01dcfc9980fcc4fb83c666"
-dependencies = [
- "car-home",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "car-inference"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f8755f5113eadf8d5bed0257a6bba697a68c5bdb76f922cd9e58e92f3e95b351"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "bytemuck",
- "candle-core 0.9.2",
- "candle-nn 0.9.2",
- "candle-transformers 0.9.2",
- "car-ast",
- "car-auth",
- "car-bundle",
- "car-home",
- "car-inference-types",
- "car-ir",
- "car-proto",
- "car-secrets",
- "car-whisper",
- "car-winenv",
- "chrono",
- "encoding_rs 0.8.44",
- "futures",
- "half",
- "hex",
- "hf-hub 0.4.3",
- "hmac 0.12.1",
- "image 0.25.10",
- "libc",
- "libloading 0.8.9",
- "minijinja 2.24.0",
- "minijinja-contrib",
- "pin-project-lite",
- "rand 0.9.5",
- "reqwest 0.12.28",
- "schemars 0.8.22",
- "scraper 0.20.0",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "thiserror 2.0.21",
- "tokenizers 0.21.4",
- "tokio",
- "tokio-stream",
- "tracing",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-inference-types"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f88b929e7752813f89f780926698343a75c4f803891a75a4b9e57e1721c77954"
-dependencies = [
- "schemars 0.8.22",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "car-integrations"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "14180644cc1d5d09e58375e04cd1206639dcc90f1333a713153e6715d1b38345"
-dependencies = [
- "base64 0.22.1",
- "car-accounts",
- "car-secrets",
- "chrono",
- "dirs 6.0.0",
- "plist",
- "reqwest 0.12.28",
- "schemars 0.8.22",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tracing",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-ir"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0368955e03320ce3f1c7fc045491c1049b00d61bd89921921ef024df7e994400"
-dependencies = [
- "chrono",
- "schemars 0.8.22",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "uuid",
-]
-
-[[package]]
-name = "car-mcp"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b6f4f1d01a9a36556b24ddb81a7a85fd62875c44f1f3bc7f5dae3e80b4b20f5b"
-dependencies = [
- "async-trait",
- "car-ir",
- "car-memgine",
- "car-policy",
- "car-verify",
- "chrono",
- "serde",
- "serde_json",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "car-meeting"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d0c8d7390bc47433a859bc7ca08ceaff5d945a7defb732190e10f871ce25d2d9"
-dependencies = [
- "async-trait",
- "car-home",
- "car-inference",
- "car-memgine",
- "car-voice",
- "chrono",
- "dashmap 6.2.1",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "car-memgine"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8b6ad21fcb7de12abaa67158894286dadba175df47cc4fd67858045e0fcfa608"
-dependencies = [
- "car-ast",
- "car-bundle",
- "car-context",
- "car-eventlog",
- "car-home",
- "car-inference",
- "car-ir",
- "car-policy",
- "car-verify",
- "chrono",
- "petgraph 0.7.1",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tokio",
- "toml 0.8.23",
- "tracing",
-]
-
-[[package]]
-name = "car-messaging"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fa26381c62e34f0c0a564f092f8ee8e29044dd40ac804e66432ad1b005714c3a"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "car-daemon-client",
- "car-engine",
- "car-ffi-common",
- "car-home",
- "car-proto",
- "car-registry",
- "car-secrets",
- "car-server-types",
- "chrono",
- "futures",
- "futures-util",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "tokio",
- "tokio-tungstenite 0.27.0",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "car-multi"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "731db8ee9b59288101e215388be0cf356a34170b352cc7f01fa81731602f7014"
-dependencies = [
- "async-trait",
- "car-agents",
- "car-ast",
- "car-engine",
- "car-eventlog",
- "car-fleet",
- "car-ir",
- "car-policy",
- "car-registry",
- "car-state",
- "car-topology",
- "car-verify",
- "car-winenv",
- "chrono",
- "futures",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "car-nlp"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "017454ffc482204c4c0f51f0cbeaa6a3d830f93cdd41b3df5f6bc8a12728ed88"
-dependencies = [
- "objc2 0.6.5",
- "objc2-foundation 0.3.2",
- "objc2-natural-language",
- "serde",
- "thiserror 2.0.21",
- "unicode-segmentation",
- "whatlang",
-]
-
-[[package]]
-name = "car-parslee"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c7500cdc6dc1aff697c36e114ebbbf300e560c56c94a67e95a2c3ff146f4d466"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "car-a2a",
- "car-auth",
- "car-engine",
- "car-feedback-core",
- "car-proto",
- "car-secrets",
- "car-sync",
- "chrono",
- "flate2",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "tokio",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "car-peers"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7443a1ca102e7b6a2eae459c62d5ca0f1872fa48b0c4a14ca9272acbe34be3ff"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "car-permissions"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d9f775ad1ba1955dc8057045a72d30f4c78786ed6533ef7401ff2c5d3cbb2a3a"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tracing",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-planner"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "461a9b809bc73108db3486465bcf24ac59a9e9436f7fb7457e1fc19df51fec6b"
-dependencies = [
- "car-ir",
- "car-memgine",
- "car-state",
- "car-verify",
- "chrono",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "car-policy"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e1efe0478e2d50a40dc1ae9c947c6e989e8837377c53bb5539f9b170cc71fe2e"
-dependencies = [
- "car-home",
- "car-ir",
- "car-secrets",
- "car-state",
- "car-verify",
- "chrono",
- "regex",
- "serde",
- "serde_json",
- "toml 0.8.23",
-]
-
-[[package]]
-name = "car-proto"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8d0c95392449d4eb61336ea255e9cbb87b705d7d8b5bc6f17c778d8e7166c8d3"
-dependencies = [
- "car-inference-types",
- "car-ir",
- "chrono",
- "schemars 0.8.22",
- "serde",
- "serde_jcs",
- "serde_json",
- "sha2 0.10.9",
-]
-
-[[package]]
-name = "car-reason"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "135205043b9f99191ef769abe58fbac62cc1049e8475054da83fa8a8aafb301d"
-dependencies = [
- "async-trait",
- "car-ast",
- "car-inference",
- "car-ir",
- "car-memgine",
- "car-secrets",
- "car-verify",
- "chrono",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "car-registry"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72a434a025306692e59510f8e8613e9dd9783445499edea5138f026841f2301f"
-dependencies = [
- "base64 0.22.1",
- "car-bundle",
- "car-context",
- "car-feedback-core",
- "car-home",
- "car-peers",
- "car-winenv",
- "chrono",
- "chrono-tz 0.10.4",
- "iana-time-zone",
- "landlock",
- "libc",
- "schemars 0.8.22",
- "semver 1.0.28",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "tokio",
- "toml 0.8.23",
- "tracing",
- "uuid",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-runtime"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "386ae1ac10ff029b99362493ee7d8e9507f9206881516005aac0e4777bfadc6c"
-dependencies = [
- "car-active-planner",
- "car-ast",
- "car-browser",
- "car-desktop",
- "car-engine",
- "car-sandbox",
- "car-voice",
-]
-
-[[package]]
-name = "car-sandbox"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6118383f979c32225c1b2e9426deecb7886d3fc36d508e6d967e2ed67c2ea8a4"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "car-engine",
- "car-winenv",
- "libc",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "signal-hook 0.3.18",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "uuid",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-scheduler"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b4cebd3f564ea77558cb8a14a5768fb71ad2d835a880b4c7472aeb08f208a58"
-dependencies = [
- "async-trait",
- "car-engine",
- "car-home",
- "car-memgine",
- "car-multi",
- "car-registry",
- "car-winenv",
- "chrono",
- "chrono-tz 0.10.4",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "car-search"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f6dcfe68a490e3985d81e575c0a5841f612654abcd07a2ab410325374a5310ef"
-dependencies = [
- "anyhow",
- "async-trait",
- "car-ast",
- "car-engine",
- "car-inference",
- "car-ir",
- "car-memgine",
- "car-secrets",
- "chrono",
- "futures",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "thiserror 1.0.69",
- "tokio",
- "tracing",
- "urlencoding",
-]
-
-[[package]]
-name = "car-secrets"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "68536ec0a5f0a610a0528f6478e2e874ed371be2faaa12f9e9cd525bc58e02ce"
-dependencies = [
- "car-daemon-client",
- "car-home",
- "car-winenv",
- "dotenvy",
- "keyring 3.6.3",
- "libc",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tracing",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-selfheal"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cba93ad1fdc7f8b7bf012e84a0d4a14f108e3c6badac01fc558bf5cb3cff32fc"
-dependencies = [
- "car-eventlog",
- "car-registry",
- "chrono",
- "regex",
- "serde",
- "sha2 0.10.9",
-]
-
-[[package]]
-name = "car-server-core"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5af715aa8988d8241086df31ca71dd7e3c90ac864b54b6bec1000394d5f7e636"
-dependencies = [
- "async-trait",
- "axum 0.7.9",
- "base64 0.22.1",
- "brotli-decompressor 5.0.3",
- "car-a2a",
- "car-a2ui",
- "car-auth",
- "car-automation",
- "car-browser",
- "car-build-id",
- "car-builder",
- "car-connectors",
- "car-context",
- "car-daemon-client",
- "car-engine",
- "car-eventlog",
- "car-external-agents",
- "car-feedback-core",
- "car-ffi-common",
- "car-fleet",
- "car-home",
- "car-identity",
- "car-inference",
- "car-integrations",
- "car-ir",
- "car-mcp",
- "car-meeting",
- "car-memgine",
- "car-messaging",
- "car-multi",
- "car-parslee",
- "car-peers",
- "car-policy",
- "car-proto",
- "car-registry",
- "car-sandbox",
- "car-scheduler",
- "car-secrets",
- "car-selfheal",
- "car-server-types",
- "car-state",
- "car-sync",
- "car-ui-agent",
- "car-verify",
- "car-vision",
- "car-voice",
- "car-winenv",
- "car-workflow",
- "chacha20poly1305 0.10.1",
- "chrono",
- "dashmap 6.2.1",
- "ed25519-dalek 2.2.0",
- "encoding_rs 0.8.44",
- "filetime",
- "flate2",
- "futures",
- "futures-util",
- "hkdf 0.12.4",
- "hmac 0.12.1",
- "html5ever 0.27.0",
- "httparse",
- "icu_normalizer",
- "landlock",
- "libc",
- "quick-xml 0.42.0",
- "regex",
- "reqwest 0.12.28",
- "same-file",
- "schemars 0.8.22",
- "semver 1.0.28",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "syn 2.0.119",
- "tempfile",
- "tokio",
- "tokio-stream",
- "tokio-tungstenite 0.27.0",
- "tokio-util 0.7.20",
- "toml 0.8.23",
- "tracing",
- "unicase",
- "uuid",
- "winapi-util",
- "x25519-dalek 2.0.1",
- "zeroize",
- "zip 9.4.2",
-]
-
-[[package]]
-name = "car-server-types"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d919aa206ad28e5e39ffa963c85db76ac728e5aaa53ebb64c3df8ec18d951864"
-dependencies = [
- "async-trait",
- "car-ffi-common",
- "car-policy",
- "car-proto",
- "car-secrets",
- "chrono",
- "serde",
- "serde_json",
- "tokio",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "car-state"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "12e3c45b0350f511034a8eade279a85b2db6204151c59fa8a7f6ffa783a91cca"
-dependencies = [
- "car-ir",
- "chrono",
- "parking_lot 0.12.5",
- "serde",
- "serde_json",
- "tokio",
- "tracing",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-sync"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9bd31cae9e4159c7b6cea2977a0d18c5b9bbb34ccc06bb1d1cd98d3968553922"
-dependencies = [
- "argon2 0.5.3",
- "base64 0.22.1",
- "car-inference-types",
- "car-secrets",
- "car-state",
- "chacha20poly1305 0.10.1",
- "ed25519-dalek 2.2.0",
- "hkdf 0.12.4",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "uuid",
- "x25519-dalek 2.0.1",
- "zeroize",
-]
-
-[[package]]
-name = "car-topology"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c4c48d51e32bbe68ee3b7f4ecb13031b2dc14f124cb97370a0fabd80985a869a"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "car-ui-agent"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "126b6a65d7fa9fdbaa643e74a2f07119878320a539ff37fcd490a5e22f619d61"
-dependencies = [
- "car-a2ui",
- "chrono",
- "dashmap 6.2.1",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tracing",
-]
-
-[[package]]
-name = "car-validator"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8a30ea5a170920431f081f8313003a8445054d0d06a4e4ff1f808d2f1e4225df"
-dependencies = [
- "car-ir",
- "jsonschema 0.30.0",
- "serde_json",
-]
-
-[[package]]
-name = "car-verify"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e651f23e4e5116b0e1c451bc4eee023763d36113ceeb99b94c224a37f8efaa91"
-dependencies = [
- "car-ir",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "car-vision"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f45fc60ea427fbee4e7aa59b1dbd1b82f1cfdbf145d1c8766ddf471fc8bf9b44"
-dependencies = [
- "dirs 6.0.0",
- "image 0.25.10",
- "ort",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "tracing",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-voice"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d2f02af697c945b6c888ea337dca4585fc27f3a4c48701527cc9276abb306c33"
-dependencies = [
- "anyhow",
- "async-trait",
- "base64 0.22.1",
- "block2 0.6.2",
- "car-daemon-client",
- "car-engine",
- "car-eventlog",
- "car-home",
- "car-identity",
- "car-inference",
- "car-secrets",
- "car-whisper",
- "cidre",
- "coreaudio-sys",
- "cpal 0.15.3",
- "crossbeam-channel",
- "dashmap 6.2.1",
- "dirs 6.0.0",
- "futures",
- "futures-channel",
- "hound",
- "log",
- "ndarray 0.16.1",
- "objc2 0.6.5",
- "objc2-avf-audio",
- "objc2-foundation 0.3.2",
- "objc2-speech",
- "once_cell",
- "ort",
- "regex",
- "reqwest 0.12.28",
- "ringbuf",
- "rodio 0.20.1",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tokio-tungstenite 0.27.0",
- "tokio-util 0.7.20",
- "toml 0.8.23",
- "tracing",
- "uuid",
- "voice_activity_detector",
- "windows 0.54.0",
-]
-
-[[package]]
-name = "car-whisper"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6c9b503f1d5aaeb5fd2774628dd05d17c72881c8e8a50eb24eeb15314ca45714"
-dependencies = [
- "dirs 6.0.0",
- "hound",
- "reqwest 0.12.28",
- "rubato",
- "thiserror 2.0.21",
- "tracing",
- "whisper-rs",
-]
-
-[[package]]
-name = "car-winenv"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6c3789dd92b4295ef1f8b8155f1048441b1a9c9e4aed5580107165e6b33f36d5"
-dependencies = [
- "tracing",
-]
-
-[[package]]
-name = "car-workflow"
-version = "0.60.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b3faa68d578a4f46b36d7fbbc0d813be658dfde4510b4fcdb5a540c9fbb2155d"
-dependencies = [
- "async-trait",
- "car-engine",
- "car-eventlog",
- "car-home",
- "car-ir",
- "car-multi",
- "car-policy",
- "car-state",
- "car-verify",
- "chrono",
- "futures",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "uuid",
 ]
 
 [[package]]
@@ -12248,71 +10760,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "chromiumoxide"
-version = "0.9.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "26ed067eb6c1f660bdb87c05efb964421d2ca262bae0296cdfe38cf0cd949a3e"
-dependencies = [
- "async-tungstenite 0.32.1",
- "base64 0.22.1",
- "bytes",
- "chromiumoxide_cdp",
- "chromiumoxide_types",
- "dunce",
- "fnv",
- "futures",
- "futures-timer",
- "pin-project-lite",
- "reqwest 0.13.5",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "url",
- "which 8.0.6",
- "windows-registry",
-]
-
-[[package]]
-name = "chromiumoxide_cdp"
-version = "0.9.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "68a6a03a7ebac4ea85308f285d6959a3e6b2ce32a0c9465dc7a7b1db0144eec7"
-dependencies = [
- "chromiumoxide_pdl",
- "chromiumoxide_types",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "chromiumoxide_pdl"
-version = "0.9.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c602dea92337bc4d824668d78c5b79c3b4ddb29b40dd7218282bbe8fd3fc2091"
-dependencies = [
- "chromiumoxide_types",
- "either",
- "heck 0.5.0",
- "once_cell",
- "proc-macro2 1.0.107",
- "quote 1.0.47",
- "regex",
- "serde_json",
-]
-
-[[package]]
-name = "chromiumoxide_types"
-version = "0.9.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "678d5146e74f16fc4a41978b275af572cd913de1f10270d2b93b6c276bc57d80"
-dependencies = [
- "serde",
- "serde_json",
-]
-
-[[package]]
 name = "chrono"
 version = "0.4.45"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -12418,24 +10865,6 @@ dependencies = [
  "serde_bytes",
  "unsigned-varint",
 ]
-
-[[package]]
-name = "cidre"
-version = "0.11.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0cc0eb4d7faf9f94493eaf7e7c0534dee2dfa9642353382039572abb4e0e56e9"
-dependencies = [
- "cidre-macros",
- "half",
- "parking_lot 0.12.5",
- "tokio",
-]
-
-[[package]]
-name = "cidre-macros"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "82bc2f84c0baaa09299da3a03864491549685912c1e338a54211e00589dc1e4c"
 
 [[package]]
 name = "cipher"
@@ -13198,9 +11627,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cc6650a1c5497c86437456c5713fbfa635e9a9d64bd368c3bc75fea3ec1141bc"
 dependencies = [
  "anyhow",
- "candle-core 0.10.2",
- "candle-nn 0.10.2",
- "candle-transformers 0.10.2",
+ "candle-core",
+ "candle-nn",
+ "candle-transformers",
  "codemem-core",
  "dirs 6.0.0",
  "hf-hub 0.5.0",
@@ -13425,7 +11854,7 @@ dependencies = [
  "codewandler-flux-runtime",
  "codewandler-flux-spec",
  "futures",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "tokio",
@@ -13531,7 +11960,7 @@ dependencies = [
  "futures",
  "jsonschema 0.49.9",
  "rusqlite",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "sha2 0.11.1",
@@ -13552,7 +11981,7 @@ dependencies = [
  "codewandler-flux-spec",
  "futures",
  "rowan 0.16.1",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "sha2 0.11.1",
@@ -13613,7 +12042,7 @@ dependencies = [
  "codewandler-flux-spec",
  "codewandler-flux-system",
  "futures",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "tokio",
@@ -13742,7 +12171,7 @@ dependencies = [
  "codewandler-flux-system",
  "codewandler-flux-tools",
  "futures",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "tokio",
@@ -13819,7 +12248,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "91819daf21f7f45f919ce5d9c84ac8c30a92f5256f2a6b4cd3caa4f5ab8711e8"
 dependencies = [
  "codewandler-flux-policy",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
 ]
@@ -13855,7 +12284,7 @@ dependencies = [
  "futures",
  "regex",
  "rusqlite",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "similar 3.2.1",
@@ -15646,19 +14075,6 @@ dependencies = [
 
 [[package]]
 name = "cssparser"
-version = "0.31.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5b3df4f93e5fbbe73ec01ec8d3f68bba73107993a5b1e7519273c32db9b0d5be"
-dependencies = [
- "cssparser-macros 0.6.1",
- "dtoa-short",
- "itoa 1.0.18",
- "phf 0.11.3",
- "smallvec 1.16.5",
-]
-
-[[package]]
-name = "cssparser"
 version = "0.36.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dae61cf9c0abb83bd659dab65b7e4e38d8236824c85f0f804f173567bda257d2"
@@ -15933,7 +14349,7 @@ dependencies = [
  "cubecl-cpp",
  "cubecl-runtime",
  "cubecl-zspace",
- "cudarc 0.18.2",
+ "cudarc",
  "derive-new 0.7.0",
  "half",
  "log",
@@ -16068,32 +14484,11 @@ checksum = "7a0f819071413b19a00b7105497e0f6d2cf3e7e9d65cbb8d4ecf1ddb29c61dc2"
 
 [[package]]
 name = "cudarc"
-version = "0.17.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0bf99ab37ee7072d64d906aa2dada9a3422f1d975cdf8c8055a573bc84897ed8"
-dependencies = [
- "half",
- "libloading 0.8.9",
-]
-
-[[package]]
-name = "cudarc"
 version = "0.18.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3aa12038120eb13347a6ae2ffab1d34efe78150125108627fd85044dd4d6ff1e"
 dependencies = [
  "libloading 0.8.9",
-]
-
-[[package]]
-name = "cudarc"
-version = "0.19.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7359bf1de037ddada72729c3acec9b040f3468400c6e9e740b01ba0cd2e89562"
-dependencies = [
- "float8 0.7.0",
- "half",
- "libloading 0.9.0",
 ]
 
 [[package]]
@@ -22603,7 +20998,7 @@ dependencies = [
  "prost 0.14.4",
  "rmcp 0.8.5",
  "rmcp-macros 0.8.5",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
@@ -23213,7 +21608,7 @@ dependencies = [
  "flate2",
  "futures",
  "hex",
- "json-patch 1.4.0",
+ "json-patch",
  "jsonwebtoken 9.3.1",
  "libc",
  "lru 0.12.5",
@@ -23694,12 +22089,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "fasteval"
-version = "0.2.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4f4cdac9e4065d7c48e30770f8665b8cef9a3a73a63a4056a33a5f395bc7cf75"
-
-[[package]]
 name = "fastrand"
 version = "1.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -24145,19 +22534,6 @@ dependencies = [
 
 [[package]]
 name = "float8"
-version = "0.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "719a903cc23e4a89e87962c2a80fdb45cdaad0983a89bd150bb57b4c8571a7d5"
-dependencies = [
- "cudarc 0.19.10",
- "half",
- "num-traits",
- "rand 0.9.5",
- "rand_distr",
-]
-
-[[package]]
-name = "float8"
 version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2d1f04709a8ac06e8e8042875a3c466cc4832d3c1a18dbcb9dba3c6e83046bc"
@@ -24225,17 +22601,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "17c704e9dbe1ddd863da1e6ff3567795087b1eb201ce80d8fa81162e1516500d"
 dependencies = [
  "bitflags 1.3.2",
-]
-
-[[package]]
-name = "fluent-uri"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1918b65d96df47d3591bed19c5cca17e3fa5d0707318e4b5ef2eae01764df7e5"
-dependencies = [
- "borrow-or-share",
- "ref-cast",
- "serde",
 ]
 
 [[package]]
@@ -27887,12 +26252,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "hound"
-version = "3.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "62adaabb884c94955b19907d60019f4e145d091c75345379e70d1ee696f7854f"
-
-[[package]]
 name = "hpke"
 version = "0.14.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -29039,16 +27398,6 @@ checksum = "cb68373c0d6620ef8105e855e7745e18b0d00d3bdb07fb532e434244cdb9a714"
 dependencies = [
  "icu_normalizer",
  "icu_properties",
-]
-
-[[package]]
-name = "if-addrs"
-version = "0.13.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "69b2eeee38fef3aa9b4cc5f1beea8a2444fc00e7377cafae396de3f5c2065e24"
-dependencies = [
- "libc",
- "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -30629,18 +28978,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "json-patch"
-version = "4.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7421438de105a0827e44fadd05377727847d717c80ce29a229f85fd04c427b72"
-dependencies = [
- "jsonptr",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
 name = "json5"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -30693,16 +29030,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "jsonptr"
-version = "0.7.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a5a3cc660ba5d72bce0b3bb295bf20847ccbb40fd423f3f05b61273672e561fe"
-dependencies = [
- "serde",
- "serde_json",
-]
-
-[[package]]
 name = "jsonrpc-core"
 version = "18.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -30727,32 +29054,6 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.21",
-]
-
-[[package]]
-name = "jsonschema"
-version = "0.30.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f1b46a0365a611fbf1d2143104dcf910aada96fafd295bab16c60b802bf6fa1d"
-dependencies = [
- "ahash 0.8.12",
- "base64 0.22.1",
- "bytecount",
- "email_address",
- "fancy-regex 0.14.0",
- "fraction",
- "idna 1.1.0",
- "itoa 1.0.18",
- "num-cmp",
- "num-traits",
- "once_cell",
- "percent-encoding",
- "referencing 0.30.0",
- "regex",
- "regex-syntax 0.8.11",
- "serde",
- "serde_json",
- "uuid-simd",
 ]
 
 [[package]]
@@ -32196,7 +30497,7 @@ dependencies = [
  "tree-sitter-python 0.25.0",
  "tree-sitter-ruby",
  "tree-sitter-rust 0.24.2",
- "tree-sitter-scala 0.26.9",
+ "tree-sitter-scala",
  "tree-sitter-solidity",
  "tree-sitter-swift",
  "tree-sitter-typescript",
@@ -32443,7 +30744,7 @@ dependencies = [
  "lenso-contract-runtime 0.2.0",
  "lenso-kernel 0.3.13",
  "lenso-plugin-authoring 0.2.0",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
 ]
@@ -32475,7 +30776,7 @@ dependencies = [
  "lenso-contract-runtime 0.1.3",
  "lenso-kernel 0.2.3",
  "lenso-plugin-authoring 0.1.1",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
 ]
@@ -32492,7 +30793,7 @@ dependencies = [
  "lenso-contract-runtime 0.1.3",
  "lenso-kernel 0.2.3",
  "lenso-plugin-authoring 0.1.1",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
 ]
@@ -32509,7 +30810,7 @@ dependencies = [
  "lenso-contract-runtime 0.2.0",
  "lenso-kernel 0.3.13",
  "lenso-plugin-authoring 0.2.0",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
 ]
@@ -32540,7 +30841,7 @@ dependencies = [
  "lenso-contract-runtime 0.1.3",
  "lenso-kernel 0.2.3",
  "lenso-plugin-authoring 0.1.1",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
 ]
@@ -32571,7 +30872,7 @@ dependencies = [
  "lenso-contract-runtime 0.1.3",
  "lenso-kernel 0.2.3",
  "lenso-plugin-authoring 0.1.1",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
 ]
@@ -32588,7 +30889,7 @@ dependencies = [
  "lenso-contract-runtime 0.2.0",
  "lenso-kernel 0.3.13",
  "lenso-plugin-authoring 0.2.0",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
 ]
@@ -32737,7 +31038,7 @@ dependencies = [
  "lenso-contract-runtime 0.2.0",
  "lenso-kernel 0.3.13",
  "lenso-plugin-authoring 0.2.0",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
 ]
@@ -32768,7 +31069,7 @@ dependencies = [
  "lenso-contract-runtime 0.1.3",
  "lenso-kernel 0.2.3",
  "lenso-plugin-authoring 0.1.1",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
 ]
@@ -32785,7 +31086,7 @@ dependencies = [
  "lenso-contract-runtime 0.1.3",
  "lenso-kernel 0.2.3",
  "lenso-plugin-authoring 0.1.1",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
 ]
@@ -32857,7 +31158,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2aa0b4d080fa20d6c04ec904044a65bacec654099aed030c8ae64193cba08b7"
 dependencies = [
  "lenso-contract-authoring-macros",
- "schemars 1.2.3",
+ "schemars",
  "serde_json",
 ]
 
@@ -32929,7 +31230,7 @@ checksum = "eb696787dd49f2641a49e4af6bc077616b37d3172d79f83b480d5e10da2a4c11"
 dependencies = [
  "chrono",
  "regex",
- "schemars 1.2.3",
+ "schemars",
  "semver 1.0.28",
  "serde",
  "serde_json",
@@ -33157,7 +31458,7 @@ dependencies = [
  "chrono",
  "fs2",
  "lenso-contracts",
- "schemars 1.2.3",
+ "schemars",
  "semver 1.0.28",
  "serde",
  "serde_json",
@@ -33362,7 +31663,7 @@ dependencies = [
  "lenso-platform-system-plane",
  "lenso-service",
  "reqwest 0.13.5",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "sha2 0.11.1",
@@ -33535,7 +31836,7 @@ dependencies = [
  "prost-types 0.14.4",
  "protoc-bin-vendored",
  "reqwest 0.13.5",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "serde_yaml",
@@ -35616,19 +33917,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7ebb8d8732c6a6df3d8f032a82911cfc747e00efb95cc46e8d0acd5b5b88570c"
 
 [[package]]
-name = "mdns-sd"
-version = "0.11.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8fe7c11a1eb3cfbfcf702d1601c1f5f4c102cdc8665b8a557783ef634741676e"
-dependencies = [
- "flume 0.11.1",
- "if-addrs",
- "log",
- "polling 2.8.0",
- "socket2 0.5.10",
-]
-
-[[package]]
 name = "meatus"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -36063,16 +34351,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "minijinja-contrib"
-version = "2.24.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bd3e5f077bc2379f0f7d911e7cfdd921114ed99fc884533dca502944cb355b11"
-dependencies = [
- "minijinja 2.24.0",
- "serde",
-]
-
-[[package]]
 name = "minimal-lexical"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -36160,9 +34438,9 @@ checksum = "9b4052addc0584efe369d2312780da5b475191b2180876f567f888534991dd6d"
 dependencies = [
  "anyhow",
  "async-trait",
- "candle-core 0.10.2",
- "candle-nn 0.10.2",
- "candle-transformers 0.10.2",
+ "candle-core",
+ "candle-nn",
+ "candle-transformers",
  "clap 4.6.7",
  "futures",
  "hf-hub 0.5.0",
@@ -36389,7 +34667,7 @@ dependencies = [
  "rmcp 3.9.0",
  "robotstxt",
  "rustls 0.23.46",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "similar 3.2.1",
@@ -38430,7 +36708,7 @@ dependencies = [
  "ort",
  "regex",
  "reqwest 0.13.5",
- "rodio 0.21.1",
+ "rodio",
  "thiserror 2.0.21",
  "tokio",
  "tokio-util 0.7.20",
@@ -39155,16 +37433,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "objc2-core-ml"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "201b055e6acfa0f9f15568255d3f03ce2b54bc86d1814442dc69138e36813e18"
-dependencies = [
- "objc2 0.6.5",
- "objc2-foundation 0.3.2",
-]
-
-[[package]]
 name = "objc2-core-services"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -39364,19 +37632,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "objc2-natural-language"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "43f3395c4eda23486f1ca42da8256021a99cf94ebe3cf189bfafeb7e197f8a6d"
-dependencies = [
- "bitflags 2.13.2",
- "block2 0.6.2",
- "objc2 0.6.5",
- "objc2-core-ml",
- "objc2-foundation 0.3.2",
-]
-
-[[package]]
 name = "objc2-open-directory"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -39430,19 +37685,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ef76382e9cedd18123099f17638715cc3d81dba3637d4c0d39ab69df2ef345a5"
 dependencies = [
  "objc2 0.6.5",
- "objc2-foundation 0.3.2",
-]
-
-[[package]]
-name = "objc2-speech"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f9eb609f9d2a25e0f8b76954f3acaa58348ce2a91285fe867643b2224ac4d263"
-dependencies = [
- "block2 0.6.2",
- "objc2 0.6.5",
- "objc2-avf-audio",
- "objc2-core-media",
  "objc2-foundation 0.3.2",
 ]
 
@@ -46917,15 +45159,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "be105c72a1e6a5a1198acee3d5b506a15676b74a02ecd78060042a447f408d94"
 
 [[package]]
-name = "realfft"
-version = "3.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "538895ccf2006b473aafbe8d72770e21038961ab67aae34f3c577485fc703a7d"
-dependencies = [
- "rustfft",
-]
-
-[[package]]
 name = "reborrow"
 version = "0.5.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -47189,20 +45422,6 @@ dependencies = [
  "proc-macro2 1.0.107",
  "quote 1.0.47",
  "syn 3.0.9",
-]
-
-[[package]]
-name = "referencing"
-version = "0.30.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c8eff4fa778b5c2a57e85c5f2fe3a709c52f0e60d23146e2151cbef5893f420e"
-dependencies = [
- "ahash 0.8.12",
- "fluent-uri 0.3.2",
- "once_cell",
- "parking_lot 0.12.5",
- "percent-encoding",
- "serde_json",
 ]
 
 [[package]]
@@ -49391,17 +47610,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ringbuf"
-version = "0.5.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b58b631e416dd7d84549d7e6a50f767e111f9b03e30d04f40072f6618f386aaf"
-dependencies = [
- "crossbeam-utils",
- "portable-atomic",
- "portable-atomic-util",
-]
-
-[[package]]
 name = "ripemd"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -49488,7 +47696,7 @@ dependencies = [
  "pin-project-lite",
  "rand 0.9.5",
  "rmcp-macros 0.8.5",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "sse-stream",
@@ -49514,7 +47722,7 @@ dependencies = [
  "pastey 0.2.3",
  "pin-project-lite",
  "rmcp-macros 1.3.0",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
@@ -49544,7 +47752,7 @@ dependencies = [
  "rand 0.10.3",
  "reqwest 0.13.5",
  "rmcp-macros 2.2.0",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "sse-stream",
@@ -49580,7 +47788,7 @@ dependencies = [
  "rand 0.10.3",
  "reqwest 0.13.5",
  "rmcp-macros 3.9.0",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "sha2 0.11.1",
@@ -49790,17 +47998,6 @@ checksum = "bb6f170a4041d50a0ce04b0d2e14916d6ca863ea2e422689a5b694395d299ffe"
 dependencies = [
  "libc",
  "librocksdb-sys",
-]
-
-[[package]]
-name = "rodio"
-version = "0.20.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7ceb6607dd738c99bc8cb28eff249b7cd5c8ec88b9db96c0608c1480d140fb1"
-dependencies = [
- "cpal 0.15.3",
- "hound",
- "symphonia",
 ]
 
 [[package]]
@@ -50499,18 +48696,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "rubato"
-version = "0.15.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5d18b486e7d29a408ef3f825bc1327d8f87af091c987ca2f5b734625940e234"
-dependencies = [
- "num-complex",
- "num-integer",
- "num-traits",
- "realfft",
-]
-
-[[package]]
 name = "rug"
 version = "1.30.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -50742,7 +48927,7 @@ dependencies = [
  "reqwest 0.12.28",
  "ring 0.17.14",
  "rustls 0.23.46",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "serde_norway",
@@ -51580,12 +49765,6 @@ checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
 
 [[package]]
 name = "ryu-js"
-version = "0.2.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6518fc26bced4d53678a22d6e423e9d8716377def84545fe328236e3af070e7f"
-
-[[package]]
-name = "ryu-js"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "04d056b875a9d2e6cb9a61d127afee9ac5999b9f87bcb32079d1318e505be714"
@@ -51899,20 +50078,6 @@ dependencies = [
 
 [[package]]
 name = "schemars"
-version = "0.8.22"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3fbf2ae1b8bc8e02df939598064d22402220cd5bbcca1c76f7d6a310974d5615"
-dependencies = [
- "chrono",
- "dyn-clone",
- "schemars_derive 0.8.22",
- "serde",
- "serde_json",
- "uuid",
-]
-
-[[package]]
-name = "schemars"
 version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ab508826f74a77ca9d5aba6ff19b522583ee3eaf28a19384ff3d0e5835fadf6e"
@@ -51920,22 +50085,10 @@ dependencies = [
  "chrono",
  "dyn-clone",
  "ref-cast",
- "schemars_derive 1.2.3",
+ "schemars_derive",
  "semver 1.0.28",
  "serde",
  "serde_json",
-]
-
-[[package]]
-name = "schemars_derive"
-version = "0.8.22"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "32e265784ad618884abaea0600a9adf15393368d840e0222d101a072f3f7534d"
-dependencies = [
- "proc-macro2 1.0.107",
- "quote 1.0.47",
- "serde_derive_internals 0.29.1",
- "syn 2.0.119",
 ]
 
 [[package]]
@@ -52005,22 +50158,6 @@ dependencies = [
  "matches",
  "selectors 0.22.0",
  "smallvec 1.16.5",
- "tendril 0.4.3",
-]
-
-[[package]]
-name = "scraper"
-version = "0.20.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b90460b31bfe1fc07be8262e42c665ad97118d4585869de9345a84d501a9eaf0"
-dependencies = [
- "ahash 0.8.12",
- "cssparser 0.31.2",
- "ego-tree 0.6.3",
- "getopts",
- "html5ever 0.27.0",
- "once_cell",
- "selectors 0.25.0",
  "tendril 0.4.3",
 ]
 
@@ -52588,25 +50725,6 @@ dependencies = [
 
 [[package]]
 name = "selectors"
-version = "0.25.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4eb30575f3638fc8f6815f448d50cb1a2e255b0897985c8c59f4d37b72a07b06"
-dependencies = [
- "bitflags 2.13.2",
- "cssparser 0.31.2",
- "derive_more 0.99.20",
- "fxhash",
- "log",
- "new_debug_unreachable",
- "phf 0.10.1",
- "phf_codegen 0.10.0",
- "precomputed-hash",
- "servo_arc 0.3.0",
- "smallvec 1.16.5",
-]
-
-[[package]]
-name = "selectors"
 version = "0.33.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "feef350c36147532e1b79ea5c1f3791373e61cbd9a6a2615413b3807bb164fb7"
@@ -53144,17 +51262,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "serde_jcs"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d3a60f3fda61525e439ef6d67422118f11e986566997d9021c56867ad814a0aa"
-dependencies = [
- "ryu-js 0.2.2",
- "serde",
- "serde_json",
-]
-
-[[package]]
 name = "serde_json"
 version = "1.0.154"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -53190,7 +51297,7 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fe52319a927259afbfa5180c5157cd8167edfd3e8c254f9558c7fef44c5649f2"
 dependencies = [
- "ryu-js 1.0.3",
+ "ryu-js",
  "serde",
  "serde_json",
 ]
@@ -53452,15 +51559,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d98238b800e0d1576d8b6e3de32827c2d74bee68bb97748dcf5071fb53965432"
 dependencies = [
  "nodrop",
- "stable_deref_trait",
-]
-
-[[package]]
-name = "servo_arc"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d036d71a959e00c77a63538b90a6c2390969f9772b096ea837205c6bd0491a44"
-dependencies = [
  "stable_deref_trait",
 ]
 
@@ -55031,7 +53129,7 @@ dependencies = [
  "multer 3.1.0",
  "parking_lot 0.12.5",
  "percent-encoding",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "sha2 0.10.9",
@@ -55148,7 +53246,7 @@ version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "917cd6b0677a20120988bb56921114d77cfef00f6f3eb5228a01472c4d3225a6"
 dependencies = [
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "snapfire_fsr_lint",
@@ -60188,7 +58286,7 @@ dependencies = [
  "phf 0.11.3",
  "radix_fmt",
  "rustc-hash 2.1.3",
- "ryu-js 1.0.3",
+ "ryu-js",
  "serde",
  "serde_json",
  "swc_atoms",
@@ -62641,21 +60739,6 @@ dependencies = [
 
 [[package]]
 name = "tokio-tungstenite"
-version = "0.27.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "489a59b6730eda1b0171fcfda8b121f4bee2b35cba8645ca35c5f7ba3eb736c1"
-dependencies = [
- "futures-util",
- "log",
- "rustls 0.23.46",
- "rustls-pki-types",
- "tokio",
- "tokio-rustls 0.26.6",
- "tungstenite 0.27.0",
-]
-
-[[package]]
-name = "tokio-tungstenite"
 version = "0.28.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d25a406cddcc431a75d3d9afc6a7c0f7428d4891dd973e4d54c56b46127bf857"
@@ -63990,16 +62073,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "tree-sitter-json"
-version = "0.24.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4d727acca406c0020cffc6cf35516764f36c8e3dc4408e5ebe2cb35a947ec471"
-dependencies = [
- "cc",
- "tree-sitter-language",
-]
-
-[[package]]
 name = "tree-sitter-kotlin-ng"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -64116,16 +62189,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "tree-sitter-r"
-version = "1.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ffc9954ec870dcad6cffdd302b405306c68cf031ed79a78cd9746f6740d9fe20"
-dependencies = [
- "cc",
- "tree-sitter-language",
-]
-
-[[package]]
 name = "tree-sitter-ruby"
 version = "0.23.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -64150,16 +62213,6 @@ name = "tree-sitter-rust"
 version = "0.24.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "439e577dbe07423ec2582ac62c7531120dbfccfa6e5f92406f93dd271a120e45"
-dependencies = [
- "cc",
- "tree-sitter-language",
-]
-
-[[package]]
-name = "tree-sitter-scala"
-version = "0.25.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3394d6bc99bceae03c75482a93f1bcefff11e69d3a405f1410e864212b52739a"
 dependencies = [
  "cc",
  "tree-sitter-language",
@@ -64363,25 +62416,6 @@ dependencies = [
  "httparse",
  "log",
  "native-tls",
- "rand 0.9.5",
- "rustls 0.23.46",
- "rustls-pki-types",
- "sha1 0.10.7",
- "thiserror 2.0.21",
- "utf-8",
-]
-
-[[package]]
-name = "tungstenite"
-version = "0.27.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eadc29d668c91fcc564941132e17b28a7ceb2f3ebf0b9dae3e03fd7a6748eb0d"
-dependencies = [
- "bytes",
- "data-encoding",
- "http 1.5.0",
- "httparse",
- "log",
  "rand 0.9.5",
  "rustls 0.23.46",
  "rustls-pki-types",
@@ -64815,15 +62849,6 @@ dependencies = [
 
 [[package]]
 name = "typed-builder"
-version = "0.20.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cd9d30e3a08026c78f246b173243cf07b3696d274debd26680773b6773c2afc7"
-dependencies = [
- "typed-builder-macro 0.20.1",
-]
-
-[[package]]
-name = "typed-builder"
 version = "0.22.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "398a3a3c918c96de527dc11e6e846cd549d4508030b8a33e1da12789c856b81a"
@@ -64856,17 +62881,6 @@ name = "typed-builder-macro"
 version = "0.19.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f9534daa9fd3ed0bd911d462a37f172228077e7abf18c18a5f67199d959205f8"
-dependencies = [
- "proc-macro2 1.0.107",
- "quote 1.0.47",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "typed-builder-macro"
-version = "0.20.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3c36781cc0e46a83726d9879608e4cf6c2505237e263a8eb8c24502989cfdb28"
 dependencies = [
  "proc-macro2 1.0.107",
  "quote 1.0.47",
@@ -65093,19 +63107,6 @@ dependencies = [
  "thiserror 1.0.69",
  "tracing",
  "yoke 0.7.5",
-]
-
-[[package]]
-name = "ug-cuda"
-version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f0a1fa748f26166778c33b8498255ebb7c6bffb472bcc0a72839e07ebb1d9b5"
-dependencies = [
- "cudarc 0.17.8",
- "half",
- "serde",
- "thiserror 1.0.69",
- "ug",
 ]
 
 [[package]]
@@ -66128,7 +64129,7 @@ checksum = "9ffd7c725d8ceba0b22a8a84d12783448c0d3ec7d4ec92d7c44f6fc089da29e8"
 dependencies = [
  "arc-swap",
  "async-trait",
- "async-tungstenite 0.34.1",
+ "async-tungstenite",
  "bosion",
  "bytesize",
  "capnp 0.26.2",
@@ -66159,7 +64160,7 @@ dependencies = [
  "num-traits",
  "pastey 0.2.3",
  "range-set-blaze",
- "schemars 1.2.3",
+ "schemars",
  "send_wrapper",
  "serde",
  "serde-wasm-bindgen",
@@ -66221,7 +64222,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3747c019fe5bfc295fe781423cdd15e0c8373e79539b3dd0f90aaa2bd3ce368e"
 dependencies = [
  "parking_lot 0.12.5",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "tracing",
@@ -66488,21 +64489,6 @@ checksum = "1d1435039746e20da4f8d507a72ee1b916f7b4b05af7a91c093d2c6561934ede"
 dependencies = [
  "bitflags 1.3.2",
  "libc",
-]
-
-[[package]]
-name = "voice_activity_detector"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "50407ebe9f37f46ee5d9a7a4228324f400439de9c62861273ab34bcfbdaf08b6"
-dependencies = [
- "futures",
- "ndarray 0.16.1",
- "ort",
- "ort-sys",
- "pin-project",
- "thiserror 2.0.21",
- "typed-builder 0.20.1",
 ]
 
 [[package]]
@@ -68570,7 +66556,7 @@ dependencies = [
  "rand 0.8.8",
  "rmcp 3.9.0",
  "rusqlite",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "sha1 0.10.7",
@@ -68736,16 +66722,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "whatlang"
-version = "0.16.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "471d1c1645d361eb782a1650b1786a8fb58dd625e681a04c09f5ff7c8764a7b0"
-dependencies = [
- "hashbrown 0.14.5",
- "once_cell",
-]
-
-[[package]]
 name = "which"
 version = "4.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -68790,27 +66766,6 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "rustix 1.1.6",
  "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "whisper-rs"
-version = "0.14.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4d2eac0a371f8ae667a5ee15ae4130553ea3004e7572544d1ce546c81ea8874b"
-dependencies = [
- "whisper-rs-sys",
-]
-
-[[package]]
-name = "whisper-rs-sys"
-version = "0.13.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c86f1b993f216594b1ad9a9bb00a26014fb7c512e12664a2d401c7897d2ef7d"
-dependencies = [
- "bindgen 0.71.1",
- "cfg-if 1.0.5",
- "cmake",
- "fs_extra",
 ]
 
 [[package]]

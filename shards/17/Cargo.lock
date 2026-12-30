@@ -237,7 +237,6 @@ dependencies = [
  "librnxengine",
  "libsodium-rs 0.3.1",
  "libsodium-sys-stable",
- "light-fw-cli",
  "lintspec-core",
  "litchi",
  "logicaffeine-tv",
@@ -37971,49 +37970,6 @@ dependencies = [
  "pkg-config",
  "vcpkg",
 ]
-
-[[package]]
-name = "light-fw-cli"
-version = "0.15.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bc899df13b6f035293e7c26bc28c25e9f64ac89be9beaa4efc4ecd9fa7912a02"
-dependencies = [
- "anyhow",
- "clap 4.6.7",
- "console 0.15.11",
- "dialoguer 0.11.0",
- "indicatif 0.17.11",
- "light-fw-cli-core",
- "serde_json 1.0.154",
-]
-
-[[package]]
-name = "light-fw-cli-core"
-version = "0.15.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3bbe7b9655490ff4817447182db9c0b3cb595a800dd9980b1631f9262a63fb1f"
-dependencies = [
- "dirs 5.0.1",
- "glob",
- "hex 0.4.3",
- "ignore",
- "light-fw-html",
- "notify 6.1.1",
- "reqwest 0.12.28",
- "semver 1.0.28",
- "serde 1.0.229",
- "serde_json 1.0.154",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "toml_edit 0.22.27",
- "walkdir",
-]
-
-[[package]]
-name = "light-fw-html"
-version = "0.15.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "23355a18a138129639af5bd1e9a541e52456ae38cfceade8556cb1b2df7dced6"
 
 [[package]]
 name = "lightning"

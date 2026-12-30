@@ -205,6 +205,24 @@
             );
             env = star.env;
           };
+          # build scripts that copy their vendored C tree out of the crate source before running
+          # configure in the copy (`cp -R`/`cp -a` keep the mode bits): the source is read-only in
+          # the store, so the copy is too and configure cannot write config.log. This `cp` runs
+          # the real one, makes the destination (its last argument) writable and points the
+          # `#!/usr/bin/env` scripts in it at a real env: the sandbox has /bin/sh only.
+          cpWritable = pkgs.buildPackages.writeShellScriptBin "cp" ''
+            ${pkgs.buildPackages.coreutils}/bin/cp "$@" || exit $?
+            for dest; do :; done
+            ${pkgs.buildPackages.coreutils}/bin/chmod -R u+w -- "$dest" 2>/dev/null || true
+            if [ -d "$dest" ]; then
+              ${pkgs.buildPackages.findutils}/bin/find "$dest" -type f -perm -u+x -exec \
+                ${pkgs.buildPackages.gnused}/bin/sed -i \
+                  '1s|^#! */usr/bin/env |#!${pkgs.buildPackages.coreutils}/bin/env |' {} + 2>/dev/null || true
+            fi
+          '';
+          writableCopies = shellScripts // {
+            path = [ "${cpWritable}/bin" ] ++ shellScripts.path;
+          };
           # these crates' build scripts format generated code with rustfmt
           sn-rustfmt = {
             path = star.path ++ [ "${lib.getBin pkgs.rustfmt}/bin" ];
@@ -316,9 +334,24 @@
           # more autotools build scripts ("`sh` is required to run `configure`"): libffi-sys also
           # runs makeinfo from libffi's Makefile, protobuf-src drives protobuf's configure, mp3lame-sys
           # the vendored lame's
-          "libffi-sys" = shellScripts // {
-            path = shellScripts.path ++ [ "${lib.getBin pkgs.buildPackages.texinfo}/bin" ];
+          "libffi-sys" = writableCopies // {
+            path = writableCopies.path ++ [ "${lib.getBin pkgs.buildPackages.texinfo}/bin" ];
           };
+          # rdkafka-sys copies the vendored librdkafka into OUT_DIR with `cp -a` and builds it
+          # there with its configure script and make. Its optional libraries (the gssapi feature
+          # wants cyrus-sasl, ...) come from the -sys crates' DEP_*_ROOT when those vendor them;
+          # here they are the system ones, so their headers and libraries go on CFLAGS/LDFLAGS,
+          # which the build script passes through to configure.
+          "rdkafka-sys" =
+            let
+              libs = with pkgs; [ cyrus_sasl openssl zlib zstd lz4 curl ];
+            in
+            writableCopies // {
+              env = writableCopies.env // {
+                CFLAGS = lib.concatMapStringsSep " " (p: "-I${lib.getDev p}/include") libs;
+                LDFLAGS = lib.concatMapStringsSep " " (p: "-L${lib.getLib p}/lib") libs;
+              };
+            };
           "protobuf-src" = shellScripts;
           "mp3lame-sys" = shellScripts;
           # libjpeg-turbo's CMakeLists reads the CPU from `uname -m`; without coreutils on the path
@@ -386,6 +419,8 @@
           "sn_service_management" = sn-rustfmt;
           "sn_testnet" = sn-rustfmt;
           "gemachain-storage-proto" = sn-rustfmt;
+          "tenebrous-rpc" = sn-rustfmt;
+          "miden-node-proto" = sn-rustfmt;
           # p256k1 formats its bindgen output through rustfmt-wrapper, which only looks at RUSTFMT or a
           # rustup toolchain directory
           "p256k1" = sn-rustfmt // {
@@ -461,6 +496,8 @@
           "nettle-sys" = starWith [ pkgs.nettle pkgs.gmp ]; # nettle + hogweed + gmp, then bindgen
           "libspa-sys" = starWith [ pkgs.pipewire ]; # libspa-0.2 (system-deps), bindgen
           "pipewire-sys" = starWith [ pkgs.pipewire ]; # libpipewire-0.3 (system-deps), bindgen
+          "libspa" = starWith [ pkgs.pipewire ]; # the safe wrapper probes libspa-0.2 itself too
+          "cros-libva" = starWith [ pkgs.libva ]; # libva, bindgen
           "smithay-client-toolkit" = pcWith pkgs.libxkbcommon; # xkbcommon
           "fuser" = pcWithAll [ pkgs.fuse pkgs.fuse3 ]; # fuse, then fuse3
           "tss-esapi-sys" = starWith [ pkgs.tpm2-tss ]; # tss2-esys/-sys/-mu/-tctildr, bindgen

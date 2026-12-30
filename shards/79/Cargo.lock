@@ -97,7 +97,6 @@ dependencies = [
  "tauri-plugin-agent",
  "tauri-plugin-audio-recorder",
  "tauri-plugin-bare-kit",
- "tauri-plugin-custom-themes",
  "tauri-plugin-delta-updater",
  "tauri-plugin-devtools",
  "tauri-plugin-devtools-app",
@@ -28805,20 +28804,6 @@ dependencies = [
  "tauri-plugin",
  "thiserror 2.0.21",
  "tokio 1.54.1",
- "zip 8.6.0",
-]
-
-[[package]]
-name = "tauri-plugin-custom-themes"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff8244522d97520d7bff60bc068d8bb2fdda7813d43cb5663c37db7b27e31106"
-dependencies = [
- "serde",
- "serde_json",
- "tauri",
- "tauri-plugin",
- "thiserror 2.0.21",
  "zip 8.6.0",
 ]
 

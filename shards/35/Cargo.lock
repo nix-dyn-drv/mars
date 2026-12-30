@@ -16,7 +16,6 @@ dependencies = [
  "atlas-sys",
  "autumn-plugin-kubernetes",
  "aviutl2-cli",
- "awsctl",
  "binstore",
  "bitrouter-orchestrator",
  "calc-flow",
@@ -2569,34 +2568,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "aws-sdk-rds"
-version = "1.160.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b67e0fea759ba76aed6fcca0eb85fd3cc255bc6e37f74651717323022dbbf0e"
-dependencies = [
- "arc-swap",
- "aws-credential-types",
- "aws-runtime",
- "aws-sigv4",
- "aws-smithy-async",
- "aws-smithy-http",
- "aws-smithy-json",
- "aws-smithy-observability",
- "aws-smithy-query",
- "aws-smithy-runtime",
- "aws-smithy-runtime-api",
- "aws-smithy-schema",
- "aws-smithy-types",
- "aws-smithy-xml",
- "aws-types",
- "fastrand",
- "http 1.5.0",
- "regex-lite",
- "tracing",
- "url",
-]
-
-[[package]]
 name = "aws-sdk-secretsmanager"
 version = "1.125.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2975,16 +2946,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "aws-smithy-types-convert"
-version = "0.61.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f09916ff010d43086d52ec7d38899a5bc2ad21a2cb5428f85f1ee84a44008ba0"
-dependencies = [
- "aws-smithy-types",
- "chrono",
-]
-
-[[package]]
 name = "aws-smithy-xml"
 version = "0.64.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3009,46 +2970,6 @@ dependencies = [
  "aws-smithy-types",
  "rustc_version 0.4.1",
  "tracing",
-]
-
-[[package]]
-name = "awsctl"
-version = "1.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "20e677d67a467ed5ee5828249455e144c84d053b8743f1b8d0465596d4799095"
-dependencies = [
- "anyhow",
- "aws-config",
- "aws-sdk-ec2",
- "aws-sdk-eks",
- "aws-sdk-rds",
- "aws-sdk-ssm",
- "aws-sdk-sso",
- "aws-sdk-ssooidc",
- "aws-smithy-types-convert",
- "base64 0.22.1",
- "chrono",
- "clap 4.6.7",
- "confy",
- "directories 6.0.0",
- "dirs 7.0.0",
- "inquire",
- "k8s-openapi 0.28.0",
- "kube 4.2.0",
- "kube-derive 4.2.0",
- "libc",
- "rust-ini",
- "rustls 0.23.46",
- "schemars 1.2.3",
- "serde",
- "serde-saphyr 0.0.29",
- "serde_ini",
- "serde_json",
- "sha1 0.11.0",
- "tokio",
- "tokio-rustls 0.26.6",
- "toml 1.2.1+spec-1.1.0",
- "webbrowser",
 ]
 
 [[package]]
@@ -5449,19 +5370,6 @@ name = "configparser"
 version = "3.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "031ad3d167622974ed636505ae4556267ed4aa2aea0464122fa6bc9698a32825"
-
-[[package]]
-name = "confy"
-version = "2.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8807c397789cbe02bbdb1a27ea5f345584132808697b2a3f957c829829ee4814"
-dependencies = [
- "etcetera 0.10.0",
- "lazy_static 1.5.1",
- "serde",
- "thiserror 2.0.21",
- "toml 0.9.12+spec-1.1.0",
-]
 
 [[package]]
 name = "console"
@@ -8533,17 +8441,6 @@ name = "escape8259"
 version = "0.5.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f1f0d310082fd5de539d4f41601182241147498444a7695c520288a0cdbead6"
-
-[[package]]
-name = "etcetera"
-version = "0.10.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "26c7b13d0780cb82722fd59f6f57f925e143427e4a75313a6c77243bf5326ae6"
-dependencies = [
- "cfg-if 1.0.5",
- "home",
- "windows-sys 0.59.0",
-]
 
 [[package]]
 name = "etcetera"
@@ -15186,7 +15083,7 @@ dependencies = [
  "dotenv-ng",
  "dunce",
  "ed25519-dalek 2.2.0",
- "etcetera 0.11.0",
+ "etcetera",
  "google-cloud-gax",
  "google-cloud-secretmanager-v1",
  "http 1.5.0",
@@ -16330,17 +16227,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "08849bbd4767dfae9457696856ae1c84fe4e0281bbe4a7abff2d0e06fb7981f8"
 dependencies = [
  "objc2-encode",
-]
-
-[[package]]
-name = "objc2-app-kit"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d49e936b501e5c5bf01fda3a9452ff86dc3ea98ad5f283e1455153142d97518c"
-dependencies = [
- "bitflags 2.13.2",
- "objc2",
- "objc2-foundation",
 ]
 
 [[package]]
@@ -20077,12 +19963,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "result"
-version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "194d8e591e405d1eecf28819740abed6d719d1a2db87fc0bcdedee9a26d55560"
-
-[[package]]
 name = "retune-for-all"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -21885,17 +21765,6 @@ dependencies = [
  "itoa",
  "serde_core",
  "zmij",
-]
-
-[[package]]
-name = "serde_ini"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eb236687e2bb073a7521c021949be944641e671b8505a94069ca37b656c81139"
-dependencies = [
- "result",
- "serde",
- "void",
 ]
 
 [[package]]
@@ -24681,7 +24550,7 @@ dependencies = [
  "console 0.16.6",
  "crossterm",
  "edit",
- "etcetera 0.11.0",
+ "etcetera",
  "futures",
  "glob",
  "indexmap 2.14.2",
@@ -25775,12 +25644,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "void"
-version = "1.0.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6a02e4885ed3bc0f2de90ea6dd45ebcbb66dacffe03547fadbb0eeae2770887d"
-
-[[package]]
 name = "vsimd"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -26272,22 +26135,6 @@ dependencies = [
  "phf_codegen 0.13.1",
  "string_cache 0.9.0",
  "string_cache_codegen",
-]
-
-[[package]]
-name = "webbrowser"
-version = "1.2.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fe8d20d0214027baf11b8b0cc307c1da7657d8f4db9aa956f7de27a6fb1acbd5"
-dependencies = [
- "jni 0.22.4",
- "log",
- "ndk-context",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "url",
- "web-sys",
 ]
 
 [[package]]

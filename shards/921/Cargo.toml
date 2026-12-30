@@ -14,6 +14,5 @@ path = "/dev/null"
 [workspace]
 
 [dependencies]
-leankg = "=0.28.0"
 mdya = "=0.4.3"
 nisshi-schema = "=0.8.2"
