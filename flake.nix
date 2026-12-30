@@ -26,7 +26,7 @@
     let
       # Default extern map: system libraries for the -sys crates seen so far, found through pkg-config
       # inside the sandbox. Keys are bare crate names (extern-by-name fix above), so one entry covers
-      # every version in a lock file; per-shard `overrides` (exact package ids) are merged on top.
+      # every version in a lock file; `overrides` (exact package ids) are merged on top in every shard.
       externFor =
         pkgs:
         let
@@ -722,7 +722,11 @@
           d = builtins.mapAttrs (
             n: v:
             let
-              override = (self.overrides."${n}" or (x: { })) pkgs;
+              # the entries of `overrides` are keyed by exact package id or crate name, so they hold
+              # in every shard that has the crate; shard numbers change with every relock
+              override = {
+                extern = builtins.foldl' (acc: o: acc // ((o pkgs).extern or { })) { } (builtins.attrValues self.overrides);
+              };
             in
             pkgs.buildDynamicCrate (
               {
