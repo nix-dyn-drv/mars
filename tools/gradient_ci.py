@@ -42,7 +42,10 @@ import urllib.request
 ATTR_PREFIX = "packages.x86_64-linux."
 PAGE = 500
 POLL = 30               # seconds between status reads
-REQUEST_TIMEOUT = 30    # seconds per request
+REQUEST_TIMEOUT = 30    # seconds per read
+START_TIMEOUT = 300     # seconds for the request that starts the evaluation: a busy server
+                        # takes a minute or more to answer it
+OUTAGE = 600            # seconds a read keeps trying while the server does not answer
 TERMINAL_EVALUATION = {"Completed", "Failed", "Aborted"}
 PASS = {"Completed", "Substituted"}
 FAIL = {"FailedPermanent", "FailedTransient", "FailedTimeout", "DependencyFailed", "Aborted", "Skipped"}
@@ -81,9 +84,16 @@ class Api:
             headers["Authorization"] = f"Bearer {self.key}"
         req = urllib.request.Request(self.base + path + (f"?{query}" if query else ""),
                                      data=data, headers=headers, method=method)
-        for attempt in range(1, 4):
+        # A read rides out an outage: the way to the server goes through a worker of the cluster
+        # and is set up again when that worker is replaced, and the server itself restarts on an
+        # update; the evaluation runs on regardless. A request that changes something (starting
+        # the evaluation) is not repeated that long: three tries.
+        give_up = time.monotonic() + (OUTAGE if method == "GET" else 0)
+        attempt, noted = 0, False
+        while True:
+            attempt += 1
             try:
-                with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as r:
+                with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT if method == "GET" else START_TIMEOUT) as r:
                     return r.read().decode("utf-8", "replace") if text else json.load(r)
             except urllib.error.HTTPError as e:
                 detail = ""
@@ -91,15 +101,18 @@ class Api:
                     detail = json.load(e).get("message") or ""
                 except Exception:
                     pass
-                if e.code >= 500 and attempt < 3:
-                    time.sleep(5 * attempt)
-                    continue
-                raise ApiError(self.hide(f"HTTP {e.code} for {method} {path}: {str(detail)[:200]}")) from None
+                if e.code < 500:
+                    raise ApiError(self.hide(f"HTTP {e.code} for {method} {path}: {str(detail)[:200]}")) from None
+                error = f"HTTP {e.code} for {method} {path}: {str(detail)[:200]}"
             except (urllib.error.URLError, OSError, ValueError) as e:
-                if attempt < 3:
-                    time.sleep(5 * attempt)
-                    continue
-                raise ApiError(self.hide(f"{method} {path}: {e}")) from None
+                error = f"{method} {path}: {e}"
+            if attempt >= 3 and time.monotonic() >= give_up:
+                raise ApiError(self.hide(error))
+            if attempt == 3 and not noted:
+                print(f"{time.strftime('%H:%M:%S')} the server does not answer; trying for up to {OUTAGE} s",
+                      flush=True)
+                noted = True
+            time.sleep(min(5 * attempt, 20))
 
     def get(self, path, **params):
         body = self.request("GET", path, params=params)
