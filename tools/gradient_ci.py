@@ -49,7 +49,9 @@ import urllib.request
 ATTR_PREFIX = "packages.x86_64-linux."
 PAGE = 500
 POLL = 30               # seconds between status reads
-REQUEST_TIMEOUT = 30    # seconds per request
+REQUEST_TIMEOUT = 30    # seconds per read
+START_TIMEOUT = 300     # seconds for the request that starts the evaluation: a busy server
+                        # takes a minute or more to answer it
 OUTAGE = 600            # seconds a read keeps trying while the server does not answer
 TERMINAL_EVALUATION = {"Completed", "Failed", "Aborted"}
 PASS = {"Completed", "Substituted"}
@@ -98,7 +100,7 @@ class Api:
         while True:
             attempt += 1
             try:
-                with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as r:
+                with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT if method == "GET" else START_TIMEOUT) as r:
                     return r.read().decode("utf-8", "replace") if text else json.load(r)
             except urllib.error.HTTPError as e:
                 detail = ""
