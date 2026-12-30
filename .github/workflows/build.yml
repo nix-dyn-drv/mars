@@ -327,6 +327,12 @@ jobs:
             echo "## $passes pass / $fails fail / $cut cut at the ceiling (evaluation $(cat evaluation.txt))"
             awk '$2=="fail"{printf "%s ", $1}' status.tsv; echo
             grep -E "^error: (build of|builder for)" build.log | sed 's/^/- /' | head -30 || true
+            # shards the tool did not submit because their planner is known to fail
+            # (shards/planner-skip.tsv): counted and listed as failures, with the reason
+            if [ -s skipped.tsv ]; then
+              echo; echo "planner fails (skipped), $(wc -l < skipped.tsv) of the failures, not submitted:"
+              awk -F'\t' '{printf "- shard %s: %s: %s\n", $1, $2, $3}' skipped.tsv
+            fi
             [ "$cut" -eq 0 ] || { echo; echo "cut, a follow-up run finishes them: $(tr '\n' ' ' < cut.txt)"; }
           } >> "$GITHUB_STEP_SUMMARY"
           # A full build (pushes to main, the sweep) is a survey: the status page carries the verdict
